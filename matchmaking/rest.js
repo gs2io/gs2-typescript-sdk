@@ -44,7 +44,7 @@ var Gs2MatchmakingRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2MatchmakingRestClient.prototype.createNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9;
         var url = (((_a = Gs2MatchmakingRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/')
             .replace('{service}', 'matchmaking')
             .replace('{region}', this.session.region);
@@ -70,12 +70,14 @@ var Gs2MatchmakingRestClient = /** @class */ (function (_super) {
             'enableCollaborateSeasonRating': (_t = request.getEnableCollaborateSeasonRating()) !== null && _t !== void 0 ? _t : null,
             'collaborateSeasonRatingNamespaceId': (_u = request.getCollaborateSeasonRatingNamespaceId()) !== null && _u !== void 0 ? _u : null,
             'collaborateSeasonRatingTtl': (_v = request.getCollaborateSeasonRatingTtl()) !== null && _v !== void 0 ? _v : null,
-            'changeRatingScript': (_x = (_w = request.getChangeRatingScript()) === null || _w === void 0 ? void 0 : _w.toDict()) !== null && _x !== void 0 ? _x : null,
-            'joinNotification': (_z = (_y = request.getJoinNotification()) === null || _y === void 0 ? void 0 : _y.toDict()) !== null && _z !== void 0 ? _z : null,
-            'leaveNotification': (_1 = (_0 = request.getLeaveNotification()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
-            'completeNotification': (_3 = (_2 = request.getCompleteNotification()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
-            'changeRatingNotification': (_5 = (_4 = request.getChangeRatingNotification()) === null || _4 === void 0 ? void 0 : _4.toDict()) !== null && _5 !== void 0 ? _5 : null,
-            'logSetting': (_7 = (_6 = request.getLogSetting()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
+            'enableCollaborateChat': (_w = request.getEnableCollaborateChat()) !== null && _w !== void 0 ? _w : null,
+            'collaborateChatNamespaceId': (_x = request.getCollaborateChatNamespaceId()) !== null && _x !== void 0 ? _x : null,
+            'changeRatingScript': (_z = (_y = request.getChangeRatingScript()) === null || _y === void 0 ? void 0 : _y.toDict()) !== null && _z !== void 0 ? _z : null,
+            'joinNotification': (_1 = (_0 = request.getJoinNotification()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
+            'leaveNotification': (_3 = (_2 = request.getLeaveNotification()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
+            'completeNotification': (_5 = (_4 = request.getCompleteNotification()) === null || _4 === void 0 ? void 0 : _4.toDict()) !== null && _5 !== void 0 ? _5 : null,
+            'changeRatingNotification': (_7 = (_6 = request.getChangeRatingNotification()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
+            'logSetting': (_9 = (_8 = request.getLogSetting()) === null || _8 === void 0 ? void 0 : _8.toDict()) !== null && _9 !== void 0 ? _9 : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateNamespaceResult.fromDict(data);
@@ -116,7 +118,7 @@ var Gs2MatchmakingRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2MatchmakingRestClient.prototype.updateNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10;
         var url = (((_a = Gs2MatchmakingRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}')
             .replace('{service}', 'matchmaking')
             .replace('{region}', this.session.region)
@@ -142,12 +144,14 @@ var Gs2MatchmakingRestClient = /** @class */ (function (_super) {
             'enableCollaborateSeasonRating': (_u = request.getEnableCollaborateSeasonRating()) !== null && _u !== void 0 ? _u : null,
             'collaborateSeasonRatingNamespaceId': (_v = request.getCollaborateSeasonRatingNamespaceId()) !== null && _v !== void 0 ? _v : null,
             'collaborateSeasonRatingTtl': (_w = request.getCollaborateSeasonRatingTtl()) !== null && _w !== void 0 ? _w : null,
-            'changeRatingScript': (_y = (_x = request.getChangeRatingScript()) === null || _x === void 0 ? void 0 : _x.toDict()) !== null && _y !== void 0 ? _y : null,
-            'joinNotification': (_0 = (_z = request.getJoinNotification()) === null || _z === void 0 ? void 0 : _z.toDict()) !== null && _0 !== void 0 ? _0 : null,
-            'leaveNotification': (_2 = (_1 = request.getLeaveNotification()) === null || _1 === void 0 ? void 0 : _1.toDict()) !== null && _2 !== void 0 ? _2 : null,
-            'completeNotification': (_4 = (_3 = request.getCompleteNotification()) === null || _3 === void 0 ? void 0 : _3.toDict()) !== null && _4 !== void 0 ? _4 : null,
-            'changeRatingNotification': (_6 = (_5 = request.getChangeRatingNotification()) === null || _5 === void 0 ? void 0 : _5.toDict()) !== null && _6 !== void 0 ? _6 : null,
-            'logSetting': (_8 = (_7 = request.getLogSetting()) === null || _7 === void 0 ? void 0 : _7.toDict()) !== null && _8 !== void 0 ? _8 : null,
+            'enableCollaborateChat': (_x = request.getEnableCollaborateChat()) !== null && _x !== void 0 ? _x : null,
+            'collaborateChatNamespaceId': (_y = request.getCollaborateChatNamespaceId()) !== null && _y !== void 0 ? _y : null,
+            'changeRatingScript': (_0 = (_z = request.getChangeRatingScript()) === null || _z === void 0 ? void 0 : _z.toDict()) !== null && _0 !== void 0 ? _0 : null,
+            'joinNotification': (_2 = (_1 = request.getJoinNotification()) === null || _1 === void 0 ? void 0 : _1.toDict()) !== null && _2 !== void 0 ? _2 : null,
+            'leaveNotification': (_4 = (_3 = request.getLeaveNotification()) === null || _3 === void 0 ? void 0 : _3.toDict()) !== null && _4 !== void 0 ? _4 : null,
+            'completeNotification': (_6 = (_5 = request.getCompleteNotification()) === null || _5 === void 0 ? void 0 : _5.toDict()) !== null && _6 !== void 0 ? _6 : null,
+            'changeRatingNotification': (_8 = (_7 = request.getChangeRatingNotification()) === null || _7 === void 0 ? void 0 : _7.toDict()) !== null && _8 !== void 0 ? _8 : null,
+            'logSetting': (_10 = (_9 = request.getLogSetting()) === null || _9 === void 0 ? void 0 : _9.toDict()) !== null && _10 !== void 0 ? _10 : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateNamespaceResult.fromDict(data);

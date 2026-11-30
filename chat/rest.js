@@ -358,7 +358,7 @@ var Gs2ChatRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2ChatRestClient.prototype.createRoomFromBackend = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
         var url = (((_a = Gs2ChatRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/room')
             .replace('{service}', 'chat')
             .replace('{region}', this.session.region)
@@ -380,6 +380,7 @@ var Gs2ChatRestClient = /** @class */ (function (_super) {
             'metadata': (_j = request.getMetadata()) !== null && _j !== void 0 ? _j : null,
             'password': (_k = request.getPassword()) !== null && _k !== void 0 ? _k : null,
             'whiteListUserIds': (_l = request.getWhiteListUserIds()) !== null && _l !== void 0 ? _l : null,
+            'verifyActions': (_o = (_m = request.getVerifyActions()) === null || _m === void 0 ? void 0 : _m.map(function (item) { return item.toDict(); })) !== null && _o !== void 0 ? _o : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateRoomFromBackendResult.fromDict(data);
@@ -431,7 +432,7 @@ var Gs2ChatRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2ChatRestClient.prototype.updateRoomFromBackend = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
         var url = (((_a = Gs2ChatRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/room/{roomName}')
             .replace('{service}', 'chat')
             .replace('{region}', this.session.region)
@@ -453,6 +454,7 @@ var Gs2ChatRestClient = /** @class */ (function (_super) {
             'password': (_k = request.getPassword()) !== null && _k !== void 0 ? _k : null,
             'whiteListUserIds': (_l = request.getWhiteListUserIds()) !== null && _l !== void 0 ? _l : null,
             'userId': (_m = request.getUserId()) !== null && _m !== void 0 ? _m : null,
+            'verifyActions': (_p = (_o = request.getVerifyActions()) === null || _o === void 0 ? void 0 : _o.map(function (item) { return item.toDict(); })) !== null && _p !== void 0 ? _p : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateRoomFromBackendResult.fromDict(data);

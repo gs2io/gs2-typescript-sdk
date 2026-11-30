@@ -1,4 +1,5 @@
 import IModel from '../../core/interface/IModel';
+import * as Gs2Chat from '../../chat/model';
 export default class Room implements IModel {
     private roomId;
     private name;
@@ -6,6 +7,7 @@ export default class Room implements IModel {
     private metadata;
     private password;
     private whiteListUserIds;
+    private verifyActions;
     private createdAt;
     private updatedAt;
     private revision;
@@ -33,6 +35,9 @@ export default class Room implements IModel {
     getWhiteListUserIds(): string[] | null;
     setWhiteListUserIds(whiteListUserIds: string[] | null): this;
     withWhiteListUserIds(whiteListUserIds: string[] | null): this;
+    getVerifyActions(): Gs2Chat.VerifyAction[] | null;
+    setVerifyActions(verifyActions: Gs2Chat.VerifyAction[] | null): this;
+    withVerifyActions(verifyActions: Gs2Chat.VerifyAction[] | null): this;
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;

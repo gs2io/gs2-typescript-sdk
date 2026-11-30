@@ -39,6 +39,8 @@ var Namespace = /** @class */ (function () {
         this.leaveGuildScript = null;
         this.changeRoleScript = null;
         this.deleteGuildScript = null;
+        this.enableCollaborateChat = null;
+        this.collaborateChatNamespaceId = null;
         this.logSetting = null;
         this.createdAt = null;
         this.updatedAt = null;
@@ -304,6 +306,28 @@ var Namespace = /** @class */ (function () {
         this.deleteGuildScript = deleteGuildScript;
         return this;
     };
+    Namespace.prototype.getEnableCollaborateChat = function () {
+        return this.enableCollaborateChat;
+    };
+    Namespace.prototype.setEnableCollaborateChat = function (enableCollaborateChat) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    };
+    Namespace.prototype.withEnableCollaborateChat = function (enableCollaborateChat) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    };
+    Namespace.prototype.getCollaborateChatNamespaceId = function () {
+        return this.collaborateChatNamespaceId;
+    };
+    Namespace.prototype.setCollaborateChatNamespaceId = function (collaborateChatNamespaceId) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+        return this;
+    };
+    Namespace.prototype.withCollaborateChatNamespaceId = function (collaborateChatNamespaceId) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+        return this;
+    };
     Namespace.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -372,6 +396,8 @@ var Namespace = /** @class */ (function () {
             .withLeaveGuildScript(Gs2Guild.ScriptSetting.fromDict(data["leaveGuildScript"]))
             .withChangeRoleScript(Gs2Guild.ScriptSetting.fromDict(data["changeRoleScript"]))
             .withDeleteGuildScript(Gs2Guild.ScriptSetting.fromDict(data["deleteGuildScript"]))
+            .withEnableCollaborateChat(data["enableCollaborateChat"])
+            .withCollaborateChatNamespaceId(data["collaborateChatNamespaceId"])
             .withLogSetting(Gs2Guild.LogSetting.fromDict(data["logSetting"]))
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
@@ -399,6 +425,8 @@ var Namespace = /** @class */ (function () {
             "leaveGuildScript": (_o = this.getLeaveGuildScript()) === null || _o === void 0 ? void 0 : _o.toDict(),
             "changeRoleScript": (_p = this.getChangeRoleScript()) === null || _p === void 0 ? void 0 : _p.toDict(),
             "deleteGuildScript": (_q = this.getDeleteGuildScript()) === null || _q === void 0 ? void 0 : _q.toDict(),
+            "enableCollaborateChat": this.getEnableCollaborateChat(),
+            "collaborateChatNamespaceId": this.getCollaborateChatNamespaceId(),
             "logSetting": (_r = this.getLogSetting()) === null || _r === void 0 ? void 0 : _r.toDict(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),

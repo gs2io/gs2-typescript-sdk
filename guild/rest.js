@@ -44,7 +44,7 @@ var Gs2GuildRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2GuildRestClient.prototype.createNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14;
         var url = (((_a = Gs2GuildRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/')
             .replace('{service}', 'guild')
             .replace('{region}', this.session.region);
@@ -72,7 +72,9 @@ var Gs2GuildRestClient = /** @class */ (function (_super) {
             'leaveGuildScript': (_6 = (_5 = request.getLeaveGuildScript()) === null || _5 === void 0 ? void 0 : _5.toDict()) !== null && _6 !== void 0 ? _6 : null,
             'changeRoleScript': (_8 = (_7 = request.getChangeRoleScript()) === null || _7 === void 0 ? void 0 : _7.toDict()) !== null && _8 !== void 0 ? _8 : null,
             'deleteGuildScript': (_10 = (_9 = request.getDeleteGuildScript()) === null || _9 === void 0 ? void 0 : _9.toDict()) !== null && _10 !== void 0 ? _10 : null,
-            'logSetting': (_12 = (_11 = request.getLogSetting()) === null || _11 === void 0 ? void 0 : _11.toDict()) !== null && _12 !== void 0 ? _12 : null,
+            'enableCollaborateChat': (_11 = request.getEnableCollaborateChat()) !== null && _11 !== void 0 ? _11 : null,
+            'collaborateChatNamespaceId': (_12 = request.getCollaborateChatNamespaceId()) !== null && _12 !== void 0 ? _12 : null,
+            'logSetting': (_14 = (_13 = request.getLogSetting()) === null || _13 === void 0 ? void 0 : _13.toDict()) !== null && _14 !== void 0 ? _14 : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateNamespaceResult.fromDict(data);
@@ -113,7 +115,7 @@ var Gs2GuildRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2GuildRestClient.prototype.updateNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15;
         var url = (((_a = Gs2GuildRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}')
             .replace('{service}', 'guild')
             .replace('{region}', this.session.region)
@@ -141,7 +143,9 @@ var Gs2GuildRestClient = /** @class */ (function (_super) {
             'leaveGuildScript': (_7 = (_6 = request.getLeaveGuildScript()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
             'changeRoleScript': (_9 = (_8 = request.getChangeRoleScript()) === null || _8 === void 0 ? void 0 : _8.toDict()) !== null && _9 !== void 0 ? _9 : null,
             'deleteGuildScript': (_11 = (_10 = request.getDeleteGuildScript()) === null || _10 === void 0 ? void 0 : _10.toDict()) !== null && _11 !== void 0 ? _11 : null,
-            'logSetting': (_13 = (_12 = request.getLogSetting()) === null || _12 === void 0 ? void 0 : _12.toDict()) !== null && _13 !== void 0 ? _13 : null,
+            'enableCollaborateChat': (_12 = request.getEnableCollaborateChat()) !== null && _12 !== void 0 ? _12 : null,
+            'collaborateChatNamespaceId': (_13 = request.getCollaborateChatNamespaceId()) !== null && _13 !== void 0 ? _13 : null,
+            'logSetting': (_15 = (_14 = request.getLogSetting()) === null || _14 === void 0 ? void 0 : _14.toDict()) !== null && _15 !== void 0 ? _15 : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateNamespaceResult.fromDict(data);

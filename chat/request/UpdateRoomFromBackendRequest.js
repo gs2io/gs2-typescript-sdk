@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2Chat = tslib_1.__importStar(require("../model"));
 var UpdateRoomFromBackendRequest = /** @class */ (function () {
     function UpdateRoomFromBackendRequest() {
         this.requestId = null;
@@ -25,6 +27,7 @@ var UpdateRoomFromBackendRequest = /** @class */ (function () {
         this.password = null;
         this.whiteListUserIds = null;
         this.userId = null;
+        this.verifyActions = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -116,6 +119,17 @@ var UpdateRoomFromBackendRequest = /** @class */ (function () {
         this.userId = userId;
         return this;
     };
+    UpdateRoomFromBackendRequest.prototype.getVerifyActions = function () {
+        return this.verifyActions;
+    };
+    UpdateRoomFromBackendRequest.prototype.setVerifyActions = function (verifyActions) {
+        this.verifyActions = verifyActions;
+        return this;
+    };
+    UpdateRoomFromBackendRequest.prototype.withVerifyActions = function (verifyActions) {
+        this.verifyActions = verifyActions;
+        return this;
+    };
     UpdateRoomFromBackendRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -149,6 +163,10 @@ var UpdateRoomFromBackendRequest = /** @class */ (function () {
                 return item;
             }) : null)
             .withUserId(data["userId"])
+            .withVerifyActions(data.verifyActions ?
+            data.verifyActions.map(function (item) {
+                return Gs2Chat.VerifyAction.fromDict(item);
+            }) : null)
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     UpdateRoomFromBackendRequest.prototype.toDict = function () {
@@ -162,6 +180,10 @@ var UpdateRoomFromBackendRequest = /** @class */ (function () {
                     return item;
                 }) : null,
             "userId": this.getUserId(),
+            "verifyActions": this.getVerifyActions() ?
+                this.getVerifyActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

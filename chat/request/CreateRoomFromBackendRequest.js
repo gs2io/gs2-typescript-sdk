@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2Chat = tslib_1.__importStar(require("../model"));
 var CreateRoomFromBackendRequest = /** @class */ (function () {
     function CreateRoomFromBackendRequest() {
         this.requestId = null;
@@ -25,6 +27,7 @@ var CreateRoomFromBackendRequest = /** @class */ (function () {
         this.metadata = null;
         this.password = null;
         this.whiteListUserIds = null;
+        this.verifyActions = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -116,6 +119,17 @@ var CreateRoomFromBackendRequest = /** @class */ (function () {
         this.whiteListUserIds = whiteListUserIds;
         return this;
     };
+    CreateRoomFromBackendRequest.prototype.getVerifyActions = function () {
+        return this.verifyActions;
+    };
+    CreateRoomFromBackendRequest.prototype.setVerifyActions = function (verifyActions) {
+        this.verifyActions = verifyActions;
+        return this;
+    };
+    CreateRoomFromBackendRequest.prototype.withVerifyActions = function (verifyActions) {
+        this.verifyActions = verifyActions;
+        return this;
+    };
     CreateRoomFromBackendRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -149,6 +163,10 @@ var CreateRoomFromBackendRequest = /** @class */ (function () {
             data.whiteListUserIds.map(function (item) {
                 return item;
             }) : null)
+            .withVerifyActions(data.verifyActions ?
+            data.verifyActions.map(function (item) {
+                return Gs2Chat.VerifyAction.fromDict(item);
+            }) : null)
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     CreateRoomFromBackendRequest.prototype.toDict = function () {
@@ -161,6 +179,10 @@ var CreateRoomFromBackendRequest = /** @class */ (function () {
             "whiteListUserIds": this.getWhiteListUserIds() ?
                 this.getWhiteListUserIds().map(function (item) {
                     return item;
+                }) : null,
+            "verifyActions": this.getVerifyActions() ?
+                this.getVerifyActions().map(function (item) {
+                    return item.toDict();
                 }) : null,
             "timeOffsetToken": this.getTimeOffsetToken(),
         };

@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2Chat = tslib_1.__importStar(require("../../chat/model"));
 var grnFormat = "grn:gs2:{region}:{ownerId}:chat:{namespaceName}:room:{roomName}";
 var Room = /** @class */ (function () {
     function Room() {
@@ -24,6 +26,7 @@ var Room = /** @class */ (function () {
         this.metadata = null;
         this.password = null;
         this.whiteListUserIds = null;
+        this.verifyActions = null;
         this.createdAt = null;
         this.updatedAt = null;
         this.revision = null;
@@ -160,6 +163,17 @@ var Room = /** @class */ (function () {
         this.whiteListUserIds = whiteListUserIds;
         return this;
     };
+    Room.prototype.getVerifyActions = function () {
+        return this.verifyActions;
+    };
+    Room.prototype.setVerifyActions = function (verifyActions) {
+        this.verifyActions = verifyActions;
+        return this;
+    };
+    Room.prototype.withVerifyActions = function (verifyActions) {
+        this.verifyActions = verifyActions;
+        return this;
+    };
     Room.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -207,6 +221,10 @@ var Room = /** @class */ (function () {
             data.whiteListUserIds.map(function (item) {
                 return item;
             }) : null)
+            .withVerifyActions(data.verifyActions ?
+            data.verifyActions.map(function (item) {
+                return Gs2Chat.VerifyAction.fromDict(item);
+            }) : null)
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
@@ -221,6 +239,10 @@ var Room = /** @class */ (function () {
             "whiteListUserIds": this.getWhiteListUserIds() ?
                 this.getWhiteListUserIds().map(function (item) {
                     return item;
+                }) : null,
+            "verifyActions": this.getVerifyActions() ?
+                this.getVerifyActions().map(function (item) {
+                    return item.toDict();
                 }) : null,
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),

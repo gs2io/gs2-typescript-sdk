@@ -39,6 +39,8 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.leaveGuildScript = null;
         this.changeRoleScript = null;
         this.deleteGuildScript = null;
+        this.enableCollaborateChat = null;
+        this.collaborateChatNamespaceId = null;
         this.logSetting = null;
     }
     UpdateNamespaceRequest.prototype.getRequestId = function () {
@@ -264,6 +266,28 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.deleteGuildScript = deleteGuildScript;
         return this;
     };
+    UpdateNamespaceRequest.prototype.getEnableCollaborateChat = function () {
+        return this.enableCollaborateChat;
+    };
+    UpdateNamespaceRequest.prototype.setEnableCollaborateChat = function (enableCollaborateChat) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withEnableCollaborateChat = function (enableCollaborateChat) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.getCollaborateChatNamespaceId = function () {
+        return this.collaborateChatNamespaceId;
+    };
+    UpdateNamespaceRequest.prototype.setCollaborateChatNamespaceId = function (collaborateChatNamespaceId) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withCollaborateChatNamespaceId = function (collaborateChatNamespaceId) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+        return this;
+    };
     UpdateNamespaceRequest.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -295,6 +319,8 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             .withLeaveGuildScript(Gs2Guild.ScriptSetting.fromDict(data["leaveGuildScript"]))
             .withChangeRoleScript(Gs2Guild.ScriptSetting.fromDict(data["changeRoleScript"]))
             .withDeleteGuildScript(Gs2Guild.ScriptSetting.fromDict(data["deleteGuildScript"]))
+            .withEnableCollaborateChat(data["enableCollaborateChat"])
+            .withCollaborateChatNamespaceId(data["collaborateChatNamespaceId"])
             .withLogSetting(Gs2Guild.LogSetting.fromDict(data["logSetting"]));
     };
     UpdateNamespaceRequest.prototype.toDict = function () {
@@ -318,6 +344,8 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             "leaveGuildScript": (_o = this.getLeaveGuildScript()) === null || _o === void 0 ? void 0 : _o.toDict(),
             "changeRoleScript": (_p = this.getChangeRoleScript()) === null || _p === void 0 ? void 0 : _p.toDict(),
             "deleteGuildScript": (_q = this.getDeleteGuildScript()) === null || _q === void 0 ? void 0 : _q.toDict(),
+            "enableCollaborateChat": this.getEnableCollaborateChat(),
+            "collaborateChatNamespaceId": this.getCollaborateChatNamespaceId(),
             "logSetting": (_r = this.getLogSetting()) === null || _r === void 0 ? void 0 : _r.toDict(),
         };
     };

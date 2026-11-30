@@ -18,6 +18,8 @@ export default class Namespace implements IModel {
     private enableCollaborateSeasonRating;
     private collaborateSeasonRatingNamespaceId;
     private collaborateSeasonRatingTtl;
+    private enableCollaborateChat;
+    private collaborateChatNamespaceId;
     private changeRatingScript;
     private joinNotification;
     private leaveNotification;
@@ -86,6 +88,12 @@ export default class Namespace implements IModel {
     getCollaborateSeasonRatingTtl(): number | null;
     setCollaborateSeasonRatingTtl(collaborateSeasonRatingTtl: number | null): this;
     withCollaborateSeasonRatingTtl(collaborateSeasonRatingTtl: number | null): this;
+    getEnableCollaborateChat(): string | null;
+    setEnableCollaborateChat(enableCollaborateChat: string | null): this;
+    withEnableCollaborateChat(enableCollaborateChat: string | null): this;
+    getCollaborateChatNamespaceId(): string | null;
+    setCollaborateChatNamespaceId(collaborateChatNamespaceId: string | null): this;
+    withCollaborateChatNamespaceId(collaborateChatNamespaceId: string | null): this;
     getChangeRatingScript(): Gs2Matchmaking.ScriptSetting | null;
     setChangeRatingScript(changeRatingScript: Gs2Matchmaking.ScriptSetting | null): this;
     withChangeRatingScript(changeRatingScript: Gs2Matchmaking.ScriptSetting | null): this;

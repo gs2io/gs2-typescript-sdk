@@ -1,4 +1,5 @@
 import IRequest from '../../core/interface/IRequest';
+import * as Gs2Chat from '../model';
 export default class CreateRoomFromBackendRequest implements IRequest {
     private requestId;
     private contextStack;
@@ -8,6 +9,7 @@ export default class CreateRoomFromBackendRequest implements IRequest {
     private metadata;
     private password;
     private whiteListUserIds;
+    private verifyActions;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -34,6 +36,9 @@ export default class CreateRoomFromBackendRequest implements IRequest {
     getWhiteListUserIds(): string[] | null;
     setWhiteListUserIds(whiteListUserIds: string[] | null): this;
     withWhiteListUserIds(whiteListUserIds: string[] | null): this;
+    getVerifyActions(): Gs2Chat.VerifyAction[] | null;
+    setVerifyActions(verifyActions: Gs2Chat.VerifyAction[] | null): this;
+    withVerifyActions(verifyActions: Gs2Chat.VerifyAction[] | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

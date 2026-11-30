@@ -37,6 +37,8 @@ var CreateNamespaceRequest = /** @class */ (function () {
         this.enableCollaborateSeasonRating = null;
         this.collaborateSeasonRatingNamespaceId = null;
         this.collaborateSeasonRatingTtl = null;
+        this.enableCollaborateChat = null;
+        this.collaborateChatNamespaceId = null;
         this.changeRatingScript = null;
         this.joinNotification = null;
         this.leaveNotification = null;
@@ -245,6 +247,28 @@ var CreateNamespaceRequest = /** @class */ (function () {
         this.collaborateSeasonRatingTtl = collaborateSeasonRatingTtl;
         return this;
     };
+    CreateNamespaceRequest.prototype.getEnableCollaborateChat = function () {
+        return this.enableCollaborateChat;
+    };
+    CreateNamespaceRequest.prototype.setEnableCollaborateChat = function (enableCollaborateChat) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    };
+    CreateNamespaceRequest.prototype.withEnableCollaborateChat = function (enableCollaborateChat) {
+        this.enableCollaborateChat = enableCollaborateChat;
+        return this;
+    };
+    CreateNamespaceRequest.prototype.getCollaborateChatNamespaceId = function () {
+        return this.collaborateChatNamespaceId;
+    };
+    CreateNamespaceRequest.prototype.setCollaborateChatNamespaceId = function (collaborateChatNamespaceId) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+        return this;
+    };
+    CreateNamespaceRequest.prototype.withCollaborateChatNamespaceId = function (collaborateChatNamespaceId) {
+        this.collaborateChatNamespaceId = collaborateChatNamespaceId;
+        return this;
+    };
     CreateNamespaceRequest.prototype.getChangeRatingScript = function () {
         return this.changeRatingScript;
     };
@@ -329,6 +353,8 @@ var CreateNamespaceRequest = /** @class */ (function () {
             .withEnableCollaborateSeasonRating(data["enableCollaborateSeasonRating"])
             .withCollaborateSeasonRatingNamespaceId(data["collaborateSeasonRatingNamespaceId"])
             .withCollaborateSeasonRatingTtl(data["collaborateSeasonRatingTtl"])
+            .withEnableCollaborateChat(data["enableCollaborateChat"])
+            .withCollaborateChatNamespaceId(data["collaborateChatNamespaceId"])
             .withChangeRatingScript(Gs2Matchmaking.ScriptSetting.fromDict(data["changeRatingScript"]))
             .withJoinNotification(Gs2Matchmaking.NotificationSetting.fromDict(data["joinNotification"]))
             .withLeaveNotification(Gs2Matchmaking.NotificationSetting.fromDict(data["leaveNotification"]))
@@ -355,6 +381,8 @@ var CreateNamespaceRequest = /** @class */ (function () {
             "enableCollaborateSeasonRating": this.getEnableCollaborateSeasonRating(),
             "collaborateSeasonRatingNamespaceId": this.getCollaborateSeasonRatingNamespaceId(),
             "collaborateSeasonRatingTtl": this.getCollaborateSeasonRatingTtl(),
+            "enableCollaborateChat": this.getEnableCollaborateChat(),
+            "collaborateChatNamespaceId": this.getCollaborateChatNamespaceId(),
             "changeRatingScript": (_c = this.getChangeRatingScript()) === null || _c === void 0 ? void 0 : _c.toDict(),
             "joinNotification": (_d = this.getJoinNotification()) === null || _d === void 0 ? void 0 : _d.toDict(),
             "leaveNotification": (_e = this.getLeaveNotification()) === null || _e === void 0 ? void 0 : _e.toDict(),

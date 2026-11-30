@@ -21,6 +21,8 @@ export default class UpdateNamespaceRequest implements IRequest {
     private leaveGuildScript;
     private changeRoleScript;
     private deleteGuildScript;
+    private enableCollaborateChat;
+    private collaborateChatNamespaceId;
     private logSetting;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -85,6 +87,12 @@ export default class UpdateNamespaceRequest implements IRequest {
     getDeleteGuildScript(): Gs2Guild.ScriptSetting | null;
     setDeleteGuildScript(deleteGuildScript: Gs2Guild.ScriptSetting | null): this;
     withDeleteGuildScript(deleteGuildScript: Gs2Guild.ScriptSetting | null): this;
+    getEnableCollaborateChat(): string | null;
+    setEnableCollaborateChat(enableCollaborateChat: string | null): this;
+    withEnableCollaborateChat(enableCollaborateChat: string | null): this;
+    getCollaborateChatNamespaceId(): string | null;
+    setCollaborateChatNamespaceId(collaborateChatNamespaceId: string | null): this;
+    withCollaborateChatNamespaceId(collaborateChatNamespaceId: string | null): this;
     getLogSetting(): Gs2Guild.LogSetting | null;
     setLogSetting(logSetting: Gs2Guild.LogSetting | null): this;
     withLogSetting(logSetting: Gs2Guild.LogSetting | null): this;

@@ -13,4 +13,5 @@ import LogSetting from "./LogSetting";
 import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
 import GitHubCheckoutSetting from "./GitHubCheckoutSetting";
-export { Namespace, Room, Message, Subscribe, CategoryModel, CategoryModelMaster, CurrentModelMaster, NotificationType, ScriptSetting, NotificationSetting, MobileNotificationMessage, LogSetting, TransactionSetting, TransactionSettingV2, GitHubCheckoutSetting, };
+import VerifyAction from "./VerifyAction";
+export { Namespace, Room, Message, Subscribe, CategoryModel, CategoryModelMaster, CurrentModelMaster, NotificationType, ScriptSetting, NotificationSetting, MobileNotificationMessage, LogSetting, TransactionSetting, TransactionSettingV2, GitHubCheckoutSetting, VerifyAction, };
