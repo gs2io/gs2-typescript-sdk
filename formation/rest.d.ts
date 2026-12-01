@@ -66,6 +66,7 @@ export default class Gs2FormationRestClient extends AbstractGs2RestClient {
     setForm(request: Request.SetFormRequest): Promise<Result.SetFormResult>;
     setFormByUserId(request: Request.SetFormByUserIdRequest): Promise<Result.SetFormByUserIdResult>;
     setFormWithSignature(request: Request.SetFormWithSignatureRequest): Promise<Result.SetFormWithSignatureResult>;
+    setFormWithVerify(request: Request.SetFormWithVerifyRequest): Promise<Result.SetFormWithVerifyResult>;
     acquireActionsToFormProperties(request: Request.AcquireActionsToFormPropertiesRequest): Promise<Result.AcquireActionsToFormPropertiesResult>;
     deleteForm(request: Request.DeleteFormRequest): Promise<Result.DeleteFormResult>;
     deleteFormByUserId(request: Request.DeleteFormByUserIdRequest): Promise<Result.DeleteFormByUserIdResult>;
@@ -83,6 +84,7 @@ export default class Gs2FormationRestClient extends AbstractGs2RestClient {
     setPropertyForm(request: Request.SetPropertyFormRequest): Promise<Result.SetPropertyFormResult>;
     setPropertyFormByUserId(request: Request.SetPropertyFormByUserIdRequest): Promise<Result.SetPropertyFormByUserIdResult>;
     setPropertyFormWithSignature(request: Request.SetPropertyFormWithSignatureRequest): Promise<Result.SetPropertyFormWithSignatureResult>;
+    setPropertyFormWithVerify(request: Request.SetPropertyFormWithVerifyRequest): Promise<Result.SetPropertyFormWithVerifyResult>;
     acquireActionsToPropertyFormProperties(request: Request.AcquireActionsToPropertyFormPropertiesRequest): Promise<Result.AcquireActionsToPropertyFormPropertiesResult>;
     deletePropertyForm(request: Request.DeletePropertyFormRequest): Promise<Result.DeletePropertyFormResult>;
     deletePropertyFormByUserId(request: Request.DeletePropertyFormByUserIdRequest): Promise<Result.DeletePropertyFormByUserIdResult>;

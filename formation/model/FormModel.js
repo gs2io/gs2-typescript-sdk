@@ -24,6 +24,8 @@ var FormModel = /** @class */ (function () {
         this.name = null;
         this.metadata = null;
         this.slots = null;
+        this.enableUniquePropertyId = null;
+        this.uniquePropertyIdRegex = null;
     }
     FormModel.getRegion = function (grn) {
         var match = grn.match(grnFormat
@@ -135,6 +137,28 @@ var FormModel = /** @class */ (function () {
         this.slots = slots;
         return this;
     };
+    FormModel.prototype.getEnableUniquePropertyId = function () {
+        return this.enableUniquePropertyId;
+    };
+    FormModel.prototype.setEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    FormModel.prototype.withEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    FormModel.prototype.getUniquePropertyIdRegex = function () {
+        return this.uniquePropertyIdRegex;
+    };
+    FormModel.prototype.setUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
+    FormModel.prototype.withUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
     FormModel.fromDict = function (data) {
         if (data == undefined || data == null) {
             return null;
@@ -146,7 +170,9 @@ var FormModel = /** @class */ (function () {
             .withSlots(data.slots ?
             data.slots.map(function (item) {
                 return Gs2Formation.SlotModel.fromDict(item);
-            }) : null);
+            }) : null)
+            .withEnableUniquePropertyId(data["enableUniquePropertyId"])
+            .withUniquePropertyIdRegex(data["uniquePropertyIdRegex"]);
     };
     FormModel.prototype.toDict = function () {
         return {
@@ -157,6 +183,8 @@ var FormModel = /** @class */ (function () {
                 this.getSlots().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "enableUniquePropertyId": this.getEnableUniquePropertyId(),
+            "uniquePropertyIdRegex": this.getUniquePropertyIdRegex(),
         };
     };
     return FormModel;

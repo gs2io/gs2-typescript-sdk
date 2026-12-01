@@ -26,6 +26,8 @@ var UpdatePropertyFormModelMasterRequest = /** @class */ (function () {
         this.description = null;
         this.metadata = null;
         this.slots = null;
+        this.enableUniquePropertyId = null;
+        this.uniquePropertyIdRegex = null;
     }
     UpdatePropertyFormModelMasterRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -104,6 +106,28 @@ var UpdatePropertyFormModelMasterRequest = /** @class */ (function () {
         this.slots = slots;
         return this;
     };
+    UpdatePropertyFormModelMasterRequest.prototype.getEnableUniquePropertyId = function () {
+        return this.enableUniquePropertyId;
+    };
+    UpdatePropertyFormModelMasterRequest.prototype.setEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    UpdatePropertyFormModelMasterRequest.prototype.withEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    UpdatePropertyFormModelMasterRequest.prototype.getUniquePropertyIdRegex = function () {
+        return this.uniquePropertyIdRegex;
+    };
+    UpdatePropertyFormModelMasterRequest.prototype.setUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
+    UpdatePropertyFormModelMasterRequest.prototype.withUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
     UpdatePropertyFormModelMasterRequest.fromDict = function (data) {
         return new UpdatePropertyFormModelMasterRequest()
             .withNamespaceName(data["namespaceName"])
@@ -113,7 +137,9 @@ var UpdatePropertyFormModelMasterRequest = /** @class */ (function () {
             .withSlots(data.slots ?
             data.slots.map(function (item) {
                 return Gs2Formation.SlotModel.fromDict(item);
-            }) : null);
+            }) : null)
+            .withEnableUniquePropertyId(data["enableUniquePropertyId"])
+            .withUniquePropertyIdRegex(data["uniquePropertyIdRegex"]);
     };
     UpdatePropertyFormModelMasterRequest.prototype.toDict = function () {
         return {
@@ -125,6 +151,8 @@ var UpdatePropertyFormModelMasterRequest = /** @class */ (function () {
                 this.getSlots().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "enableUniquePropertyId": this.getEnableUniquePropertyId(),
+            "uniquePropertyIdRegex": this.getUniquePropertyIdRegex(),
         };
     };
     return UpdatePropertyFormModelMasterRequest;

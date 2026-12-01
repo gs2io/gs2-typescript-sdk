@@ -339,7 +339,7 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2FormationRestClient.prototype.createFormModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
         var url = (((_a = Gs2FormationRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/form')
             .replace('{service}', 'formation')
             .replace('{region}', this.session.region)
@@ -354,6 +354,8 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
             'description': (_f = request.getDescription()) !== null && _f !== void 0 ? _f : null,
             'metadata': (_g = request.getMetadata()) !== null && _g !== void 0 ? _g : null,
             'slots': (_j = (_h = request.getSlots()) === null || _h === void 0 ? void 0 : _h.map(function (item) { return item.toDict(); })) !== null && _j !== void 0 ? _j : null,
+            'enableUniquePropertyId': (_k = request.getEnableUniquePropertyId()) !== null && _k !== void 0 ? _k : null,
+            'uniquePropertyIdRegex': (_l = request.getUniquePropertyIdRegex()) !== null && _l !== void 0 ? _l : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateFormModelMasterResult.fromDict(data);
@@ -378,7 +380,7 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2FormationRestClient.prototype.updateFormModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
         var url = (((_a = Gs2FormationRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/form/{formModelName}')
             .replace('{service}', 'formation')
             .replace('{region}', this.session.region)
@@ -393,6 +395,8 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
             'description': (_g = request.getDescription()) !== null && _g !== void 0 ? _g : null,
             'metadata': (_h = request.getMetadata()) !== null && _h !== void 0 ? _h : null,
             'slots': (_k = (_j = request.getSlots()) === null || _j === void 0 ? void 0 : _j.map(function (item) { return item.toDict(); })) !== null && _k !== void 0 ? _k : null,
+            'enableUniquePropertyId': (_l = request.getEnableUniquePropertyId()) !== null && _l !== void 0 ? _l : null,
+            'uniquePropertyIdRegex': (_m = request.getUniquePropertyIdRegex()) !== null && _m !== void 0 ? _m : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateFormModelMasterResult.fromDict(data);
@@ -609,7 +613,7 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2FormationRestClient.prototype.createPropertyFormModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
         var url = (((_a = Gs2FormationRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/propertyForm')
             .replace('{service}', 'formation')
             .replace('{region}', this.session.region)
@@ -624,6 +628,8 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
             'description': (_f = request.getDescription()) !== null && _f !== void 0 ? _f : null,
             'metadata': (_g = request.getMetadata()) !== null && _g !== void 0 ? _g : null,
             'slots': (_j = (_h = request.getSlots()) === null || _h === void 0 ? void 0 : _h.map(function (item) { return item.toDict(); })) !== null && _j !== void 0 ? _j : null,
+            'enableUniquePropertyId': (_k = request.getEnableUniquePropertyId()) !== null && _k !== void 0 ? _k : null,
+            'uniquePropertyIdRegex': (_l = request.getUniquePropertyIdRegex()) !== null && _l !== void 0 ? _l : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreatePropertyFormModelMasterResult.fromDict(data);
@@ -648,7 +654,7 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2FormationRestClient.prototype.updatePropertyFormModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
         var url = (((_a = Gs2FormationRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/propertyForm/{propertyFormModelName}')
             .replace('{service}', 'formation')
             .replace('{region}', this.session.region)
@@ -663,6 +669,8 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
             'description': (_g = request.getDescription()) !== null && _g !== void 0 ? _g : null,
             'metadata': (_h = request.getMetadata()) !== null && _h !== void 0 ? _h : null,
             'slots': (_k = (_j = request.getSlots()) === null || _j === void 0 ? void 0 : _j.map(function (item) { return item.toDict(); })) !== null && _k !== void 0 ? _k : null,
+            'enableUniquePropertyId': (_l = request.getEnableUniquePropertyId()) !== null && _l !== void 0 ? _l : null,
+            'uniquePropertyIdRegex': (_m = request.getUniquePropertyIdRegex()) !== null && _m !== void 0 ? _m : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdatePropertyFormModelMasterResult.fromDict(data);
@@ -1288,6 +1296,32 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
             return Result.SetFormWithSignatureResult.fromDict(data);
         });
     };
+    Gs2FormationRestClient.prototype.setFormWithVerify = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var url = (((_a = Gs2FormationRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/me/mold/{moldModelName}/form/{index}/verify')
+            .replace('{service}', 'formation')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{moldModelName}', String((_d = request.getMoldModelName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getMoldModelName()) !== null && _e !== void 0 ? _e : 'null'))
+            .replace('{index}', String((_f = request.getIndex()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getIndex()) !== null && _g !== void 0 ? _g : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getAccessToken()) {
+            headers['X-GS2-ACCESS-TOKEN'] = (_h = request.getAccessToken()) !== null && _h !== void 0 ? _h : null;
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_j = request.getDuplicationAvoider()) !== null && _j !== void 0 ? _j : null;
+        }
+        var body = {
+            'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
+            'slots': (_m = (_l = request.getSlots()) === null || _l === void 0 ? void 0 : _l.map(function (item) { return item.toDict(); })) !== null && _m !== void 0 ? _m : null,
+        };
+        return this.request('PUT', url, headers, undefined, body).then(function (data) {
+            return Result.SetFormWithVerifyResult.fromDict(data);
+        });
+    };
     Gs2FormationRestClient.prototype.acquireActionsToFormProperties = function (request) {
         var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
         var url = (((_a = Gs2FormationRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/mold/{moldModelName}/form/{index}/stamp/delegate')
@@ -1699,6 +1733,32 @@ var Gs2FormationRestClient = /** @class */ (function (_super) {
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.SetPropertyFormWithSignatureResult.fromDict(data);
+        });
+    };
+    Gs2FormationRestClient.prototype.setPropertyFormWithVerify = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var url = (((_a = Gs2FormationRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/me/property/{propertyFormModelName}/form/{propertyId}/verify')
+            .replace('{service}', 'formation')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{propertyFormModelName}', String((_d = request.getPropertyFormModelName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getPropertyFormModelName()) !== null && _e !== void 0 ? _e : 'null'))
+            .replace('{propertyId}', String((_f = request.getPropertyId()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getPropertyId()) !== null && _g !== void 0 ? _g : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getAccessToken()) {
+            headers['X-GS2-ACCESS-TOKEN'] = (_h = request.getAccessToken()) !== null && _h !== void 0 ? _h : null;
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_j = request.getDuplicationAvoider()) !== null && _j !== void 0 ? _j : null;
+        }
+        var body = {
+            'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
+            'slots': (_m = (_l = request.getSlots()) === null || _l === void 0 ? void 0 : _l.map(function (item) { return item.toDict(); })) !== null && _m !== void 0 ? _m : null,
+        };
+        return this.request('PUT', url, headers, undefined, body).then(function (data) {
+            return Result.SetPropertyFormWithVerifyResult.fromDict(data);
         });
     };
     Gs2FormationRestClient.prototype.acquireActionsToPropertyFormProperties = function (request) {

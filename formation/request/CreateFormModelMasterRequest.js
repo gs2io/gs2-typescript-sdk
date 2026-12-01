@@ -26,6 +26,8 @@ var CreateFormModelMasterRequest = /** @class */ (function () {
         this.description = null;
         this.metadata = null;
         this.slots = null;
+        this.enableUniquePropertyId = null;
+        this.uniquePropertyIdRegex = null;
     }
     CreateFormModelMasterRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -104,6 +106,28 @@ var CreateFormModelMasterRequest = /** @class */ (function () {
         this.slots = slots;
         return this;
     };
+    CreateFormModelMasterRequest.prototype.getEnableUniquePropertyId = function () {
+        return this.enableUniquePropertyId;
+    };
+    CreateFormModelMasterRequest.prototype.setEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    CreateFormModelMasterRequest.prototype.withEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    CreateFormModelMasterRequest.prototype.getUniquePropertyIdRegex = function () {
+        return this.uniquePropertyIdRegex;
+    };
+    CreateFormModelMasterRequest.prototype.setUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
+    CreateFormModelMasterRequest.prototype.withUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
     CreateFormModelMasterRequest.fromDict = function (data) {
         return new CreateFormModelMasterRequest()
             .withNamespaceName(data["namespaceName"])
@@ -113,7 +137,9 @@ var CreateFormModelMasterRequest = /** @class */ (function () {
             .withSlots(data.slots ?
             data.slots.map(function (item) {
                 return Gs2Formation.SlotModel.fromDict(item);
-            }) : null);
+            }) : null)
+            .withEnableUniquePropertyId(data["enableUniquePropertyId"])
+            .withUniquePropertyIdRegex(data["uniquePropertyIdRegex"]);
     };
     CreateFormModelMasterRequest.prototype.toDict = function () {
         return {
@@ -125,6 +151,8 @@ var CreateFormModelMasterRequest = /** @class */ (function () {
                 this.getSlots().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "enableUniquePropertyId": this.getEnableUniquePropertyId(),
+            "uniquePropertyIdRegex": this.getUniquePropertyIdRegex(),
         };
     };
     return CreateFormModelMasterRequest;

@@ -8,6 +8,8 @@ export default class CreateFormModelMasterRequest implements IRequest {
     private description;
     private metadata;
     private slots;
+    private enableUniquePropertyId;
+    private uniquePropertyIdRegex;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
     withRequestId(requestId: string | null): this;
@@ -29,6 +31,12 @@ export default class CreateFormModelMasterRequest implements IRequest {
     getSlots(): Gs2Formation.SlotModel[] | null;
     setSlots(slots: Gs2Formation.SlotModel[] | null): this;
     withSlots(slots: Gs2Formation.SlotModel[] | null): this;
+    getEnableUniquePropertyId(): string | null;
+    setEnableUniquePropertyId(enableUniquePropertyId: string | null): this;
+    withEnableUniquePropertyId(enableUniquePropertyId: string | null): this;
+    getUniquePropertyIdRegex(): string | null;
+    setUniquePropertyIdRegex(uniquePropertyIdRegex: string | null): this;
+    withUniquePropertyIdRegex(uniquePropertyIdRegex: string | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): CreateFormModelMasterRequest;

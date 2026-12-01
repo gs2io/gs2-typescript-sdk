@@ -6,6 +6,8 @@ export default class FormModelMaster implements IModel {
     private description;
     private metadata;
     private slots;
+    private enableUniquePropertyId;
+    private uniquePropertyIdRegex;
     private createdAt;
     private updatedAt;
     private revision;
@@ -30,6 +32,12 @@ export default class FormModelMaster implements IModel {
     getSlots(): Gs2Formation.SlotModel[] | null;
     setSlots(slots: Gs2Formation.SlotModel[] | null): this;
     withSlots(slots: Gs2Formation.SlotModel[] | null): this;
+    getEnableUniquePropertyId(): string | null;
+    setEnableUniquePropertyId(enableUniquePropertyId: string | null): this;
+    withEnableUniquePropertyId(enableUniquePropertyId: string | null): this;
+    getUniquePropertyIdRegex(): string | null;
+    setUniquePropertyIdRegex(uniquePropertyIdRegex: string | null): this;
+    withUniquePropertyIdRegex(uniquePropertyIdRegex: string | null): this;
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;

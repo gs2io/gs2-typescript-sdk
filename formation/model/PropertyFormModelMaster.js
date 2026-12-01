@@ -25,6 +25,8 @@ var PropertyFormModelMaster = /** @class */ (function () {
         this.description = null;
         this.metadata = null;
         this.slots = null;
+        this.enableUniquePropertyId = null;
+        this.uniquePropertyIdRegex = null;
         this.createdAt = null;
         this.updatedAt = null;
         this.revision = null;
@@ -150,6 +152,28 @@ var PropertyFormModelMaster = /** @class */ (function () {
         this.slots = slots;
         return this;
     };
+    PropertyFormModelMaster.prototype.getEnableUniquePropertyId = function () {
+        return this.enableUniquePropertyId;
+    };
+    PropertyFormModelMaster.prototype.setEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    PropertyFormModelMaster.prototype.withEnableUniquePropertyId = function (enableUniquePropertyId) {
+        this.enableUniquePropertyId = enableUniquePropertyId;
+        return this;
+    };
+    PropertyFormModelMaster.prototype.getUniquePropertyIdRegex = function () {
+        return this.uniquePropertyIdRegex;
+    };
+    PropertyFormModelMaster.prototype.setUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
+    PropertyFormModelMaster.prototype.withUniquePropertyIdRegex = function (uniquePropertyIdRegex) {
+        this.uniquePropertyIdRegex = uniquePropertyIdRegex;
+        return this;
+    };
     PropertyFormModelMaster.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -196,6 +220,8 @@ var PropertyFormModelMaster = /** @class */ (function () {
             data.slots.map(function (item) {
                 return Gs2Formation.SlotModel.fromDict(item);
             }) : null)
+            .withEnableUniquePropertyId(data["enableUniquePropertyId"])
+            .withUniquePropertyIdRegex(data["uniquePropertyIdRegex"])
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
@@ -210,6 +236,8 @@ var PropertyFormModelMaster = /** @class */ (function () {
                 this.getSlots().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "enableUniquePropertyId": this.getEnableUniquePropertyId(),
+            "uniquePropertyIdRegex": this.getUniquePropertyIdRegex(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),
             "revision": this.getRevision(),
