@@ -8,6 +8,7 @@ export default class ExperienceModel implements IModel {
     private defaultRankCap;
     private maxRankCap;
     private rankThreshold;
+    private levelSync;
     private acquireActionRates;
     static getRegion(grn: string): string | null;
     static getOwnerId(grn: string): string | null;
@@ -36,6 +37,9 @@ export default class ExperienceModel implements IModel {
     getRankThreshold(): Gs2Experience.Threshold | null;
     setRankThreshold(rankThreshold: Gs2Experience.Threshold | null): this;
     withRankThreshold(rankThreshold: Gs2Experience.Threshold | null): this;
+    getLevelSync(): Gs2Experience.LevelSyncSetting | null;
+    setLevelSync(levelSync: Gs2Experience.LevelSyncSetting | null): this;
+    withLevelSync(levelSync: Gs2Experience.LevelSyncSetting | null): this;
     getAcquireActionRates(): Gs2Experience.AcquireActionRate[] | null;
     setAcquireActionRates(acquireActionRates: Gs2Experience.AcquireActionRate[] | null): this;
     withAcquireActionRates(acquireActionRates: Gs2Experience.AcquireActionRate[] | null): this;

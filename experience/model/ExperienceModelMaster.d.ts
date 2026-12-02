@@ -9,6 +9,7 @@ export default class ExperienceModelMaster implements IModel {
     private defaultRankCap;
     private maxRankCap;
     private rankThresholdName;
+    private levelSync;
     private acquireActionRates;
     private createdAt;
     private updatedAt;
@@ -43,6 +44,9 @@ export default class ExperienceModelMaster implements IModel {
     getRankThresholdName(): string | null;
     setRankThresholdName(rankThresholdName: string | null): this;
     withRankThresholdName(rankThresholdName: string | null): this;
+    getLevelSync(): Gs2Experience.LevelSyncSetting | null;
+    setLevelSync(levelSync: Gs2Experience.LevelSyncSetting | null): this;
+    withLevelSync(levelSync: Gs2Experience.LevelSyncSetting | null): this;
     getAcquireActionRates(): Gs2Experience.AcquireActionRate[] | null;
     setAcquireActionRates(acquireActionRates: Gs2Experience.AcquireActionRate[] | null): this;
     withAcquireActionRates(acquireActionRates: Gs2Experience.AcquireActionRate[] | null): this;

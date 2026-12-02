@@ -28,6 +28,7 @@ var MultiplyAcquireActionsByUserIdRequest = /** @class */ (function () {
         this.rateName = null;
         this.acquireActions = null;
         this.baseRate = null;
+        this.useEffectiveRank = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -130,6 +131,17 @@ var MultiplyAcquireActionsByUserIdRequest = /** @class */ (function () {
         this.baseRate = baseRate;
         return this;
     };
+    MultiplyAcquireActionsByUserIdRequest.prototype.getUseEffectiveRank = function () {
+        return this.useEffectiveRank;
+    };
+    MultiplyAcquireActionsByUserIdRequest.prototype.setUseEffectiveRank = function (useEffectiveRank) {
+        this.useEffectiveRank = useEffectiveRank;
+        return this;
+    };
+    MultiplyAcquireActionsByUserIdRequest.prototype.withUseEffectiveRank = function (useEffectiveRank) {
+        this.useEffectiveRank = useEffectiveRank;
+        return this;
+    };
     MultiplyAcquireActionsByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -164,6 +176,7 @@ var MultiplyAcquireActionsByUserIdRequest = /** @class */ (function () {
                 return Gs2Experience.AcquireAction.fromDict(item);
             }) : null)
             .withBaseRate(data["baseRate"])
+            .withUseEffectiveRank(data["useEffectiveRank"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     MultiplyAcquireActionsByUserIdRequest.prototype.toDict = function () {
@@ -178,6 +191,7 @@ var MultiplyAcquireActionsByUserIdRequest = /** @class */ (function () {
                     return item.toDict();
                 }) : null,
             "baseRate": this.getBaseRate(),
+            "useEffectiveRank": this.getUseEffectiveRank(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

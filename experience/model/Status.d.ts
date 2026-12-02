@@ -7,6 +7,7 @@ export default class Status implements IModel {
     private experienceValue;
     private rankValue;
     private rankCapValue;
+    private effectiveRankValue;
     private nextRankUpExperienceValue;
     private createdAt;
     private updatedAt;
@@ -40,6 +41,9 @@ export default class Status implements IModel {
     getRankCapValue(): number | null;
     setRankCapValue(rankCapValue: number | null): this;
     withRankCapValue(rankCapValue: number | null): this;
+    getEffectiveRankValue(): number | null;
+    setEffectiveRankValue(effectiveRankValue: number | null): this;
+    withEffectiveRankValue(effectiveRankValue: number | null): this;
     getNextRankUpExperienceValue(): number | null;
     setNextRankUpExperienceValue(nextRankUpExperienceValue: number | null): this;
     withNextRankUpExperienceValue(nextRankUpExperienceValue: number | null): this;

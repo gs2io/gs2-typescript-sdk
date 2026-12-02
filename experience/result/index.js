@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VerifyRankCapByUserIdResult = exports.VerifyRankCapResult = exports.VerifyRankByUserIdResult = exports.VerifyRankResult = exports.DeleteStatusByUserIdResult = exports.SetRankCapByUserIdResult = exports.SubRankCapByUserIdResult = exports.SubRankCapResult = exports.AddRankCapByUserIdResult = exports.SetExperienceByUserIdResult = exports.SubExperienceByUserIdResult = exports.SubExperienceResult = exports.AddExperienceByUserIdResult = exports.GetStatusWithSignatureByUserIdResult = exports.GetStatusWithSignatureResult = exports.GetStatusByUserIdResult = exports.GetStatusResult = exports.DescribeStatusesByUserIdResult = exports.DescribeStatusesResult = exports.UpdateCurrentExperienceMasterFromGitHubResult = exports.UpdateCurrentExperienceMasterResult = exports.PreUpdateCurrentExperienceMasterResult = exports.GetCurrentExperienceMasterResult = exports.ExportMasterResult = exports.DeleteThresholdMasterResult = exports.UpdateThresholdMasterResult = exports.GetThresholdMasterResult = exports.CreateThresholdMasterResult = exports.DescribeThresholdMastersResult = exports.GetExperienceModelResult = exports.DescribeExperienceModelsResult = exports.DeleteExperienceModelMasterResult = exports.UpdateExperienceModelMasterResult = exports.GetExperienceModelMasterResult = exports.CreateExperienceModelMasterResult = exports.DescribeExperienceModelMastersResult = exports.CheckImportUserDataByUserIdResult = exports.ImportUserDataByUserIdResult = exports.PrepareImportUserDataByUserIdResult = exports.CheckCleanUserDataByUserIdResult = exports.CleanUserDataByUserIdResult = exports.CheckDumpUserDataByUserIdResult = exports.DumpUserDataByUserIdResult = exports.GetServiceVersionResult = exports.DeleteNamespaceResult = exports.UpdateNamespaceResult = exports.GetNamespaceResult = exports.GetNamespaceStatusResult = exports.CreateNamespaceResult = exports.DescribeNamespacesResult = void 0;
-exports.VerifyRankCapByStampTaskResult = exports.VerifyRankByStampTaskResult = exports.MultiplyAcquireActionsByStampSheetResult = exports.MultiplyAcquireActionsByUserIdResult = exports.SetRankCapByStampSheetResult = exports.SubRankCapByStampTaskResult = exports.AddRankCapByStampSheetResult = exports.SubExperienceByStampTaskResult = exports.SetExperienceByStampSheetResult = exports.AddExperienceByStampSheetResult = void 0;
+exports.SetLevelSyncCapacityByStampSheetResult = exports.SubLevelSyncCapacityByStampTaskResult = exports.AddLevelSyncCapacityByStampSheetResult = exports.DeleteLevelSyncByUserIdResult = exports.SubLevelSyncCapacityByUserIdResult = exports.SubLevelSyncCapacityResult = exports.AddLevelSyncCapacityByUserIdResult = exports.SetLevelSyncCapacityByUserIdResult = exports.SetLevelSyncByUserIdResult = exports.SetLevelSyncResult = exports.GetLevelSyncByUserIdResult = exports.GetLevelSyncResult = exports.VerifyRankCapByStampTaskResult = exports.VerifyRankByStampTaskResult = exports.MultiplyAcquireActionsByStampSheetResult = exports.MultiplyAcquireActionsByUserIdResult = exports.SetRankCapByStampSheetResult = exports.SubRankCapByStampTaskResult = exports.AddRankCapByStampSheetResult = exports.SubExperienceByStampTaskResult = exports.SetExperienceByStampSheetResult = exports.AddExperienceByStampSheetResult = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -138,4 +138,28 @@ var VerifyRankByStampTaskResult_1 = tslib_1.__importDefault(require("./VerifyRan
 exports.VerifyRankByStampTaskResult = VerifyRankByStampTaskResult_1.default;
 var VerifyRankCapByStampTaskResult_1 = tslib_1.__importDefault(require("./VerifyRankCapByStampTaskResult"));
 exports.VerifyRankCapByStampTaskResult = VerifyRankCapByStampTaskResult_1.default;
+var GetLevelSyncResult_1 = tslib_1.__importDefault(require("./GetLevelSyncResult"));
+exports.GetLevelSyncResult = GetLevelSyncResult_1.default;
+var GetLevelSyncByUserIdResult_1 = tslib_1.__importDefault(require("./GetLevelSyncByUserIdResult"));
+exports.GetLevelSyncByUserIdResult = GetLevelSyncByUserIdResult_1.default;
+var SetLevelSyncResult_1 = tslib_1.__importDefault(require("./SetLevelSyncResult"));
+exports.SetLevelSyncResult = SetLevelSyncResult_1.default;
+var SetLevelSyncByUserIdResult_1 = tslib_1.__importDefault(require("./SetLevelSyncByUserIdResult"));
+exports.SetLevelSyncByUserIdResult = SetLevelSyncByUserIdResult_1.default;
+var SetLevelSyncCapacityByUserIdResult_1 = tslib_1.__importDefault(require("./SetLevelSyncCapacityByUserIdResult"));
+exports.SetLevelSyncCapacityByUserIdResult = SetLevelSyncCapacityByUserIdResult_1.default;
+var AddLevelSyncCapacityByUserIdResult_1 = tslib_1.__importDefault(require("./AddLevelSyncCapacityByUserIdResult"));
+exports.AddLevelSyncCapacityByUserIdResult = AddLevelSyncCapacityByUserIdResult_1.default;
+var SubLevelSyncCapacityResult_1 = tslib_1.__importDefault(require("./SubLevelSyncCapacityResult"));
+exports.SubLevelSyncCapacityResult = SubLevelSyncCapacityResult_1.default;
+var SubLevelSyncCapacityByUserIdResult_1 = tslib_1.__importDefault(require("./SubLevelSyncCapacityByUserIdResult"));
+exports.SubLevelSyncCapacityByUserIdResult = SubLevelSyncCapacityByUserIdResult_1.default;
+var DeleteLevelSyncByUserIdResult_1 = tslib_1.__importDefault(require("./DeleteLevelSyncByUserIdResult"));
+exports.DeleteLevelSyncByUserIdResult = DeleteLevelSyncByUserIdResult_1.default;
+var AddLevelSyncCapacityByStampSheetResult_1 = tslib_1.__importDefault(require("./AddLevelSyncCapacityByStampSheetResult"));
+exports.AddLevelSyncCapacityByStampSheetResult = AddLevelSyncCapacityByStampSheetResult_1.default;
+var SubLevelSyncCapacityByStampTaskResult_1 = tslib_1.__importDefault(require("./SubLevelSyncCapacityByStampTaskResult"));
+exports.SubLevelSyncCapacityByStampTaskResult = SubLevelSyncCapacityByStampTaskResult_1.default;
+var SetLevelSyncCapacityByStampSheetResult_1 = tslib_1.__importDefault(require("./SetLevelSyncCapacityByStampSheetResult"));
+exports.SetLevelSyncCapacityByStampSheetResult = SetLevelSyncCapacityByStampSheetResult_1.default;
 //# sourceMappingURL=index.js.map

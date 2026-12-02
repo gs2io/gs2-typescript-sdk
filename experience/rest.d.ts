@@ -65,4 +65,16 @@ export default class Gs2ExperienceRestClient extends AbstractGs2RestClient {
     multiplyAcquireActionsByStampSheet(request: Request.MultiplyAcquireActionsByStampSheetRequest): Promise<Result.MultiplyAcquireActionsByStampSheetResult>;
     verifyRankByStampTask(request: Request.VerifyRankByStampTaskRequest): Promise<Result.VerifyRankByStampTaskResult>;
     verifyRankCapByStampTask(request: Request.VerifyRankCapByStampTaskRequest): Promise<Result.VerifyRankCapByStampTaskResult>;
+    getLevelSync(request: Request.GetLevelSyncRequest): Promise<Result.GetLevelSyncResult>;
+    getLevelSyncByUserId(request: Request.GetLevelSyncByUserIdRequest): Promise<Result.GetLevelSyncByUserIdResult>;
+    setLevelSync(request: Request.SetLevelSyncRequest): Promise<Result.SetLevelSyncResult>;
+    setLevelSyncByUserId(request: Request.SetLevelSyncByUserIdRequest): Promise<Result.SetLevelSyncByUserIdResult>;
+    setLevelSyncCapacityByUserId(request: Request.SetLevelSyncCapacityByUserIdRequest): Promise<Result.SetLevelSyncCapacityByUserIdResult>;
+    addLevelSyncCapacityByUserId(request: Request.AddLevelSyncCapacityByUserIdRequest): Promise<Result.AddLevelSyncCapacityByUserIdResult>;
+    subLevelSyncCapacity(request: Request.SubLevelSyncCapacityRequest): Promise<Result.SubLevelSyncCapacityResult>;
+    subLevelSyncCapacityByUserId(request: Request.SubLevelSyncCapacityByUserIdRequest): Promise<Result.SubLevelSyncCapacityByUserIdResult>;
+    deleteLevelSyncByUserId(request: Request.DeleteLevelSyncByUserIdRequest): Promise<Result.DeleteLevelSyncByUserIdResult>;
+    addLevelSyncCapacityByStampSheet(request: Request.AddLevelSyncCapacityByStampSheetRequest): Promise<Result.AddLevelSyncCapacityByStampSheetResult>;
+    subLevelSyncCapacityByStampTask(request: Request.SubLevelSyncCapacityByStampTaskRequest): Promise<Result.SubLevelSyncCapacityByStampTaskResult>;
+    setLevelSyncCapacityByStampSheet(request: Request.SetLevelSyncCapacityByStampSheetRequest): Promise<Result.SetLevelSyncCapacityByStampSheetResult>;
 }

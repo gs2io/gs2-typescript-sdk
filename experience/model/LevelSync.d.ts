@@ -1,0 +1,52 @@
+import IModel from '../../core/interface/IModel';
+export default class LevelSync implements IModel {
+    private levelSyncId;
+    private experienceName;
+    private userId;
+    private propertyIds;
+    private capacity;
+    private syncRankValue;
+    private createdAt;
+    private updatedAt;
+    private revision;
+    static getRegion(grn: string): string | null;
+    static getOwnerId(grn: string): string | null;
+    static getNamespaceName(grn: string): string | null;
+    static getUserId(grn: string): string | null;
+    static getExperienceName(grn: string): string | null;
+    static isValid(grn: string): boolean;
+    static createGrn(region: string | null, ownerId: string | null, namespaceName: string | null, userId: string | null, experienceName: string | null): string | null;
+    getLevelSyncId(): string | null;
+    setLevelSyncId(levelSyncId: string | null): this;
+    withLevelSyncId(levelSyncId: string | null): this;
+    getExperienceName(): string | null;
+    setExperienceName(experienceName: string | null): this;
+    withExperienceName(experienceName: string | null): this;
+    getUserId(): string | null;
+    setUserId(userId: string | null): this;
+    withUserId(userId: string | null): this;
+    getPropertyIds(): string[] | null;
+    setPropertyIds(propertyIds: string[] | null): this;
+    withPropertyIds(propertyIds: string[] | null): this;
+    getCapacity(): number | null;
+    setCapacity(capacity: number | null): this;
+    withCapacity(capacity: number | null): this;
+    getSyncRankValue(): number | null;
+    setSyncRankValue(syncRankValue: number | null): this;
+    withSyncRankValue(syncRankValue: number | null): this;
+    getCreatedAt(): number | null;
+    setCreatedAt(createdAt: number | null): this;
+    withCreatedAt(createdAt: number | null): this;
+    getUpdatedAt(): number | null;
+    setUpdatedAt(updatedAt: number | null): this;
+    withUpdatedAt(updatedAt: number | null): this;
+    getRevision(): number | null;
+    setRevision(revision: number | null): this;
+    withRevision(revision: number | null): this;
+    static fromDict(data: {
+        [key: string]: any;
+    }): LevelSync | null;
+    toDict(): {
+        [key: string]: any;
+    };
+}

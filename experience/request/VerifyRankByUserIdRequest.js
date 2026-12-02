@@ -26,6 +26,7 @@ var VerifyRankByUserIdRequest = /** @class */ (function () {
         this.propertyId = null;
         this.rankValue = null;
         this.multiplyValueSpecifyingQuantity = null;
+        this.useEffectiveRank = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -128,6 +129,17 @@ var VerifyRankByUserIdRequest = /** @class */ (function () {
         this.multiplyValueSpecifyingQuantity = multiplyValueSpecifyingQuantity;
         return this;
     };
+    VerifyRankByUserIdRequest.prototype.getUseEffectiveRank = function () {
+        return this.useEffectiveRank;
+    };
+    VerifyRankByUserIdRequest.prototype.setUseEffectiveRank = function (useEffectiveRank) {
+        this.useEffectiveRank = useEffectiveRank;
+        return this;
+    };
+    VerifyRankByUserIdRequest.prototype.withUseEffectiveRank = function (useEffectiveRank) {
+        this.useEffectiveRank = useEffectiveRank;
+        return this;
+    };
     VerifyRankByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -159,6 +171,7 @@ var VerifyRankByUserIdRequest = /** @class */ (function () {
             .withPropertyId(data["propertyId"])
             .withRankValue(data["rankValue"])
             .withMultiplyValueSpecifyingQuantity(data["multiplyValueSpecifyingQuantity"])
+            .withUseEffectiveRank(data["useEffectiveRank"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     VerifyRankByUserIdRequest.prototype.toDict = function () {
@@ -170,6 +183,7 @@ var VerifyRankByUserIdRequest = /** @class */ (function () {
             "propertyId": this.getPropertyId(),
             "rankValue": this.getRankValue(),
             "multiplyValueSpecifyingQuantity": this.getMultiplyValueSpecifyingQuantity(),
+            "useEffectiveRank": this.getUseEffectiveRank(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

@@ -25,6 +25,7 @@ var Status = /** @class */ (function () {
         this.experienceValue = null;
         this.rankValue = null;
         this.rankCapValue = null;
+        this.effectiveRankValue = null;
         this.nextRankUpExperienceValue = null;
         this.createdAt = null;
         this.updatedAt = null;
@@ -215,6 +216,17 @@ var Status = /** @class */ (function () {
         this.rankCapValue = rankCapValue;
         return this;
     };
+    Status.prototype.getEffectiveRankValue = function () {
+        return this.effectiveRankValue;
+    };
+    Status.prototype.setEffectiveRankValue = function (effectiveRankValue) {
+        this.effectiveRankValue = effectiveRankValue;
+        return this;
+    };
+    Status.prototype.withEffectiveRankValue = function (effectiveRankValue) {
+        this.effectiveRankValue = effectiveRankValue;
+        return this;
+    };
     Status.prototype.getNextRankUpExperienceValue = function () {
         return this.nextRankUpExperienceValue;
     };
@@ -271,6 +283,7 @@ var Status = /** @class */ (function () {
             .withExperienceValue(data["experienceValue"])
             .withRankValue(data["rankValue"])
             .withRankCapValue(data["rankCapValue"])
+            .withEffectiveRankValue(data["effectiveRankValue"])
             .withNextRankUpExperienceValue(data["nextRankUpExperienceValue"])
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
@@ -285,6 +298,7 @@ var Status = /** @class */ (function () {
             "experienceValue": this.getExperienceValue(),
             "rankValue": this.getRankValue(),
             "rankCapValue": this.getRankCapValue(),
+            "effectiveRankValue": this.getEffectiveRankValue(),
             "nextRankUpExperienceValue": this.getNextRankUpExperienceValue(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),

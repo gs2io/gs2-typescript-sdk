@@ -9,6 +9,7 @@ export default class VerifyRankRequest implements IRequest {
     private propertyId;
     private rankValue;
     private multiplyValueSpecifyingQuantity;
+    private useEffectiveRank;
     private duplicationAvoider;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -37,6 +38,9 @@ export default class VerifyRankRequest implements IRequest {
     getMultiplyValueSpecifyingQuantity(): boolean | null;
     setMultiplyValueSpecifyingQuantity(multiplyValueSpecifyingQuantity: boolean | null): this;
     withMultiplyValueSpecifyingQuantity(multiplyValueSpecifyingQuantity: boolean | null): this;
+    getUseEffectiveRank(): boolean | null;
+    setUseEffectiveRank(useEffectiveRank: boolean | null): this;
+    withUseEffectiveRank(useEffectiveRank: boolean | null): this;
     getDuplicationAvoider(): string | null;
     setDuplicationAvoider(duplicationAvoider: string | null): this;
     withDuplicationAvoider(duplicationAvoider: string | null): this;

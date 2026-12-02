@@ -28,6 +28,7 @@ var ExperienceModelMaster = /** @class */ (function () {
         this.defaultRankCap = null;
         this.maxRankCap = null;
         this.rankThresholdName = null;
+        this.levelSync = null;
         this.acquireActionRates = null;
         this.createdAt = null;
         this.updatedAt = null;
@@ -187,6 +188,17 @@ var ExperienceModelMaster = /** @class */ (function () {
         this.rankThresholdName = rankThresholdName;
         return this;
     };
+    ExperienceModelMaster.prototype.getLevelSync = function () {
+        return this.levelSync;
+    };
+    ExperienceModelMaster.prototype.setLevelSync = function (levelSync) {
+        this.levelSync = levelSync;
+        return this;
+    };
+    ExperienceModelMaster.prototype.withLevelSync = function (levelSync) {
+        this.levelSync = levelSync;
+        return this;
+    };
     ExperienceModelMaster.prototype.getAcquireActionRates = function () {
         return this.acquireActionRates;
     };
@@ -244,6 +256,7 @@ var ExperienceModelMaster = /** @class */ (function () {
             .withDefaultRankCap(data["defaultRankCap"])
             .withMaxRankCap(data["maxRankCap"])
             .withRankThresholdName(data["rankThresholdName"])
+            .withLevelSync(Gs2Experience.LevelSyncSetting.fromDict(data["levelSync"]))
             .withAcquireActionRates(data.acquireActionRates ?
             data.acquireActionRates.map(function (item) {
                 return Gs2Experience.AcquireActionRate.fromDict(item);
@@ -253,6 +266,7 @@ var ExperienceModelMaster = /** @class */ (function () {
             .withRevision(data["revision"]);
     };
     ExperienceModelMaster.prototype.toDict = function () {
+        var _a;
         return {
             "experienceModelId": this.getExperienceModelId(),
             "name": this.getName(),
@@ -262,6 +276,7 @@ var ExperienceModelMaster = /** @class */ (function () {
             "defaultRankCap": this.getDefaultRankCap(),
             "maxRankCap": this.getMaxRankCap(),
             "rankThresholdName": this.getRankThresholdName(),
+            "levelSync": (_a = this.getLevelSync()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "acquireActionRates": this.getAcquireActionRates() ?
                 this.getAcquireActionRates().map(function (item) {
                     return item.toDict();

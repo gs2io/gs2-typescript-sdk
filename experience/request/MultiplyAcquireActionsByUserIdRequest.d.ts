@@ -10,6 +10,7 @@ export default class MultiplyAcquireActionsByUserIdRequest implements IRequest {
     private rateName;
     private acquireActions;
     private baseRate;
+    private useEffectiveRank;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -39,6 +40,9 @@ export default class MultiplyAcquireActionsByUserIdRequest implements IRequest {
     getBaseRate(): number | null;
     setBaseRate(baseRate: number | null): this;
     withBaseRate(baseRate: number | null): this;
+    getUseEffectiveRank(): boolean | null;
+    setUseEffectiveRank(useEffectiveRank: boolean | null): this;
+    withUseEffectiveRank(useEffectiveRank: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

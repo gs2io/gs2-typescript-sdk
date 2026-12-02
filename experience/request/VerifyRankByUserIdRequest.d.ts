@@ -9,6 +9,7 @@ export default class VerifyRankByUserIdRequest implements IRequest {
     private propertyId;
     private rankValue;
     private multiplyValueSpecifyingQuantity;
+    private useEffectiveRank;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -38,6 +39,9 @@ export default class VerifyRankByUserIdRequest implements IRequest {
     getMultiplyValueSpecifyingQuantity(): boolean | null;
     setMultiplyValueSpecifyingQuantity(multiplyValueSpecifyingQuantity: boolean | null): this;
     withMultiplyValueSpecifyingQuantity(multiplyValueSpecifyingQuantity: boolean | null): this;
+    getUseEffectiveRank(): boolean | null;
+    setUseEffectiveRank(useEffectiveRank: boolean | null): this;
+    withUseEffectiveRank(useEffectiveRank: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

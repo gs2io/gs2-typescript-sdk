@@ -27,6 +27,7 @@ var ExperienceModel = /** @class */ (function () {
         this.defaultRankCap = null;
         this.maxRankCap = null;
         this.rankThreshold = null;
+        this.levelSync = null;
         this.acquireActionRates = null;
     }
     ExperienceModel.getRegion = function (grn) {
@@ -172,6 +173,17 @@ var ExperienceModel = /** @class */ (function () {
         this.rankThreshold = rankThreshold;
         return this;
     };
+    ExperienceModel.prototype.getLevelSync = function () {
+        return this.levelSync;
+    };
+    ExperienceModel.prototype.setLevelSync = function (levelSync) {
+        this.levelSync = levelSync;
+        return this;
+    };
+    ExperienceModel.prototype.withLevelSync = function (levelSync) {
+        this.levelSync = levelSync;
+        return this;
+    };
     ExperienceModel.prototype.getAcquireActionRates = function () {
         return this.acquireActionRates;
     };
@@ -195,13 +207,14 @@ var ExperienceModel = /** @class */ (function () {
             .withDefaultRankCap(data["defaultRankCap"])
             .withMaxRankCap(data["maxRankCap"])
             .withRankThreshold(Gs2Experience.Threshold.fromDict(data["rankThreshold"]))
+            .withLevelSync(Gs2Experience.LevelSyncSetting.fromDict(data["levelSync"]))
             .withAcquireActionRates(data.acquireActionRates ?
             data.acquireActionRates.map(function (item) {
                 return Gs2Experience.AcquireActionRate.fromDict(item);
             }) : null);
     };
     ExperienceModel.prototype.toDict = function () {
-        var _a;
+        var _a, _b;
         return {
             "experienceModelId": this.getExperienceModelId(),
             "name": this.getName(),
@@ -210,6 +223,7 @@ var ExperienceModel = /** @class */ (function () {
             "defaultRankCap": this.getDefaultRankCap(),
             "maxRankCap": this.getMaxRankCap(),
             "rankThreshold": (_a = this.getRankThreshold()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "levelSync": (_b = this.getLevelSync()) === null || _b === void 0 ? void 0 : _b.toDict(),
             "acquireActionRates": this.getAcquireActionRates() ?
                 this.getAcquireActionRates().map(function (item) {
                     return item.toDict();

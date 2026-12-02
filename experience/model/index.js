@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.ScriptSetting = exports.GitHubCheckoutSetting = exports.AcquireAction = exports.Status = exports.CurrentExperienceMaster = exports.AcquireActionRate = exports.Threshold = exports.ThresholdMaster = exports.ExperienceModel = exports.ExperienceModelMaster = exports.Namespace = void 0;
+exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.ScriptSetting = exports.GitHubCheckoutSetting = exports.AcquireAction = exports.LevelSync = exports.Status = exports.CurrentExperienceMaster = exports.LevelSyncSetting = exports.AcquireActionRate = exports.Threshold = exports.ThresholdMaster = exports.ExperienceModel = exports.ExperienceModelMaster = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -29,10 +29,14 @@ var Threshold_1 = tslib_1.__importDefault(require("./Threshold"));
 exports.Threshold = Threshold_1.default;
 var AcquireActionRate_1 = tslib_1.__importDefault(require("./AcquireActionRate"));
 exports.AcquireActionRate = AcquireActionRate_1.default;
+var LevelSyncSetting_1 = tslib_1.__importDefault(require("./LevelSyncSetting"));
+exports.LevelSyncSetting = LevelSyncSetting_1.default;
 var CurrentExperienceMaster_1 = tslib_1.__importDefault(require("./CurrentExperienceMaster"));
 exports.CurrentExperienceMaster = CurrentExperienceMaster_1.default;
 var Status_1 = tslib_1.__importDefault(require("./Status"));
 exports.Status = Status_1.default;
+var LevelSync_1 = tslib_1.__importDefault(require("./LevelSync"));
+exports.LevelSync = LevelSync_1.default;
 var AcquireAction_1 = tslib_1.__importDefault(require("./AcquireAction"));
 exports.AcquireAction = AcquireAction_1.default;
 var GitHubCheckoutSetting_1 = tslib_1.__importDefault(require("./GitHubCheckoutSetting"));

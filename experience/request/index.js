@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.VerifyRankCapByUserIdRequest = exports.VerifyRankCapRequest = exports.VerifyRankByUserIdRequest = exports.VerifyRankRequest = exports.DeleteStatusByUserIdRequest = exports.SetRankCapByUserIdRequest = exports.SubRankCapByUserIdRequest = exports.SubRankCapRequest = exports.AddRankCapByUserIdRequest = exports.SetExperienceByUserIdRequest = exports.SubExperienceByUserIdRequest = exports.SubExperienceRequest = exports.AddExperienceByUserIdRequest = exports.GetStatusWithSignatureByUserIdRequest = exports.GetStatusWithSignatureRequest = exports.GetStatusByUserIdRequest = exports.GetStatusRequest = exports.DescribeStatusesByUserIdRequest = exports.DescribeStatusesRequest = exports.UpdateCurrentExperienceMasterFromGitHubRequest = exports.UpdateCurrentExperienceMasterRequest = exports.PreUpdateCurrentExperienceMasterRequest = exports.GetCurrentExperienceMasterRequest = exports.ExportMasterRequest = exports.DeleteThresholdMasterRequest = exports.UpdateThresholdMasterRequest = exports.GetThresholdMasterRequest = exports.CreateThresholdMasterRequest = exports.DescribeThresholdMastersRequest = exports.GetExperienceModelRequest = exports.DescribeExperienceModelsRequest = exports.DeleteExperienceModelMasterRequest = exports.UpdateExperienceModelMasterRequest = exports.GetExperienceModelMasterRequest = exports.CreateExperienceModelMasterRequest = exports.DescribeExperienceModelMastersRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
-exports.VerifyRankCapByStampTaskRequest = exports.VerifyRankByStampTaskRequest = exports.MultiplyAcquireActionsByStampSheetRequest = exports.MultiplyAcquireActionsByUserIdRequest = exports.SetRankCapByStampSheetRequest = exports.SubRankCapByStampTaskRequest = exports.AddRankCapByStampSheetRequest = exports.SubExperienceByStampTaskRequest = exports.SetExperienceByStampSheetRequest = exports.AddExperienceByStampSheetRequest = void 0;
+exports.SetLevelSyncCapacityByStampSheetRequest = exports.SubLevelSyncCapacityByStampTaskRequest = exports.AddLevelSyncCapacityByStampSheetRequest = exports.DeleteLevelSyncByUserIdRequest = exports.SubLevelSyncCapacityByUserIdRequest = exports.SubLevelSyncCapacityRequest = exports.AddLevelSyncCapacityByUserIdRequest = exports.SetLevelSyncCapacityByUserIdRequest = exports.SetLevelSyncByUserIdRequest = exports.SetLevelSyncRequest = exports.GetLevelSyncByUserIdRequest = exports.GetLevelSyncRequest = exports.VerifyRankCapByStampTaskRequest = exports.VerifyRankByStampTaskRequest = exports.MultiplyAcquireActionsByStampSheetRequest = exports.MultiplyAcquireActionsByUserIdRequest = exports.SetRankCapByStampSheetRequest = exports.SubRankCapByStampTaskRequest = exports.AddRankCapByStampSheetRequest = exports.SubExperienceByStampTaskRequest = exports.SetExperienceByStampSheetRequest = exports.AddExperienceByStampSheetRequest = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -138,4 +138,28 @@ var VerifyRankByStampTaskRequest_1 = tslib_1.__importDefault(require("./VerifyRa
 exports.VerifyRankByStampTaskRequest = VerifyRankByStampTaskRequest_1.default;
 var VerifyRankCapByStampTaskRequest_1 = tslib_1.__importDefault(require("./VerifyRankCapByStampTaskRequest"));
 exports.VerifyRankCapByStampTaskRequest = VerifyRankCapByStampTaskRequest_1.default;
+var GetLevelSyncRequest_1 = tslib_1.__importDefault(require("./GetLevelSyncRequest"));
+exports.GetLevelSyncRequest = GetLevelSyncRequest_1.default;
+var GetLevelSyncByUserIdRequest_1 = tslib_1.__importDefault(require("./GetLevelSyncByUserIdRequest"));
+exports.GetLevelSyncByUserIdRequest = GetLevelSyncByUserIdRequest_1.default;
+var SetLevelSyncRequest_1 = tslib_1.__importDefault(require("./SetLevelSyncRequest"));
+exports.SetLevelSyncRequest = SetLevelSyncRequest_1.default;
+var SetLevelSyncByUserIdRequest_1 = tslib_1.__importDefault(require("./SetLevelSyncByUserIdRequest"));
+exports.SetLevelSyncByUserIdRequest = SetLevelSyncByUserIdRequest_1.default;
+var SetLevelSyncCapacityByUserIdRequest_1 = tslib_1.__importDefault(require("./SetLevelSyncCapacityByUserIdRequest"));
+exports.SetLevelSyncCapacityByUserIdRequest = SetLevelSyncCapacityByUserIdRequest_1.default;
+var AddLevelSyncCapacityByUserIdRequest_1 = tslib_1.__importDefault(require("./AddLevelSyncCapacityByUserIdRequest"));
+exports.AddLevelSyncCapacityByUserIdRequest = AddLevelSyncCapacityByUserIdRequest_1.default;
+var SubLevelSyncCapacityRequest_1 = tslib_1.__importDefault(require("./SubLevelSyncCapacityRequest"));
+exports.SubLevelSyncCapacityRequest = SubLevelSyncCapacityRequest_1.default;
+var SubLevelSyncCapacityByUserIdRequest_1 = tslib_1.__importDefault(require("./SubLevelSyncCapacityByUserIdRequest"));
+exports.SubLevelSyncCapacityByUserIdRequest = SubLevelSyncCapacityByUserIdRequest_1.default;
+var DeleteLevelSyncByUserIdRequest_1 = tslib_1.__importDefault(require("./DeleteLevelSyncByUserIdRequest"));
+exports.DeleteLevelSyncByUserIdRequest = DeleteLevelSyncByUserIdRequest_1.default;
+var AddLevelSyncCapacityByStampSheetRequest_1 = tslib_1.__importDefault(require("./AddLevelSyncCapacityByStampSheetRequest"));
+exports.AddLevelSyncCapacityByStampSheetRequest = AddLevelSyncCapacityByStampSheetRequest_1.default;
+var SubLevelSyncCapacityByStampTaskRequest_1 = tslib_1.__importDefault(require("./SubLevelSyncCapacityByStampTaskRequest"));
+exports.SubLevelSyncCapacityByStampTaskRequest = SubLevelSyncCapacityByStampTaskRequest_1.default;
+var SetLevelSyncCapacityByStampSheetRequest_1 = tslib_1.__importDefault(require("./SetLevelSyncCapacityByStampSheetRequest"));
+exports.SetLevelSyncCapacityByStampSheetRequest = SetLevelSyncCapacityByStampSheetRequest_1.default;
 //# sourceMappingURL=index.js.map

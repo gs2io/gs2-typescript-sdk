@@ -26,6 +26,7 @@ var VerifyRankRequest = /** @class */ (function () {
         this.propertyId = null;
         this.rankValue = null;
         this.multiplyValueSpecifyingQuantity = null;
+        this.useEffectiveRank = null;
         this.duplicationAvoider = null;
     }
     VerifyRankRequest.prototype.getRequestId = function () {
@@ -127,6 +128,17 @@ var VerifyRankRequest = /** @class */ (function () {
         this.multiplyValueSpecifyingQuantity = multiplyValueSpecifyingQuantity;
         return this;
     };
+    VerifyRankRequest.prototype.getUseEffectiveRank = function () {
+        return this.useEffectiveRank;
+    };
+    VerifyRankRequest.prototype.setUseEffectiveRank = function (useEffectiveRank) {
+        this.useEffectiveRank = useEffectiveRank;
+        return this;
+    };
+    VerifyRankRequest.prototype.withUseEffectiveRank = function (useEffectiveRank) {
+        this.useEffectiveRank = useEffectiveRank;
+        return this;
+    };
     VerifyRankRequest.prototype.getDuplicationAvoider = function () {
         return this.duplicationAvoider;
     };
@@ -146,7 +158,8 @@ var VerifyRankRequest = /** @class */ (function () {
             .withVerifyType(data["verifyType"])
             .withPropertyId(data["propertyId"])
             .withRankValue(data["rankValue"])
-            .withMultiplyValueSpecifyingQuantity(data["multiplyValueSpecifyingQuantity"]);
+            .withMultiplyValueSpecifyingQuantity(data["multiplyValueSpecifyingQuantity"])
+            .withUseEffectiveRank(data["useEffectiveRank"]);
     };
     VerifyRankRequest.prototype.toDict = function () {
         return {
@@ -157,6 +170,7 @@ var VerifyRankRequest = /** @class */ (function () {
             "propertyId": this.getPropertyId(),
             "rankValue": this.getRankValue(),
             "multiplyValueSpecifyingQuantity": this.getMultiplyValueSpecifyingQuantity(),
+            "useEffectiveRank": this.getUseEffectiveRank(),
         };
     };
     return VerifyRankRequest;
