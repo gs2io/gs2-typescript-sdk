@@ -6,6 +6,7 @@ export default class GradeModel implements IModel {
     private metadata;
     private defaultGrades;
     private experienceModelId;
+    private acquireExperienceSuffix;
     private gradeEntries;
     private acquireActionRates;
     static getRegion(grn: string): string | null;
@@ -29,6 +30,9 @@ export default class GradeModel implements IModel {
     getExperienceModelId(): string | null;
     setExperienceModelId(experienceModelId: string | null): this;
     withExperienceModelId(experienceModelId: string | null): this;
+    getAcquireExperienceSuffix(): string | null;
+    setAcquireExperienceSuffix(acquireExperienceSuffix: string | null): this;
+    withAcquireExperienceSuffix(acquireExperienceSuffix: string | null): this;
     getGradeEntries(): Gs2Grade.GradeEntryModel[] | null;
     setGradeEntries(gradeEntries: Gs2Grade.GradeEntryModel[] | null): this;
     withGradeEntries(gradeEntries: Gs2Grade.GradeEntryModel[] | null): this;

@@ -25,6 +25,7 @@ var GradeModel = /** @class */ (function () {
         this.metadata = null;
         this.defaultGrades = null;
         this.experienceModelId = null;
+        this.acquireExperienceSuffix = null;
         this.gradeEntries = null;
         this.acquireActionRates = null;
     }
@@ -149,6 +150,17 @@ var GradeModel = /** @class */ (function () {
         this.experienceModelId = experienceModelId;
         return this;
     };
+    GradeModel.prototype.getAcquireExperienceSuffix = function () {
+        return this.acquireExperienceSuffix;
+    };
+    GradeModel.prototype.setAcquireExperienceSuffix = function (acquireExperienceSuffix) {
+        this.acquireExperienceSuffix = acquireExperienceSuffix;
+        return this;
+    };
+    GradeModel.prototype.withAcquireExperienceSuffix = function (acquireExperienceSuffix) {
+        this.acquireExperienceSuffix = acquireExperienceSuffix;
+        return this;
+    };
     GradeModel.prototype.getGradeEntries = function () {
         return this.gradeEntries;
     };
@@ -184,6 +196,7 @@ var GradeModel = /** @class */ (function () {
                 return Gs2Grade.DefaultGradeModel.fromDict(item);
             }) : null)
             .withExperienceModelId(data["experienceModelId"])
+            .withAcquireExperienceSuffix(data["acquireExperienceSuffix"])
             .withGradeEntries(data.gradeEntries ?
             data.gradeEntries.map(function (item) {
                 return Gs2Grade.GradeEntryModel.fromDict(item);
@@ -203,6 +216,7 @@ var GradeModel = /** @class */ (function () {
                     return item.toDict();
                 }) : null,
             "experienceModelId": this.getExperienceModelId(),
+            "acquireExperienceSuffix": this.getAcquireExperienceSuffix(),
             "gradeEntries": this.getGradeEntries() ?
                 this.getGradeEntries().map(function (item) {
                     return item.toDict();

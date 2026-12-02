@@ -317,7 +317,7 @@ var Gs2GradeRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2GradeRestClient.prototype.createGradeModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
         var url = (((_a = Gs2GradeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model')
             .replace('{service}', 'grade')
             .replace('{region}', this.session.region)
@@ -333,8 +333,9 @@ var Gs2GradeRestClient = /** @class */ (function (_super) {
             'metadata': (_g = request.getMetadata()) !== null && _g !== void 0 ? _g : null,
             'defaultGrades': (_j = (_h = request.getDefaultGrades()) === null || _h === void 0 ? void 0 : _h.map(function (item) { return item.toDict(); })) !== null && _j !== void 0 ? _j : null,
             'experienceModelId': (_k = request.getExperienceModelId()) !== null && _k !== void 0 ? _k : null,
-            'gradeEntries': (_m = (_l = request.getGradeEntries()) === null || _l === void 0 ? void 0 : _l.map(function (item) { return item.toDict(); })) !== null && _m !== void 0 ? _m : null,
-            'acquireActionRates': (_p = (_o = request.getAcquireActionRates()) === null || _o === void 0 ? void 0 : _o.map(function (item) { return item.toDict(); })) !== null && _p !== void 0 ? _p : null,
+            'acquireExperienceSuffix': (_l = request.getAcquireExperienceSuffix()) !== null && _l !== void 0 ? _l : null,
+            'gradeEntries': (_o = (_m = request.getGradeEntries()) === null || _m === void 0 ? void 0 : _m.map(function (item) { return item.toDict(); })) !== null && _o !== void 0 ? _o : null,
+            'acquireActionRates': (_q = (_p = request.getAcquireActionRates()) === null || _p === void 0 ? void 0 : _p.map(function (item) { return item.toDict(); })) !== null && _q !== void 0 ? _q : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateGradeModelMasterResult.fromDict(data);
@@ -359,7 +360,7 @@ var Gs2GradeRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2GradeRestClient.prototype.updateGradeModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
         var url = (((_a = Gs2GradeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/{gradeName}')
             .replace('{service}', 'grade')
             .replace('{region}', this.session.region)
@@ -375,8 +376,9 @@ var Gs2GradeRestClient = /** @class */ (function (_super) {
             'metadata': (_h = request.getMetadata()) !== null && _h !== void 0 ? _h : null,
             'defaultGrades': (_k = (_j = request.getDefaultGrades()) === null || _j === void 0 ? void 0 : _j.map(function (item) { return item.toDict(); })) !== null && _k !== void 0 ? _k : null,
             'experienceModelId': (_l = request.getExperienceModelId()) !== null && _l !== void 0 ? _l : null,
-            'gradeEntries': (_o = (_m = request.getGradeEntries()) === null || _m === void 0 ? void 0 : _m.map(function (item) { return item.toDict(); })) !== null && _o !== void 0 ? _o : null,
-            'acquireActionRates': (_q = (_p = request.getAcquireActionRates()) === null || _p === void 0 ? void 0 : _p.map(function (item) { return item.toDict(); })) !== null && _q !== void 0 ? _q : null,
+            'acquireExperienceSuffix': (_m = request.getAcquireExperienceSuffix()) !== null && _m !== void 0 ? _m : null,
+            'gradeEntries': (_p = (_o = request.getGradeEntries()) === null || _o === void 0 ? void 0 : _o.map(function (item) { return item.toDict(); })) !== null && _p !== void 0 ? _p : null,
+            'acquireActionRates': (_r = (_q = request.getAcquireActionRates()) === null || _q === void 0 ? void 0 : _q.map(function (item) { return item.toDict(); })) !== null && _r !== void 0 ? _r : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateGradeModelMasterResult.fromDict(data);

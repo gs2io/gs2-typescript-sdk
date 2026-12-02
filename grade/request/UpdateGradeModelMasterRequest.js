@@ -27,6 +27,7 @@ var UpdateGradeModelMasterRequest = /** @class */ (function () {
         this.metadata = null;
         this.defaultGrades = null;
         this.experienceModelId = null;
+        this.acquireExperienceSuffix = null;
         this.gradeEntries = null;
         this.acquireActionRates = null;
     }
@@ -118,6 +119,17 @@ var UpdateGradeModelMasterRequest = /** @class */ (function () {
         this.experienceModelId = experienceModelId;
         return this;
     };
+    UpdateGradeModelMasterRequest.prototype.getAcquireExperienceSuffix = function () {
+        return this.acquireExperienceSuffix;
+    };
+    UpdateGradeModelMasterRequest.prototype.setAcquireExperienceSuffix = function (acquireExperienceSuffix) {
+        this.acquireExperienceSuffix = acquireExperienceSuffix;
+        return this;
+    };
+    UpdateGradeModelMasterRequest.prototype.withAcquireExperienceSuffix = function (acquireExperienceSuffix) {
+        this.acquireExperienceSuffix = acquireExperienceSuffix;
+        return this;
+    };
     UpdateGradeModelMasterRequest.prototype.getGradeEntries = function () {
         return this.gradeEntries;
     };
@@ -151,6 +163,7 @@ var UpdateGradeModelMasterRequest = /** @class */ (function () {
                 return Gs2Grade.DefaultGradeModel.fromDict(item);
             }) : null)
             .withExperienceModelId(data["experienceModelId"])
+            .withAcquireExperienceSuffix(data["acquireExperienceSuffix"])
             .withGradeEntries(data.gradeEntries ?
             data.gradeEntries.map(function (item) {
                 return Gs2Grade.GradeEntryModel.fromDict(item);
@@ -171,6 +184,7 @@ var UpdateGradeModelMasterRequest = /** @class */ (function () {
                     return item.toDict();
                 }) : null,
             "experienceModelId": this.getExperienceModelId(),
+            "acquireExperienceSuffix": this.getAcquireExperienceSuffix(),
             "gradeEntries": this.getGradeEntries() ?
                 this.getGradeEntries().map(function (item) {
                     return item.toDict();
