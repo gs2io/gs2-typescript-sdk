@@ -23,6 +23,8 @@ var ReceiveStatus = /** @class */ (function () {
         this.userId = null;
         this.receivedSteps = null;
         this.lastReceivedAt = null;
+        this.receivable = null;
+        this.nextReceivableAt = null;
         this.createdAt = null;
         this.updatedAt = null;
         this.revision = null;
@@ -168,6 +170,28 @@ var ReceiveStatus = /** @class */ (function () {
         this.lastReceivedAt = lastReceivedAt;
         return this;
     };
+    ReceiveStatus.prototype.getReceivable = function () {
+        return this.receivable;
+    };
+    ReceiveStatus.prototype.setReceivable = function (receivable) {
+        this.receivable = receivable;
+        return this;
+    };
+    ReceiveStatus.prototype.withReceivable = function (receivable) {
+        this.receivable = receivable;
+        return this;
+    };
+    ReceiveStatus.prototype.getNextReceivableAt = function () {
+        return this.nextReceivableAt;
+    };
+    ReceiveStatus.prototype.setNextReceivableAt = function (nextReceivableAt) {
+        this.nextReceivableAt = nextReceivableAt;
+        return this;
+    };
+    ReceiveStatus.prototype.withNextReceivableAt = function (nextReceivableAt) {
+        this.nextReceivableAt = nextReceivableAt;
+        return this;
+    };
     ReceiveStatus.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -214,6 +238,8 @@ var ReceiveStatus = /** @class */ (function () {
                 return item;
             }) : null)
             .withLastReceivedAt(data["lastReceivedAt"])
+            .withReceivable(data["receivable"])
+            .withNextReceivableAt(data["nextReceivableAt"])
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
@@ -228,6 +254,8 @@ var ReceiveStatus = /** @class */ (function () {
                     return item;
                 }) : null,
             "lastReceivedAt": this.getLastReceivedAt(),
+            "receivable": this.getReceivable(),
+            "nextReceivableAt": this.getNextReceivableAt(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),
             "revision": this.getRevision(),

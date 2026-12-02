@@ -5,6 +5,8 @@ export default class ReceiveStatus implements IModel {
     private userId;
     private receivedSteps;
     private lastReceivedAt;
+    private receivable;
+    private nextReceivableAt;
     private createdAt;
     private updatedAt;
     private revision;
@@ -30,6 +32,12 @@ export default class ReceiveStatus implements IModel {
     getLastReceivedAt(): number | null;
     setLastReceivedAt(lastReceivedAt: number | null): this;
     withLastReceivedAt(lastReceivedAt: number | null): this;
+    getReceivable(): boolean | null;
+    setReceivable(receivable: boolean | null): this;
+    withReceivable(receivable: boolean | null): this;
+    getNextReceivableAt(): number | null;
+    setNextReceivableAt(nextReceivableAt: number | null): this;
+    withNextReceivableAt(nextReceivableAt: number | null): this;
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;
