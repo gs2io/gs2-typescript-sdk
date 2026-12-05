@@ -9,7 +9,6 @@ export default class UpdateNodeModelMasterRequest implements IRequest {
     private metadata;
     private releaseVerifyActions;
     private releaseConsumeActions;
-    private restrainReturnRate;
     private premiseNodeNames;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -35,9 +34,6 @@ export default class UpdateNodeModelMasterRequest implements IRequest {
     getReleaseConsumeActions(): Gs2SkillTree.ConsumeAction[] | null;
     setReleaseConsumeActions(releaseConsumeActions: Gs2SkillTree.ConsumeAction[] | null): this;
     withReleaseConsumeActions(releaseConsumeActions: Gs2SkillTree.ConsumeAction[] | null): this;
-    getRestrainReturnRate(): number | null;
-    setRestrainReturnRate(restrainReturnRate: number | null): this;
-    withRestrainReturnRate(restrainReturnRate: number | null): this;
     getPremiseNodeNames(): string[] | null;
     setPremiseNodeNames(premiseNodeNames: string[] | null): this;
     withPremiseNodeNames(premiseNodeNames: string[] | null): this;

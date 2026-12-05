@@ -21,6 +21,7 @@ var UseByUserIdResult = /** @class */ (function () {
     function UseByUserIdResult() {
         this.item = null;
         this.campaignModel = null;
+        this.revertAcquireActions = null;
     }
     UseByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var UseByUserIdResult = /** @class */ (function () {
         this.campaignModel = campaignModel;
         return this;
     };
+    UseByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    UseByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    UseByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     UseByUserIdResult.fromDict = function (data) {
         return new UseByUserIdResult()
             .withItem(Gs2SerialKey.SerialKey.fromDict(data["item"]))
-            .withCampaignModel(Gs2SerialKey.CampaignModel.fromDict(data["campaignModel"]));
+            .withCampaignModel(Gs2SerialKey.CampaignModel.fromDict(data["campaignModel"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2SerialKey.AcquireAction.fromDict(item);
+            }) : null);
     };
     UseByUserIdResult.prototype.toDict = function () {
         var _a, _b;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "campaignModel": (_b = this.getCampaignModel()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return UseByUserIdResult;

@@ -25,8 +25,6 @@ var NodeModel = /** @class */ (function () {
         this.metadata = null;
         this.releaseVerifyActions = null;
         this.releaseConsumeActions = null;
-        this.returnAcquireActions = null;
-        this.restrainReturnRate = null;
         this.premiseNodeNames = null;
     }
     NodeModel.getRegion = function (grn) {
@@ -150,28 +148,6 @@ var NodeModel = /** @class */ (function () {
         this.releaseConsumeActions = releaseConsumeActions;
         return this;
     };
-    NodeModel.prototype.getReturnAcquireActions = function () {
-        return this.returnAcquireActions;
-    };
-    NodeModel.prototype.setReturnAcquireActions = function (returnAcquireActions) {
-        this.returnAcquireActions = returnAcquireActions;
-        return this;
-    };
-    NodeModel.prototype.withReturnAcquireActions = function (returnAcquireActions) {
-        this.returnAcquireActions = returnAcquireActions;
-        return this;
-    };
-    NodeModel.prototype.getRestrainReturnRate = function () {
-        return this.restrainReturnRate;
-    };
-    NodeModel.prototype.setRestrainReturnRate = function (restrainReturnRate) {
-        this.restrainReturnRate = restrainReturnRate;
-        return this;
-    };
-    NodeModel.prototype.withRestrainReturnRate = function (restrainReturnRate) {
-        this.restrainReturnRate = restrainReturnRate;
-        return this;
-    };
     NodeModel.prototype.getPremiseNodeNames = function () {
         return this.premiseNodeNames;
     };
@@ -199,11 +175,6 @@ var NodeModel = /** @class */ (function () {
             data.releaseConsumeActions.map(function (item) {
                 return Gs2SkillTree.ConsumeAction.fromDict(item);
             }) : null)
-            .withReturnAcquireActions(data.returnAcquireActions ?
-            data.returnAcquireActions.map(function (item) {
-                return Gs2SkillTree.AcquireAction.fromDict(item);
-            }) : null)
-            .withRestrainReturnRate(data["restrainReturnRate"])
             .withPremiseNodeNames(data.premiseNodeNames ?
             data.premiseNodeNames.map(function (item) {
                 return item;
@@ -222,11 +193,6 @@ var NodeModel = /** @class */ (function () {
                 this.getReleaseConsumeActions().map(function (item) {
                     return item.toDict();
                 }) : null,
-            "returnAcquireActions": this.getReturnAcquireActions() ?
-                this.getReturnAcquireActions().map(function (item) {
-                    return item.toDict();
-                }) : null,
-            "restrainReturnRate": this.getRestrainReturnRate(),
             "premiseNodeNames": this.getPremiseNodeNames() ?
                 this.getPremiseNodeNames().map(function (item) {
                     return item;

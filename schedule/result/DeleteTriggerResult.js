@@ -20,6 +20,7 @@ var Gs2Schedule = tslib_1.__importStar(require("../model"));
 var DeleteTriggerResult = /** @class */ (function () {
     function DeleteTriggerResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     DeleteTriggerResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var DeleteTriggerResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    DeleteTriggerResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    DeleteTriggerResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    DeleteTriggerResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     DeleteTriggerResult.fromDict = function (data) {
         return new DeleteTriggerResult()
-            .withItem(Gs2Schedule.Trigger.fromDict(data["item"]));
+            .withItem(Gs2Schedule.Trigger.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Schedule.AcquireAction.fromDict(item);
+            }) : null);
     };
     DeleteTriggerResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return DeleteTriggerResult;

@@ -7,6 +7,7 @@ export default class ConsumeSimpleItemsByUserIdRequest implements IRequest {
     private inventoryName;
     private userId;
     private consumeCounts;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -27,6 +28,9 @@ export default class ConsumeSimpleItemsByUserIdRequest implements IRequest {
     getConsumeCounts(): Gs2Inventory.ConsumeCount[] | null;
     setConsumeCounts(consumeCounts: Gs2Inventory.ConsumeCount[] | null): this;
     withConsumeCounts(consumeCounts: Gs2Inventory.ConsumeCount[] | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

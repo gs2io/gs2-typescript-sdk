@@ -51,11 +51,15 @@ export default class Gs2ExchangeRestClient extends AbstractGs2RestClient {
     getAwaitByUserId(request: Request.GetAwaitByUserIdRequest): Promise<Result.GetAwaitByUserIdResult>;
     acquire(request: Request.AcquireRequest): Promise<Result.AcquireResult>;
     acquireByUserId(request: Request.AcquireByUserIdRequest): Promise<Result.AcquireByUserIdResult>;
+    cancelAwait(request: Request.CancelAwaitRequest): Promise<Result.CancelAwaitResult>;
+    cancelAwaitByUserId(request: Request.CancelAwaitByUserIdRequest): Promise<Result.CancelAwaitByUserIdResult>;
     acquireForceByUserId(request: Request.AcquireForceByUserIdRequest): Promise<Result.AcquireForceByUserIdResult>;
     skipByUserId(request: Request.SkipByUserIdRequest): Promise<Result.SkipByUserIdResult>;
+    restoreAwaitByUserId(request: Request.RestoreAwaitByUserIdRequest): Promise<Result.RestoreAwaitByUserIdResult>;
     deleteAwait(request: Request.DeleteAwaitRequest): Promise<Result.DeleteAwaitResult>;
     deleteAwaitByUserId(request: Request.DeleteAwaitByUserIdRequest): Promise<Result.DeleteAwaitByUserIdResult>;
     createAwaitByStampSheet(request: Request.CreateAwaitByStampSheetRequest): Promise<Result.CreateAwaitByStampSheetResult>;
+    restoreAwaitByStampSheet(request: Request.RestoreAwaitByStampSheetRequest): Promise<Result.RestoreAwaitByStampSheetResult>;
     acquireForceByStampSheet(request: Request.AcquireForceByStampSheetRequest): Promise<Result.AcquireForceByStampSheetResult>;
     skipByStampSheet(request: Request.SkipByStampSheetRequest): Promise<Result.SkipByStampSheetResult>;
     deleteAwaitByStampTask(request: Request.DeleteAwaitByStampTaskRequest): Promise<Result.DeleteAwaitByStampTaskResult>;

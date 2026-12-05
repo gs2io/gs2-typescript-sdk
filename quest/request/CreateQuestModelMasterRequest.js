@@ -31,6 +31,7 @@ var CreateQuestModelMasterRequest = /** @class */ (function () {
         this.firstCompleteAcquireActions = null;
         this.verifyActions = null;
         this.consumeActions = null;
+        this.failedAcquireActionsMode = null;
         this.failedAcquireActions = null;
         this.premiseQuestNames = null;
     }
@@ -166,6 +167,17 @@ var CreateQuestModelMasterRequest = /** @class */ (function () {
         this.consumeActions = consumeActions;
         return this;
     };
+    CreateQuestModelMasterRequest.prototype.getFailedAcquireActionsMode = function () {
+        return this.failedAcquireActionsMode;
+    };
+    CreateQuestModelMasterRequest.prototype.setFailedAcquireActionsMode = function (failedAcquireActionsMode) {
+        this.failedAcquireActionsMode = failedAcquireActionsMode;
+        return this;
+    };
+    CreateQuestModelMasterRequest.prototype.withFailedAcquireActionsMode = function (failedAcquireActionsMode) {
+        this.failedAcquireActionsMode = failedAcquireActionsMode;
+        return this;
+    };
     CreateQuestModelMasterRequest.prototype.getFailedAcquireActions = function () {
         return this.failedAcquireActions;
     };
@@ -212,6 +224,7 @@ var CreateQuestModelMasterRequest = /** @class */ (function () {
             data.consumeActions.map(function (item) {
                 return Gs2Quest.ConsumeAction.fromDict(item);
             }) : null)
+            .withFailedAcquireActionsMode(data["failedAcquireActionsMode"])
             .withFailedAcquireActions(data.failedAcquireActions ?
             data.failedAcquireActions.map(function (item) {
                 return Gs2Quest.AcquireAction.fromDict(item);
@@ -245,6 +258,7 @@ var CreateQuestModelMasterRequest = /** @class */ (function () {
                 this.getConsumeActions().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "failedAcquireActionsMode": this.getFailedAcquireActionsMode(),
             "failedAcquireActions": this.getFailedAcquireActions() ?
                 this.getFailedAcquireActions().map(function (item) {
                     return item.toDict();

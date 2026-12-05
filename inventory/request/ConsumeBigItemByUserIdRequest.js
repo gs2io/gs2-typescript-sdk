@@ -24,6 +24,7 @@ var ConsumeBigItemByUserIdRequest = /** @class */ (function () {
         this.userId = null;
         this.itemName = null;
         this.consumeCount = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -104,6 +105,17 @@ var ConsumeBigItemByUserIdRequest = /** @class */ (function () {
         this.consumeCount = consumeCount;
         return this;
     };
+    ConsumeBigItemByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    ConsumeBigItemByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    ConsumeBigItemByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     ConsumeBigItemByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -133,6 +145,7 @@ var ConsumeBigItemByUserIdRequest = /** @class */ (function () {
             .withUserId(data["userId"])
             .withItemName(data["itemName"])
             .withConsumeCount(data["consumeCount"])
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     ConsumeBigItemByUserIdRequest.prototype.toDict = function () {
@@ -142,6 +155,7 @@ var ConsumeBigItemByUserIdRequest = /** @class */ (function () {
             "userId": this.getUserId(),
             "itemName": this.getItemName(),
             "consumeCount": this.getConsumeCount(),
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

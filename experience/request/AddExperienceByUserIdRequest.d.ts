@@ -8,6 +8,7 @@ export default class AddExperienceByUserIdRequest implements IRequest {
     private propertyId;
     private experienceValue;
     private truncateExperienceWhenRankUp;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -34,6 +35,9 @@ export default class AddExperienceByUserIdRequest implements IRequest {
     getTruncateExperienceWhenRankUp(): boolean | null;
     setTruncateExperienceWhenRankUp(truncateExperienceWhenRankUp: boolean | null): this;
     withTruncateExperienceWhenRankUp(truncateExperienceWhenRankUp: boolean | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2SkillTree = tslib_1.__importStar(require("../model"));
 var MarkReleaseByUserIdRequest = /** @class */ (function () {
     function MarkReleaseByUserIdRequest() {
         this.requestId = null;
@@ -23,6 +25,7 @@ var MarkReleaseByUserIdRequest = /** @class */ (function () {
         this.userId = null;
         this.propertyId = null;
         this.nodeModelNames = null;
+        this.revertAcquireActions = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -92,6 +95,17 @@ var MarkReleaseByUserIdRequest = /** @class */ (function () {
         this.nodeModelNames = nodeModelNames;
         return this;
     };
+    MarkReleaseByUserIdRequest.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    MarkReleaseByUserIdRequest.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    MarkReleaseByUserIdRequest.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     MarkReleaseByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -123,6 +137,10 @@ var MarkReleaseByUserIdRequest = /** @class */ (function () {
             data.nodeModelNames.map(function (item) {
                 return item;
             }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2SkillTree.AcquireAction.fromDict(item);
+            }) : null)
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     MarkReleaseByUserIdRequest.prototype.toDict = function () {
@@ -133,6 +151,10 @@ var MarkReleaseByUserIdRequest = /** @class */ (function () {
             "nodeModelNames": this.getNodeModelNames() ?
                 this.getNodeModelNames().map(function (item) {
                     return item;
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
                 }) : null,
             "timeOffsetToken": this.getTimeOffsetToken(),
         };

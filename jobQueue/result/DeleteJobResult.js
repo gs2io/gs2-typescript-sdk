@@ -20,6 +20,7 @@ var Gs2JobQueue = tslib_1.__importStar(require("../model"));
 var DeleteJobResult = /** @class */ (function () {
     function DeleteJobResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     DeleteJobResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var DeleteJobResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    DeleteJobResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    DeleteJobResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    DeleteJobResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     DeleteJobResult.fromDict = function (data) {
         return new DeleteJobResult()
-            .withItem(Gs2JobQueue.Job.fromDict(data["item"]));
+            .withItem(Gs2JobQueue.Job.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2JobQueue.AcquireAction.fromDict(item);
+            }) : null);
     };
     DeleteJobResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return DeleteJobResult;

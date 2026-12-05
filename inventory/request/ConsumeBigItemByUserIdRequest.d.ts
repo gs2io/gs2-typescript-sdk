@@ -7,6 +7,7 @@ export default class ConsumeBigItemByUserIdRequest implements IRequest {
     private userId;
     private itemName;
     private consumeCount;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -30,6 +31,9 @@ export default class ConsumeBigItemByUserIdRequest implements IRequest {
     getConsumeCount(): string | null;
     setConsumeCount(consumeCount: string | null): this;
     withConsumeCount(consumeCount: string | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

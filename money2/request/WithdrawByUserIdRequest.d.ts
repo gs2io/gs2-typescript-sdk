@@ -7,6 +7,7 @@ export default class WithdrawByUserIdRequest implements IRequest {
     private slot;
     private withdrawCount;
     private paidOnly;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -30,6 +31,9 @@ export default class WithdrawByUserIdRequest implements IRequest {
     getPaidOnly(): boolean | null;
     setPaidOnly(paidOnly: boolean | null): this;
     withPaidOnly(paidOnly: boolean | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

@@ -9,4 +9,5 @@ import MobileNotificationMessage from "./MobileNotificationMessage";
 import LogSetting from "./LogSetting";
 import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
-export { Namespace, Point, AdMob, UnityAd, AppLovinMax, ScriptSetting, NotificationSetting, MobileNotificationMessage, LogSetting, TransactionSetting, TransactionSettingV2, };
+import AcquireAction from "./AcquireAction";
+export { Namespace, Point, AdMob, UnityAd, AppLovinMax, ScriptSetting, NotificationSetting, MobileNotificationMessage, LogSetting, TransactionSetting, TransactionSettingV2, AcquireAction, };

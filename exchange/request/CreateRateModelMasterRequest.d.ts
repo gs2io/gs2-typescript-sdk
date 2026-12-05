@@ -10,6 +10,8 @@ export default class CreateRateModelMasterRequest implements IRequest {
     private timingType;
     private lockTime;
     private acquireActions;
+    private cancelMode;
+    private cancelAcquireActions;
     private verifyActions;
     private consumeActions;
     getRequestId(): string | null;
@@ -39,6 +41,12 @@ export default class CreateRateModelMasterRequest implements IRequest {
     getAcquireActions(): Gs2Exchange.AcquireAction[] | null;
     setAcquireActions(acquireActions: Gs2Exchange.AcquireAction[] | null): this;
     withAcquireActions(acquireActions: Gs2Exchange.AcquireAction[] | null): this;
+    getCancelMode(): string | null;
+    setCancelMode(cancelMode: string | null): this;
+    withCancelMode(cancelMode: string | null): this;
+    getCancelAcquireActions(): Gs2Exchange.AcquireAction[] | null;
+    setCancelAcquireActions(cancelAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
+    withCancelAcquireActions(cancelAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
     getVerifyActions(): Gs2Exchange.VerifyAction[] | null;
     setVerifyActions(verifyActions: Gs2Exchange.VerifyAction[] | null): this;
     withVerifyActions(verifyActions: Gs2Exchange.VerifyAction[] | null): this;

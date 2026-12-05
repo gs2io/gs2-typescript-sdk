@@ -21,6 +21,7 @@ var MarkReceivedResult = /** @class */ (function () {
     function MarkReceivedResult() {
         this.item = null;
         this.bonusModel = null;
+        this.revertAcquireActions = null;
     }
     MarkReceivedResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var MarkReceivedResult = /** @class */ (function () {
         this.bonusModel = bonusModel;
         return this;
     };
+    MarkReceivedResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    MarkReceivedResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    MarkReceivedResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     MarkReceivedResult.fromDict = function (data) {
         return new MarkReceivedResult()
             .withItem(Gs2LoginReward.ReceiveStatus.fromDict(data["item"]))
-            .withBonusModel(Gs2LoginReward.BonusModel.fromDict(data["bonusModel"]));
+            .withBonusModel(Gs2LoginReward.BonusModel.fromDict(data["bonusModel"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2LoginReward.AcquireAction.fromDict(item);
+            }) : null);
     };
     MarkReceivedResult.prototype.toDict = function () {
         var _a, _b;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "bonusModel": (_b = this.getBonusModel()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return MarkReceivedResult;

@@ -774,7 +774,7 @@ var Gs2ExperienceRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2ExperienceRestClient.prototype.addExperienceByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
         var url = (((_a = Gs2ExperienceRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/model/{experienceName}/property/{propertyId}')
             .replace('{service}', 'experience')
             .replace('{region}', this.session.region)
@@ -796,6 +796,7 @@ var Gs2ExperienceRestClient = /** @class */ (function (_super) {
             'contextStack': (_m = request.getContextStack()) !== null && _m !== void 0 ? _m : null,
             'experienceValue': (_o = request.getExperienceValue()) !== null && _o !== void 0 ? _o : null,
             'truncateExperienceWhenRankUp': (_p = request.getTruncateExperienceWhenRankUp()) !== null && _p !== void 0 ? _p : null,
+            'ignoreBuff': (_q = request.getIgnoreBuff()) !== null && _q !== void 0 ? _q : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.AddExperienceByUserIdResult.fromDict(data);
@@ -828,7 +829,7 @@ var Gs2ExperienceRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2ExperienceRestClient.prototype.subExperienceByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
         var url = (((_a = Gs2ExperienceRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/model/{experienceName}/property/{propertyId}/sub')
             .replace('{service}', 'experience')
             .replace('{region}', this.session.region)
@@ -849,6 +850,7 @@ var Gs2ExperienceRestClient = /** @class */ (function (_super) {
         var body = {
             'contextStack': (_m = request.getContextStack()) !== null && _m !== void 0 ? _m : null,
             'experienceValue': (_o = request.getExperienceValue()) !== null && _o !== void 0 ? _o : null,
+            'ignoreBuff': (_p = request.getIgnoreBuff()) !== null && _p !== void 0 ? _p : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.SubExperienceByUserIdResult.fromDict(data);

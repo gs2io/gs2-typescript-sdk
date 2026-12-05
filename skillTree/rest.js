@@ -354,7 +354,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2SkillTreeRestClient.prototype.createNodeModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
         var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model')
             .replace('{service}', 'skill-tree')
             .replace('{region}', this.session.region)
@@ -370,8 +370,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
             'metadata': (_g = request.getMetadata()) !== null && _g !== void 0 ? _g : null,
             'releaseVerifyActions': (_j = (_h = request.getReleaseVerifyActions()) === null || _h === void 0 ? void 0 : _h.map(function (item) { return item.toDict(); })) !== null && _j !== void 0 ? _j : null,
             'releaseConsumeActions': (_l = (_k = request.getReleaseConsumeActions()) === null || _k === void 0 ? void 0 : _k.map(function (item) { return item.toDict(); })) !== null && _l !== void 0 ? _l : null,
-            'restrainReturnRate': (_m = request.getRestrainReturnRate()) !== null && _m !== void 0 ? _m : null,
-            'premiseNodeNames': (_o = request.getPremiseNodeNames()) !== null && _o !== void 0 ? _o : null,
+            'premiseNodeNames': (_m = request.getPremiseNodeNames()) !== null && _m !== void 0 ? _m : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateNodeModelMasterResult.fromDict(data);
@@ -396,7 +395,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2SkillTreeRestClient.prototype.updateNodeModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
         var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/{nodeModelName}')
             .replace('{service}', 'skill-tree')
             .replace('{region}', this.session.region)
@@ -412,8 +411,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
             'metadata': (_h = request.getMetadata()) !== null && _h !== void 0 ? _h : null,
             'releaseVerifyActions': (_k = (_j = request.getReleaseVerifyActions()) === null || _j === void 0 ? void 0 : _j.map(function (item) { return item.toDict(); })) !== null && _k !== void 0 ? _k : null,
             'releaseConsumeActions': (_m = (_l = request.getReleaseConsumeActions()) === null || _l === void 0 ? void 0 : _l.map(function (item) { return item.toDict(); })) !== null && _m !== void 0 ? _m : null,
-            'restrainReturnRate': (_o = request.getRestrainReturnRate()) !== null && _o !== void 0 ? _o : null,
-            'premiseNodeNames': (_p = request.getPremiseNodeNames()) !== null && _p !== void 0 ? _p : null,
+            'premiseNodeNames': (_o = request.getPremiseNodeNames()) !== null && _o !== void 0 ? _o : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateNodeModelMasterResult.fromDict(data);
@@ -438,7 +436,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2SkillTreeRestClient.prototype.markReleaseByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
         var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/{propertyId}/node/release/mark')
             .replace('{service}', 'skill-tree')
             .replace('{region}', this.session.region)
@@ -458,6 +456,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
         var body = {
             'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
             'nodeModelNames': (_l = request.getNodeModelNames()) !== null && _l !== void 0 ? _l : null,
+            'revertAcquireActions': (_o = (_m = request.getRevertAcquireActions()) === null || _m === void 0 ? void 0 : _m.map(function (item) { return item.toDict(); })) !== null && _o !== void 0 ? _o : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.MarkReleaseByUserIdResult.fromDict(data);
@@ -514,110 +513,6 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.ReleaseByUserIdResult.fromDict(data);
-        });
-    };
-    Gs2SkillTreeRestClient.prototype.markRestrain = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
-        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/me/status/{propertyId}/node/restrain/mark')
-            .replace('{service}', 'skill-tree')
-            .replace('{region}', this.session.region)
-            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
-            .replace('{propertyId}', String((_d = request.getPropertyId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getPropertyId()) !== null && _e !== void 0 ? _e : 'null'));
-        var headers = this.createAuthorizedHeaders();
-        if (request.getRequestId()) {
-            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
-        }
-        if (request.getAccessToken()) {
-            headers['X-GS2-ACCESS-TOKEN'] = (_f = request.getAccessToken()) !== null && _f !== void 0 ? _f : null;
-        }
-        if (request.getDuplicationAvoider()) {
-            headers['X-GS2-DUPLICATION-AVOIDER'] = (_g = request.getDuplicationAvoider()) !== null && _g !== void 0 ? _g : null;
-        }
-        var body = {
-            'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
-            'nodeModelNames': (_j = request.getNodeModelNames()) !== null && _j !== void 0 ? _j : null,
-        };
-        return this.request('POST', url, headers, undefined, body).then(function (data) {
-            return Result.MarkRestrainResult.fromDict(data);
-        });
-    };
-    Gs2SkillTreeRestClient.prototype.markRestrainByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
-        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain/mark')
-            .replace('{service}', 'skill-tree')
-            .replace('{region}', this.session.region)
-            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
-            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'))
-            .replace('{propertyId}', String((_f = request.getPropertyId()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getPropertyId()) !== null && _g !== void 0 ? _g : 'null'));
-        var headers = this.createAuthorizedHeaders();
-        if (request.getRequestId()) {
-            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
-        }
-        if (request.getDuplicationAvoider()) {
-            headers['X-GS2-DUPLICATION-AVOIDER'] = (_h = request.getDuplicationAvoider()) !== null && _h !== void 0 ? _h : null;
-        }
-        if (request.getTimeOffsetToken()) {
-            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_j = request.getTimeOffsetToken()) !== null && _j !== void 0 ? _j : null;
-        }
-        var body = {
-            'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
-            'nodeModelNames': (_l = request.getNodeModelNames()) !== null && _l !== void 0 ? _l : null,
-        };
-        return this.request('POST', url, headers, undefined, body).then(function (data) {
-            return Result.MarkRestrainByUserIdResult.fromDict(data);
-        });
-    };
-    Gs2SkillTreeRestClient.prototype.restrain = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
-        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/me/status/{propertyId}/node/restrain')
-            .replace('{service}', 'skill-tree')
-            .replace('{region}', this.session.region)
-            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
-            .replace('{propertyId}', String((_d = request.getPropertyId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getPropertyId()) !== null && _e !== void 0 ? _e : 'null'));
-        var headers = this.createAuthorizedHeaders();
-        if (request.getRequestId()) {
-            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
-        }
-        if (request.getAccessToken()) {
-            headers['X-GS2-ACCESS-TOKEN'] = (_f = request.getAccessToken()) !== null && _f !== void 0 ? _f : null;
-        }
-        if (request.getDuplicationAvoider()) {
-            headers['X-GS2-DUPLICATION-AVOIDER'] = (_g = request.getDuplicationAvoider()) !== null && _g !== void 0 ? _g : null;
-        }
-        var body = {
-            'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
-            'nodeModelNames': (_j = request.getNodeModelNames()) !== null && _j !== void 0 ? _j : null,
-            'config': (_l = (_k = request.getConfig()) === null || _k === void 0 ? void 0 : _k.map(function (item) { return item.toDict(); })) !== null && _l !== void 0 ? _l : null,
-        };
-        return this.request('POST', url, headers, undefined, body).then(function (data) {
-            return Result.RestrainResult.fromDict(data);
-        });
-    };
-    Gs2SkillTreeRestClient.prototype.restrainByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
-        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/{propertyId}/node/restrain')
-            .replace('{service}', 'skill-tree')
-            .replace('{region}', this.session.region)
-            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
-            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'))
-            .replace('{propertyId}', String((_f = request.getPropertyId()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getPropertyId()) !== null && _g !== void 0 ? _g : 'null'));
-        var headers = this.createAuthorizedHeaders();
-        if (request.getRequestId()) {
-            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
-        }
-        if (request.getDuplicationAvoider()) {
-            headers['X-GS2-DUPLICATION-AVOIDER'] = (_h = request.getDuplicationAvoider()) !== null && _h !== void 0 ? _h : null;
-        }
-        if (request.getTimeOffsetToken()) {
-            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_j = request.getTimeOffsetToken()) !== null && _j !== void 0 ? _j : null;
-        }
-        var body = {
-            'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
-            'nodeModelNames': (_l = request.getNodeModelNames()) !== null && _l !== void 0 ? _l : null,
-            'config': (_o = (_m = request.getConfig()) === null || _m === void 0 ? void 0 : _m.map(function (item) { return item.toDict(); })) !== null && _o !== void 0 ? _o : null,
-        };
-        return this.request('POST', url, headers, undefined, body).then(function (data) {
-            return Result.RestrainByUserIdResult.fromDict(data);
         });
     };
     Gs2SkillTreeRestClient.prototype.describeStatuses = function (request) {
@@ -811,6 +706,56 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
             return Result.ResetByUserIdResult.fromDict(data);
         });
     };
+    Gs2SkillTreeRestClient.prototype.markResetByUserId = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/{propertyId}/reset/mark')
+            .replace('{service}', 'skill-tree')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'))
+            .replace('{propertyId}', String((_f = request.getPropertyId()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getPropertyId()) !== null && _g !== void 0 ? _g : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_h = request.getDuplicationAvoider()) !== null && _h !== void 0 ? _h : null;
+        }
+        if (request.getTimeOffsetToken()) {
+            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_j = request.getTimeOffsetToken()) !== null && _j !== void 0 ? _j : null;
+        }
+        var body = {
+            'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.MarkResetByUserIdResult.fromDict(data);
+        });
+    };
+    Gs2SkillTreeRestClient.prototype.restoreStatusByUserId = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/restore')
+            .replace('{service}', 'skill-tree')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_f = request.getDuplicationAvoider()) !== null && _f !== void 0 ? _f : null;
+        }
+        if (request.getTimeOffsetToken()) {
+            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_g = request.getTimeOffsetToken()) !== null && _g !== void 0 ? _g : null;
+        }
+        var body = {
+            'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
+            'status': (_k = (_j = request.getStatus()) === null || _j === void 0 ? void 0 : _j.toDict()) !== null && _k !== void 0 ? _k : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.RestoreStatusByUserIdResult.fromDict(data);
+        });
+    };
     Gs2SkillTreeRestClient.prototype.markReleaseByStampSheet = function (request) {
         var _a, _b, _c, _d;
         var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/status/release')
@@ -829,9 +774,9 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
             return Result.MarkReleaseByStampSheetResult.fromDict(data);
         });
     };
-    Gs2SkillTreeRestClient.prototype.markRestrainByStampTask = function (request) {
+    Gs2SkillTreeRestClient.prototype.markResetByStampTask = function (request) {
         var _a, _b, _c, _d;
-        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/status/restrain')
+        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/status/reset/mark')
             .replace('{service}', 'skill-tree')
             .replace('{region}', this.session.region);
         var headers = this.createAuthorizedHeaders();
@@ -844,7 +789,25 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
             'keyId': (_d = request.getKeyId()) !== null && _d !== void 0 ? _d : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
-            return Result.MarkRestrainByStampTaskResult.fromDict(data);
+            return Result.MarkResetByStampTaskResult.fromDict(data);
+        });
+    };
+    Gs2SkillTreeRestClient.prototype.restoreStatusByStampSheet = function (request) {
+        var _a, _b, _c, _d;
+        var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/status/restore')
+            .replace('{service}', 'skill-tree')
+            .replace('{region}', this.session.region);
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_b = request.getContextStack()) !== null && _b !== void 0 ? _b : null,
+            'stampSheet': (_c = request.getStampSheet()) !== null && _c !== void 0 ? _c : null,
+            'keyId': (_d = request.getKeyId()) !== null && _d !== void 0 ? _d : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.RestoreStatusByStampSheetResult.fromDict(data);
         });
     };
     Gs2SkillTreeRestClient.prototype.verifyStatusByStampTask = function (request) {

@@ -7,6 +7,7 @@ export default class AcquireSimpleItemsByUserIdRequest implements IRequest {
     private inventoryName;
     private userId;
     private acquireCounts;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -27,6 +28,9 @@ export default class AcquireSimpleItemsByUserIdRequest implements IRequest {
     getAcquireCounts(): Gs2Inventory.AcquireCount[] | null;
     setAcquireCounts(acquireCounts: Gs2Inventory.AcquireCount[] | null): this;
     withAcquireCounts(acquireCounts: Gs2Inventory.AcquireCount[] | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

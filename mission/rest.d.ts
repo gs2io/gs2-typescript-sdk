@@ -14,6 +14,7 @@ export default class Gs2MissionRestClient extends AbstractGs2RestClient {
     receiveByUserId(request: Request.ReceiveByUserIdRequest): Promise<Result.ReceiveByUserIdResult>;
     batchReceiveByUserId(request: Request.BatchReceiveByUserIdRequest): Promise<Result.BatchReceiveByUserIdResult>;
     revertReceiveByUserId(request: Request.RevertReceiveByUserIdRequest): Promise<Result.RevertReceiveByUserIdResult>;
+    batchRevertReceiveByUserId(request: Request.BatchRevertReceiveByUserIdRequest): Promise<Result.BatchRevertReceiveByUserIdResult>;
     getComplete(request: Request.GetCompleteRequest): Promise<Result.GetCompleteResult>;
     getCompleteByUserId(request: Request.GetCompleteByUserIdRequest): Promise<Result.GetCompleteByUserIdResult>;
     evaluateComplete(request: Request.EvaluateCompleteRequest): Promise<Result.EvaluateCompleteResult>;
@@ -24,6 +25,7 @@ export default class Gs2MissionRestClient extends AbstractGs2RestClient {
     receiveByStampTask(request: Request.ReceiveByStampTaskRequest): Promise<Result.ReceiveByStampTaskResult>;
     batchReceiveByStampTask(request: Request.BatchReceiveByStampTaskRequest): Promise<Result.BatchReceiveByStampTaskResult>;
     revertReceiveByStampSheet(request: Request.RevertReceiveByStampSheetRequest): Promise<Result.RevertReceiveByStampSheetResult>;
+    batchRevertReceiveByStampSheet(request: Request.BatchRevertReceiveByStampSheetRequest): Promise<Result.BatchRevertReceiveByStampSheetResult>;
     verifyCompleteByStampTask(request: Request.VerifyCompleteByStampTaskRequest): Promise<Result.VerifyCompleteByStampTaskResult>;
     describeCounterModelMasters(request: Request.DescribeCounterModelMastersRequest): Promise<Result.DescribeCounterModelMastersResult>;
     createCounterModelMaster(request: Request.CreateCounterModelMasterRequest): Promise<Result.CreateCounterModelMasterResult>;

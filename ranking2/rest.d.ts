@@ -46,6 +46,7 @@ export default class Gs2Ranking2RestClient extends AbstractGs2RestClient {
     getGlobalRankingReceivedRewardByUserId(request: Request.GetGlobalRankingReceivedRewardByUserIdRequest): Promise<Result.GetGlobalRankingReceivedRewardByUserIdResult>;
     deleteGlobalRankingReceivedRewardByUserId(request: Request.DeleteGlobalRankingReceivedRewardByUserIdRequest): Promise<Result.DeleteGlobalRankingReceivedRewardByUserIdResult>;
     createGlobalRankingReceivedRewardByStampTask(request: Request.CreateGlobalRankingReceivedRewardByStampTaskRequest): Promise<Result.CreateGlobalRankingReceivedRewardByStampTaskResult>;
+    deleteGlobalRankingReceivedRewardByStampSheet(request: Request.DeleteGlobalRankingReceivedRewardByStampSheetRequest): Promise<Result.DeleteGlobalRankingReceivedRewardByStampSheetResult>;
     describeGlobalRankings(request: Request.DescribeGlobalRankingsRequest): Promise<Result.DescribeGlobalRankingsResult>;
     describeGlobalRankingsByUserId(request: Request.DescribeGlobalRankingsByUserIdRequest): Promise<Result.DescribeGlobalRankingsByUserIdResult>;
     getGlobalRanking(request: Request.GetGlobalRankingRequest): Promise<Result.GetGlobalRankingResult>;
@@ -77,6 +78,7 @@ export default class Gs2Ranking2RestClient extends AbstractGs2RestClient {
     getClusterRankingReceivedRewardByUserId(request: Request.GetClusterRankingReceivedRewardByUserIdRequest): Promise<Result.GetClusterRankingReceivedRewardByUserIdResult>;
     deleteClusterRankingReceivedRewardByUserId(request: Request.DeleteClusterRankingReceivedRewardByUserIdRequest): Promise<Result.DeleteClusterRankingReceivedRewardByUserIdResult>;
     createClusterRankingReceivedRewardByStampTask(request: Request.CreateClusterRankingReceivedRewardByStampTaskRequest): Promise<Result.CreateClusterRankingReceivedRewardByStampTaskResult>;
+    deleteClusterRankingReceivedRewardByStampSheet(request: Request.DeleteClusterRankingReceivedRewardByStampSheetRequest): Promise<Result.DeleteClusterRankingReceivedRewardByStampSheetResult>;
     describeClusterRankings(request: Request.DescribeClusterRankingsRequest): Promise<Result.DescribeClusterRankingsResult>;
     describeClusterRankingsByUserId(request: Request.DescribeClusterRankingsByUserIdRequest): Promise<Result.DescribeClusterRankingsByUserIdResult>;
     getClusterRanking(request: Request.GetClusterRankingRequest): Promise<Result.GetClusterRankingResult>;

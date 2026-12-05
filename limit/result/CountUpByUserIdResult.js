@@ -20,6 +20,7 @@ var Gs2Limit = tslib_1.__importStar(require("../model"));
 var CountUpByUserIdResult = /** @class */ (function () {
     function CountUpByUserIdResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     CountUpByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var CountUpByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    CountUpByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    CountUpByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    CountUpByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     CountUpByUserIdResult.fromDict = function (data) {
         return new CountUpByUserIdResult()
-            .withItem(Gs2Limit.Counter.fromDict(data["item"]));
+            .withItem(Gs2Limit.Counter.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Limit.AcquireAction.fromDict(item);
+            }) : null);
     };
     CountUpByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return CountUpByUserIdResult;

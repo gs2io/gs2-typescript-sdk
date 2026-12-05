@@ -21,6 +21,7 @@ var SubLevelSyncCapacityResult = /** @class */ (function () {
     function SubLevelSyncCapacityResult() {
         this.item = null;
         this.experienceModel = null;
+        this.revertAcquireActions = null;
     }
     SubLevelSyncCapacityResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var SubLevelSyncCapacityResult = /** @class */ (function () {
         this.experienceModel = experienceModel;
         return this;
     };
+    SubLevelSyncCapacityResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    SubLevelSyncCapacityResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    SubLevelSyncCapacityResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     SubLevelSyncCapacityResult.fromDict = function (data) {
         return new SubLevelSyncCapacityResult()
             .withItem(Gs2Experience.LevelSync.fromDict(data["item"]))
-            .withExperienceModel(Gs2Experience.ExperienceModel.fromDict(data["experienceModel"]));
+            .withExperienceModel(Gs2Experience.ExperienceModel.fromDict(data["experienceModel"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Experience.AcquireAction.fromDict(item);
+            }) : null);
     };
     SubLevelSyncCapacityResult.prototype.toDict = function () {
         var _a, _b;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "experienceModel": (_b = this.getExperienceModel()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return SubLevelSyncCapacityResult;

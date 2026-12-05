@@ -46,9 +46,11 @@ export default class Gs2EnhanceRestClient extends AbstractGs2RestClient {
     startByUserId(request: Request.StartByUserIdRequest): Promise<Result.StartByUserIdResult>;
     end(request: Request.EndRequest): Promise<Result.EndResult>;
     endByUserId(request: Request.EndByUserIdRequest): Promise<Result.EndByUserIdResult>;
+    restoreProgressByUserId(request: Request.RestoreProgressByUserIdRequest): Promise<Result.RestoreProgressByUserIdResult>;
     deleteProgress(request: Request.DeleteProgressRequest): Promise<Result.DeleteProgressResult>;
     deleteProgressByUserId(request: Request.DeleteProgressByUserIdRequest): Promise<Result.DeleteProgressByUserIdResult>;
     createProgressByStampSheet(request: Request.CreateProgressByStampSheetRequest): Promise<Result.CreateProgressByStampSheetResult>;
+    restoreProgressByStampSheet(request: Request.RestoreProgressByStampSheetRequest): Promise<Result.RestoreProgressByStampSheetResult>;
     deleteProgressByStampTask(request: Request.DeleteProgressByStampTaskRequest): Promise<Result.DeleteProgressByStampTaskResult>;
     exportMaster(request: Request.ExportMasterRequest): Promise<Result.ExportMasterResult>;
     getCurrentRateMaster(request: Request.GetCurrentRateMasterRequest): Promise<Result.GetCurrentRateMasterResult>;

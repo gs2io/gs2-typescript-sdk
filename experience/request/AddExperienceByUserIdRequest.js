@@ -25,6 +25,7 @@ var AddExperienceByUserIdRequest = /** @class */ (function () {
         this.propertyId = null;
         this.experienceValue = null;
         this.truncateExperienceWhenRankUp = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -116,6 +117,17 @@ var AddExperienceByUserIdRequest = /** @class */ (function () {
         this.truncateExperienceWhenRankUp = truncateExperienceWhenRankUp;
         return this;
     };
+    AddExperienceByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    AddExperienceByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    AddExperienceByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     AddExperienceByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -146,6 +158,7 @@ var AddExperienceByUserIdRequest = /** @class */ (function () {
             .withPropertyId(data["propertyId"])
             .withExperienceValue(data["experienceValue"])
             .withTruncateExperienceWhenRankUp(data["truncateExperienceWhenRankUp"])
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     AddExperienceByUserIdRequest.prototype.toDict = function () {
@@ -156,6 +169,7 @@ var AddExperienceByUserIdRequest = /** @class */ (function () {
             "propertyId": this.getPropertyId(),
             "experienceValue": this.getExperienceValue(),
             "truncateExperienceWhenRankUp": this.getTruncateExperienceWhenRankUp(),
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

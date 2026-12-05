@@ -399,7 +399,7 @@ var Gs2MoneyRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2MoneyRestClient.prototype.depositByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
         var url = (((_a = Gs2MoneyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/wallet/{slot}/deposit')
             .replace('{service}', 'money')
             .replace('{region}', this.session.region)
@@ -420,6 +420,7 @@ var Gs2MoneyRestClient = /** @class */ (function (_super) {
             'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
             'price': (_l = request.getPrice()) !== null && _l !== void 0 ? _l : null,
             'count': (_m = request.getCount()) !== null && _m !== void 0 ? _m : null,
+            'ignoreBuff': (_o = request.getIgnoreBuff()) !== null && _o !== void 0 ? _o : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.DepositByUserIdResult.fromDict(data);
@@ -452,7 +453,7 @@ var Gs2MoneyRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2MoneyRestClient.prototype.withdrawByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
         var url = (((_a = Gs2MoneyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/wallet/{slot}/withdraw')
             .replace('{service}', 'money')
             .replace('{region}', this.session.region)
@@ -473,6 +474,7 @@ var Gs2MoneyRestClient = /** @class */ (function (_super) {
             'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
             'count': (_l = request.getCount()) !== null && _l !== void 0 ? _l : null,
             'paidOnly': (_m = request.getPaidOnly()) !== null && _m !== void 0 ? _m : null,
+            'ignoreBuff': (_o = request.getIgnoreBuff()) !== null && _o !== void 0 ? _o : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.WithdrawByUserIdResult.fromDict(data);

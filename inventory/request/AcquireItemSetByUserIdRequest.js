@@ -27,6 +27,7 @@ var AcquireItemSetByUserIdRequest = /** @class */ (function () {
         this.expiresAt = null;
         this.createNewItemSet = null;
         this.itemSetName = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -140,6 +141,17 @@ var AcquireItemSetByUserIdRequest = /** @class */ (function () {
         this.itemSetName = itemSetName;
         return this;
     };
+    AcquireItemSetByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    AcquireItemSetByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    AcquireItemSetByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     AcquireItemSetByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -172,6 +184,7 @@ var AcquireItemSetByUserIdRequest = /** @class */ (function () {
             .withExpiresAt(data["expiresAt"])
             .withCreateNewItemSet(data["createNewItemSet"])
             .withItemSetName(data["itemSetName"])
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     AcquireItemSetByUserIdRequest.prototype.toDict = function () {
@@ -184,6 +197,7 @@ var AcquireItemSetByUserIdRequest = /** @class */ (function () {
             "expiresAt": this.getExpiresAt(),
             "createNewItemSet": this.getCreateNewItemSet(),
             "itemSetName": this.getItemSetName(),
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

@@ -33,9 +33,12 @@ export default class Gs2InboxRestClient extends AbstractGs2RestClient {
     readMessageByUserId(request: Request.ReadMessageByUserIdRequest): Promise<Result.ReadMessageByUserIdResult>;
     batchReadMessages(request: Request.BatchReadMessagesRequest): Promise<Result.BatchReadMessagesResult>;
     batchReadMessagesByUserId(request: Request.BatchReadMessagesByUserIdRequest): Promise<Result.BatchReadMessagesByUserIdResult>;
+    restoreMessageByUserId(request: Request.RestoreMessageByUserIdRequest): Promise<Result.RestoreMessageByUserIdResult>;
     deleteMessage(request: Request.DeleteMessageRequest): Promise<Result.DeleteMessageResult>;
     deleteMessageByUserId(request: Request.DeleteMessageByUserIdRequest): Promise<Result.DeleteMessageByUserIdResult>;
     sendByStampSheet(request: Request.SendByStampSheetRequest): Promise<Result.SendByStampSheetResult>;
+    closeByStampSheet(request: Request.CloseByStampSheetRequest): Promise<Result.CloseByStampSheetResult>;
+    restoreByStampSheet(request: Request.RestoreByStampSheetRequest): Promise<Result.RestoreByStampSheetResult>;
     openByStampTask(request: Request.OpenByStampTaskRequest): Promise<Result.OpenByStampTaskResult>;
     deleteMessageByStampTask(request: Request.DeleteMessageByStampTaskRequest): Promise<Result.DeleteMessageByStampTaskResult>;
     exportMaster(request: Request.ExportMasterRequest): Promise<Result.ExportMasterResult>;

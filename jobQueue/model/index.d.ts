@@ -8,4 +8,5 @@ import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
 import JobEntry from "./JobEntry";
 import JobResultBody from "./JobResultBody";
-export { Namespace, Job, JobResult, NotificationSetting, MobileNotificationMessage, LogSetting, TransactionSetting, TransactionSettingV2, JobEntry, JobResultBody, };
+import AcquireAction from "./AcquireAction";
+export { Namespace, Job, JobResult, NotificationSetting, MobileNotificationMessage, LogSetting, TransactionSetting, TransactionSettingV2, JobEntry, JobResultBody, AcquireAction, };

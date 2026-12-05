@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2SkillTree = tslib_1.__importStar(require("../../skillTree/model"));
 var grnFormat = "grn:gs2:{region}:{ownerId}:skillTree:{namespaceName}:user:{userId}:status:{propertyId}";
 var Status = /** @class */ (function () {
     function Status() {
@@ -22,6 +24,7 @@ var Status = /** @class */ (function () {
         this.userId = null;
         this.propertyId = null;
         this.releasedNodeNames = null;
+        this.revertAcquireActions = null;
         this.createdAt = null;
         this.updatedAt = null;
         this.revision = null;
@@ -156,6 +159,17 @@ var Status = /** @class */ (function () {
         this.releasedNodeNames = releasedNodeNames;
         return this;
     };
+    Status.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    Status.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    Status.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     Status.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -201,6 +215,10 @@ var Status = /** @class */ (function () {
             data.releasedNodeNames.map(function (item) {
                 return item;
             }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2SkillTree.AcquireAction.fromDict(item);
+            }) : null)
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
@@ -213,6 +231,10 @@ var Status = /** @class */ (function () {
             "releasedNodeNames": this.getReleasedNodeNames() ?
                 this.getReleasedNodeNames().map(function (item) {
                     return item;
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
                 }) : null,
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),

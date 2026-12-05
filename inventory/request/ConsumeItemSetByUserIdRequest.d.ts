@@ -8,6 +8,7 @@ export default class ConsumeItemSetByUserIdRequest implements IRequest {
     private itemName;
     private consumeCount;
     private itemSetName;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -34,6 +35,9 @@ export default class ConsumeItemSetByUserIdRequest implements IRequest {
     getItemSetName(): string | null;
     setItemSetName(itemSetName: string | null): this;
     withItemSetName(itemSetName: string | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

@@ -1,4 +1,5 @@
 import IRequest from '../../core/interface/IRequest';
+import * as Gs2SkillTree from '../model';
 export default class MarkReleaseByUserIdRequest implements IRequest {
     private requestId;
     private contextStack;
@@ -6,6 +7,7 @@ export default class MarkReleaseByUserIdRequest implements IRequest {
     private userId;
     private propertyId;
     private nodeModelNames;
+    private revertAcquireActions;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -26,6 +28,9 @@ export default class MarkReleaseByUserIdRequest implements IRequest {
     getNodeModelNames(): string[] | null;
     setNodeModelNames(nodeModelNames: string[] | null): this;
     withNodeModelNames(nodeModelNames: string[] | null): this;
+    getRevertAcquireActions(): Gs2SkillTree.AcquireAction[] | null;
+    setRevertAcquireActions(revertAcquireActions: Gs2SkillTree.AcquireAction[] | null): this;
+    withRevertAcquireActions(revertAcquireActions: Gs2SkillTree.AcquireAction[] | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

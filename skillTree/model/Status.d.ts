@@ -1,9 +1,11 @@
 import IModel from '../../core/interface/IModel';
+import * as Gs2SkillTree from '../../skillTree/model';
 export default class Status implements IModel {
     private statusId;
     private userId;
     private propertyId;
     private releasedNodeNames;
+    private revertAcquireActions;
     private createdAt;
     private updatedAt;
     private revision;
@@ -26,6 +28,9 @@ export default class Status implements IModel {
     getReleasedNodeNames(): string[] | null;
     setReleasedNodeNames(releasedNodeNames: string[] | null): this;
     withReleasedNodeNames(releasedNodeNames: string[] | null): this;
+    getRevertAcquireActions(): Gs2SkillTree.AcquireAction[] | null;
+    setRevertAcquireActions(revertAcquireActions: Gs2SkillTree.AcquireAction[] | null): this;
+    withRevertAcquireActions(revertAcquireActions: Gs2SkillTree.AcquireAction[] | null): this;
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;

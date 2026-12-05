@@ -20,6 +20,7 @@ var Gs2Ranking2 = tslib_1.__importStar(require("../model"));
 var CreateClusterRankingReceivedRewardByUserIdResult = /** @class */ (function () {
     function CreateClusterRankingReceivedRewardByUserIdResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     CreateClusterRankingReceivedRewardByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var CreateClusterRankingReceivedRewardByUserIdResult = /** @class */ (function (
         this.item = item;
         return this;
     };
+    CreateClusterRankingReceivedRewardByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    CreateClusterRankingReceivedRewardByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    CreateClusterRankingReceivedRewardByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     CreateClusterRankingReceivedRewardByUserIdResult.fromDict = function (data) {
         return new CreateClusterRankingReceivedRewardByUserIdResult()
-            .withItem(Gs2Ranking2.ClusterRankingReceivedReward.fromDict(data["item"]));
+            .withItem(Gs2Ranking2.ClusterRankingReceivedReward.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Ranking2.AcquireAction.fromDict(item);
+            }) : null);
     };
     CreateClusterRankingReceivedRewardByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return CreateClusterRankingReceivedRewardByUserIdResult;

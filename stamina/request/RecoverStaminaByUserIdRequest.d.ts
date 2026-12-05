@@ -6,6 +6,7 @@ export default class RecoverStaminaByUserIdRequest implements IRequest {
     private staminaName;
     private userId;
     private recoverValue;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -26,6 +27,9 @@ export default class RecoverStaminaByUserIdRequest implements IRequest {
     getRecoverValue(): number | null;
     setRecoverValue(recoverValue: number | null): this;
     withRecoverValue(recoverValue: number | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

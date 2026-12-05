@@ -22,6 +22,7 @@ var ConsumeItemSetByUserIdResult = /** @class */ (function () {
         this.items = null;
         this.itemModel = null;
         this.inventory = null;
+        this.revertAcquireActions = null;
     }
     ConsumeItemSetByUserIdResult.prototype.getItems = function () {
         return this.items;
@@ -56,6 +57,17 @@ var ConsumeItemSetByUserIdResult = /** @class */ (function () {
         this.inventory = inventory;
         return this;
     };
+    ConsumeItemSetByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    ConsumeItemSetByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    ConsumeItemSetByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     ConsumeItemSetByUserIdResult.fromDict = function (data) {
         return new ConsumeItemSetByUserIdResult()
             .withItems(data.items ?
@@ -63,7 +75,11 @@ var ConsumeItemSetByUserIdResult = /** @class */ (function () {
                 return Gs2Inventory.ItemSet.fromDict(item);
             }) : null)
             .withItemModel(Gs2Inventory.ItemModel.fromDict(data["itemModel"]))
-            .withInventory(Gs2Inventory.Inventory.fromDict(data["inventory"]));
+            .withInventory(Gs2Inventory.Inventory.fromDict(data["inventory"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Inventory.AcquireAction.fromDict(item);
+            }) : null);
     };
     ConsumeItemSetByUserIdResult.prototype.toDict = function () {
         var _a, _b;
@@ -74,6 +90,10 @@ var ConsumeItemSetByUserIdResult = /** @class */ (function () {
                 }) : null,
             "itemModel": (_a = this.getItemModel()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "inventory": (_b = this.getInventory()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return ConsumeItemSetByUserIdResult;

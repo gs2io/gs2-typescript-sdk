@@ -21,6 +21,7 @@ var IfExpressionByUserIdResult = /** @class */ (function () {
     function IfExpressionByUserIdResult() {
         this.item = null;
         this.expressionResult = null;
+        this.revertAcquireActions = null;
     }
     IfExpressionByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var IfExpressionByUserIdResult = /** @class */ (function () {
         this.expressionResult = expressionResult;
         return this;
     };
+    IfExpressionByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    IfExpressionByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    IfExpressionByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     IfExpressionByUserIdResult.fromDict = function (data) {
         return new IfExpressionByUserIdResult()
             .withItem(Gs2Distributor.TransactionResult.fromDict(data["item"]))
-            .withExpressionResult(data["expressionResult"]);
+            .withExpressionResult(data["expressionResult"])
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Distributor.AcquireAction.fromDict(item);
+            }) : null);
     };
     IfExpressionByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "expressionResult": this.getExpressionResult(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return IfExpressionByUserIdResult;

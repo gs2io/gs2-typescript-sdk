@@ -8,6 +8,7 @@ export default class CreateProgressByUserIdRequest implements IRequest {
     private questModelId;
     private force;
     private config;
+    private revertAcquireActions;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -31,6 +32,9 @@ export default class CreateProgressByUserIdRequest implements IRequest {
     getConfig(): Gs2Quest.Config[] | null;
     setConfig(config: Gs2Quest.Config[] | null): this;
     withConfig(config: Gs2Quest.Config[] | null): this;
+    getRevertAcquireActions(): Gs2Quest.AcquireAction[] | null;
+    setRevertAcquireActions(revertAcquireActions: Gs2Quest.AcquireAction[] | null): this;
+    withRevertAcquireActions(revertAcquireActions: Gs2Quest.AcquireAction[] | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

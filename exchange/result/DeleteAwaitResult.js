@@ -20,6 +20,7 @@ var Gs2Exchange = tslib_1.__importStar(require("../model"));
 var DeleteAwaitResult = /** @class */ (function () {
     function DeleteAwaitResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     DeleteAwaitResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var DeleteAwaitResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    DeleteAwaitResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    DeleteAwaitResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    DeleteAwaitResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     DeleteAwaitResult.fromDict = function (data) {
         return new DeleteAwaitResult()
-            .withItem(Gs2Exchange.Await.fromDict(data["item"]));
+            .withItem(Gs2Exchange.Await.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Exchange.AcquireAction.fromDict(item);
+            }) : null);
     };
     DeleteAwaitResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return DeleteAwaitResult;

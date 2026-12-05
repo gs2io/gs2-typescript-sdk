@@ -25,6 +25,8 @@ var TriggerByUserIdRequest = /** @class */ (function () {
         this.triggerStrategy = null;
         this.ttl = null;
         this.eventId = null;
+        this.triggeredAt = null;
+        this.expiresAt = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -116,6 +118,28 @@ var TriggerByUserIdRequest = /** @class */ (function () {
         this.eventId = eventId;
         return this;
     };
+    TriggerByUserIdRequest.prototype.getTriggeredAt = function () {
+        return this.triggeredAt;
+    };
+    TriggerByUserIdRequest.prototype.setTriggeredAt = function (triggeredAt) {
+        this.triggeredAt = triggeredAt;
+        return this;
+    };
+    TriggerByUserIdRequest.prototype.withTriggeredAt = function (triggeredAt) {
+        this.triggeredAt = triggeredAt;
+        return this;
+    };
+    TriggerByUserIdRequest.prototype.getExpiresAt = function () {
+        return this.expiresAt;
+    };
+    TriggerByUserIdRequest.prototype.setExpiresAt = function (expiresAt) {
+        this.expiresAt = expiresAt;
+        return this;
+    };
+    TriggerByUserIdRequest.prototype.withExpiresAt = function (expiresAt) {
+        this.expiresAt = expiresAt;
+        return this;
+    };
     TriggerByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -146,6 +170,8 @@ var TriggerByUserIdRequest = /** @class */ (function () {
             .withTriggerStrategy(data["triggerStrategy"])
             .withTtl(data["ttl"])
             .withEventId(data["eventId"])
+            .withTriggeredAt(data["triggeredAt"])
+            .withExpiresAt(data["expiresAt"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     TriggerByUserIdRequest.prototype.toDict = function () {
@@ -156,6 +182,8 @@ var TriggerByUserIdRequest = /** @class */ (function () {
             "triggerStrategy": this.getTriggerStrategy(),
             "ttl": this.getTtl(),
             "eventId": this.getEventId(),
+            "triggeredAt": this.getTriggeredAt(),
+            "expiresAt": this.getExpiresAt(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

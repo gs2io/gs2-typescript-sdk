@@ -9,6 +9,8 @@ export default class RateModel implements IModel {
     private timingType;
     private lockTime;
     private acquireActions;
+    private cancelMode;
+    private cancelAcquireActions;
     static getRegion(grn: string): string | null;
     static getOwnerId(grn: string): string | null;
     static getNamespaceName(grn: string): string | null;
@@ -39,6 +41,12 @@ export default class RateModel implements IModel {
     getAcquireActions(): Gs2Exchange.AcquireAction[] | null;
     setAcquireActions(acquireActions: Gs2Exchange.AcquireAction[] | null): this;
     withAcquireActions(acquireActions: Gs2Exchange.AcquireAction[] | null): this;
+    getCancelMode(): string | null;
+    setCancelMode(cancelMode: string | null): this;
+    withCancelMode(cancelMode: string | null): this;
+    getCancelAcquireActions(): Gs2Exchange.AcquireAction[] | null;
+    setCancelAcquireActions(cancelAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
+    withCancelAcquireActions(cancelAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): RateModel | null;

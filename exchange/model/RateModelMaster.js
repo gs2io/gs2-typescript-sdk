@@ -29,6 +29,8 @@ var RateModelMaster = /** @class */ (function () {
         this.timingType = null;
         this.lockTime = null;
         this.acquireActions = null;
+        this.cancelMode = null;
+        this.cancelAcquireActions = null;
         this.createdAt = null;
         this.updatedAt = null;
         this.revision = null;
@@ -198,6 +200,28 @@ var RateModelMaster = /** @class */ (function () {
         this.acquireActions = acquireActions;
         return this;
     };
+    RateModelMaster.prototype.getCancelMode = function () {
+        return this.cancelMode;
+    };
+    RateModelMaster.prototype.setCancelMode = function (cancelMode) {
+        this.cancelMode = cancelMode;
+        return this;
+    };
+    RateModelMaster.prototype.withCancelMode = function (cancelMode) {
+        this.cancelMode = cancelMode;
+        return this;
+    };
+    RateModelMaster.prototype.getCancelAcquireActions = function () {
+        return this.cancelAcquireActions;
+    };
+    RateModelMaster.prototype.setCancelAcquireActions = function (cancelAcquireActions) {
+        this.cancelAcquireActions = cancelAcquireActions;
+        return this;
+    };
+    RateModelMaster.prototype.withCancelAcquireActions = function (cancelAcquireActions) {
+        this.cancelAcquireActions = cancelAcquireActions;
+        return this;
+    };
     RateModelMaster.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -254,6 +278,11 @@ var RateModelMaster = /** @class */ (function () {
             data.acquireActions.map(function (item) {
                 return Gs2Exchange.AcquireAction.fromDict(item);
             }) : null)
+            .withCancelMode(data["cancelMode"])
+            .withCancelAcquireActions(data.cancelAcquireActions ?
+            data.cancelAcquireActions.map(function (item) {
+                return Gs2Exchange.AcquireAction.fromDict(item);
+            }) : null)
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
@@ -276,6 +305,11 @@ var RateModelMaster = /** @class */ (function () {
             "lockTime": this.getLockTime(),
             "acquireActions": this.getAcquireActions() ?
                 this.getAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "cancelMode": this.getCancelMode(),
+            "cancelAcquireActions": this.getCancelAcquireActions() ?
+                this.getCancelAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
             "createdAt": this.getCreatedAt(),

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.JobResultBody = exports.JobEntry = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.JobResult = exports.Job = exports.Namespace = void 0;
+exports.AcquireAction = exports.JobResultBody = exports.JobEntry = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.JobResult = exports.Job = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -37,4 +37,6 @@ var JobEntry_1 = tslib_1.__importDefault(require("./JobEntry"));
 exports.JobEntry = JobEntry_1.default;
 var JobResultBody_1 = tslib_1.__importDefault(require("./JobResultBody"));
 exports.JobResultBody = JobResultBody_1.default;
+var AcquireAction_1 = tslib_1.__importDefault(require("./AcquireAction"));
+exports.AcquireAction = AcquireAction_1.default;
 //# sourceMappingURL=index.js.map

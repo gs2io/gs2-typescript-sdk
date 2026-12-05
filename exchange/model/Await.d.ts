@@ -8,6 +8,7 @@ export default class Await implements IModel {
     private count;
     private skipSeconds;
     private config;
+    private revertAcquireActions;
     private acquirableAt;
     private exchangedAt;
     private createdAt;
@@ -40,6 +41,9 @@ export default class Await implements IModel {
     getConfig(): Gs2Exchange.Config[] | null;
     setConfig(config: Gs2Exchange.Config[] | null): this;
     withConfig(config: Gs2Exchange.Config[] | null): this;
+    getRevertAcquireActions(): Gs2Exchange.AcquireAction[] | null;
+    setRevertAcquireActions(revertAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
+    withRevertAcquireActions(revertAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
     getAcquirableAt(): number | null;
     setAcquirableAt(acquirableAt: number | null): this;
     withAcquirableAt(acquirableAt: number | null): this;

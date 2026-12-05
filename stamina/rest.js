@@ -974,7 +974,7 @@ var Gs2StaminaRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2StaminaRestClient.prototype.consumeStaminaByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
         var url = (((_a = Gs2StaminaRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/stamina/{staminaName}/consume')
             .replace('{service}', 'stamina')
             .replace('{region}', this.session.region)
@@ -994,6 +994,7 @@ var Gs2StaminaRestClient = /** @class */ (function (_super) {
         var body = {
             'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
             'consumeValue': (_l = request.getConsumeValue()) !== null && _l !== void 0 ? _l : null,
+            'ignoreBuff': (_m = request.getIgnoreBuff()) !== null && _m !== void 0 ? _m : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.ConsumeStaminaByUserIdResult.fromDict(data);
@@ -1049,7 +1050,7 @@ var Gs2StaminaRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2StaminaRestClient.prototype.recoverStaminaByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
         var url = (((_a = Gs2StaminaRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/stamina/{staminaName}/recover')
             .replace('{service}', 'stamina')
             .replace('{region}', this.session.region)
@@ -1069,6 +1070,7 @@ var Gs2StaminaRestClient = /** @class */ (function (_super) {
         var body = {
             'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
             'recoverValue': (_l = request.getRecoverValue()) !== null && _l !== void 0 ? _l : null,
+            'ignoreBuff': (_m = request.getIgnoreBuff()) !== null && _m !== void 0 ? _m : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.RecoverStaminaByUserIdResult.fromDict(data);

@@ -26,6 +26,7 @@ var CreateAwaitByUserIdRequest = /** @class */ (function () {
         this.rateName = null;
         this.count = null;
         this.config = null;
+        this.revertAcquireActions = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -106,6 +107,17 @@ var CreateAwaitByUserIdRequest = /** @class */ (function () {
         this.config = config;
         return this;
     };
+    CreateAwaitByUserIdRequest.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    CreateAwaitByUserIdRequest.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    CreateAwaitByUserIdRequest.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     CreateAwaitByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -138,6 +150,10 @@ var CreateAwaitByUserIdRequest = /** @class */ (function () {
             data.config.map(function (item) {
                 return Gs2Exchange.Config.fromDict(item);
             }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Exchange.AcquireAction.fromDict(item);
+            }) : null)
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     CreateAwaitByUserIdRequest.prototype.toDict = function () {
@@ -148,6 +164,10 @@ var CreateAwaitByUserIdRequest = /** @class */ (function () {
             "count": this.getCount(),
             "config": this.getConfig() ?
                 this.getConfig().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
             "timeOffsetToken": this.getTimeOffsetToken(),

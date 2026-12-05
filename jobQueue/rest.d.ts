@@ -24,9 +24,11 @@ export default class Gs2JobQueueRestClient extends AbstractGs2RestClient {
     pushByUserId(request: Request.PushByUserIdRequest): Promise<Result.PushByUserIdResult>;
     run(request: Request.RunRequest): Promise<Result.RunResult>;
     runByUserId(request: Request.RunByUserIdRequest): Promise<Result.RunByUserIdResult>;
+    restoreJobByUserId(request: Request.RestoreJobByUserIdRequest): Promise<Result.RestoreJobByUserIdResult>;
     deleteJob(request: Request.DeleteJobRequest): Promise<Result.DeleteJobResult>;
     deleteJobByUserId(request: Request.DeleteJobByUserIdRequest): Promise<Result.DeleteJobByUserIdResult>;
     pushByStampSheet(request: Request.PushByStampSheetRequest): Promise<Result.PushByStampSheetResult>;
+    restoreJobByStampSheet(request: Request.RestoreJobByStampSheetRequest): Promise<Result.RestoreJobByStampSheetResult>;
     deleteByStampTask(request: Request.DeleteByStampTaskRequest): Promise<Result.DeleteByStampTaskResult>;
     getJobResult(request: Request.GetJobResultRequest): Promise<Result.GetJobResultResult>;
     getJobResultByUserId(request: Request.GetJobResultByUserIdRequest): Promise<Result.GetJobResultByUserIdResult>;

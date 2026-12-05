@@ -24,6 +24,7 @@ var DepositByUserIdRequest = /** @class */ (function () {
         this.slot = null;
         this.price = null;
         this.count = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -104,6 +105,17 @@ var DepositByUserIdRequest = /** @class */ (function () {
         this.count = count;
         return this;
     };
+    DepositByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    DepositByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    DepositByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     DepositByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -133,6 +145,7 @@ var DepositByUserIdRequest = /** @class */ (function () {
             .withSlot(data["slot"])
             .withPrice(data["price"])
             .withCount(data["count"])
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     DepositByUserIdRequest.prototype.toDict = function () {
@@ -142,6 +155,7 @@ var DepositByUserIdRequest = /** @class */ (function () {
             "slot": this.getSlot(),
             "price": this.getPrice(),
             "count": this.getCount(),
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

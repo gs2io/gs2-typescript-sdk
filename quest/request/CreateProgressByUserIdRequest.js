@@ -26,6 +26,7 @@ var CreateProgressByUserIdRequest = /** @class */ (function () {
         this.questModelId = null;
         this.force = null;
         this.config = null;
+        this.revertAcquireActions = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -106,6 +107,17 @@ var CreateProgressByUserIdRequest = /** @class */ (function () {
         this.config = config;
         return this;
     };
+    CreateProgressByUserIdRequest.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    CreateProgressByUserIdRequest.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    CreateProgressByUserIdRequest.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     CreateProgressByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -138,6 +150,10 @@ var CreateProgressByUserIdRequest = /** @class */ (function () {
             data.config.map(function (item) {
                 return Gs2Quest.Config.fromDict(item);
             }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Quest.AcquireAction.fromDict(item);
+            }) : null)
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     CreateProgressByUserIdRequest.prototype.toDict = function () {
@@ -148,6 +164,10 @@ var CreateProgressByUserIdRequest = /** @class */ (function () {
             "force": this.getForce(),
             "config": this.getConfig() ?
                 this.getConfig().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
             "timeOffsetToken": this.getTimeOffsetToken(),

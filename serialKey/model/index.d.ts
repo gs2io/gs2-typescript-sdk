@@ -1,6 +1,7 @@
 import Namespace from "./Namespace";
 import IssueJob from "./IssueJob";
 import SerialKey from "./SerialKey";
+import AcquireAction from "./AcquireAction";
 import CampaignModel from "./CampaignModel";
 import CampaignModelMaster from "./CampaignModelMaster";
 import CurrentCampaignMaster from "./CurrentCampaignMaster";
@@ -8,4 +9,4 @@ import LogSetting from "./LogSetting";
 import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
 import GitHubCheckoutSetting from "./GitHubCheckoutSetting";
-export { Namespace, IssueJob, SerialKey, CampaignModel, CampaignModelMaster, CurrentCampaignMaster, LogSetting, TransactionSetting, TransactionSettingV2, GitHubCheckoutSetting, };
+export { Namespace, IssueJob, SerialKey, AcquireAction, CampaignModel, CampaignModelMaster, CurrentCampaignMaster, LogSetting, TransactionSetting, TransactionSettingV2, GitHubCheckoutSetting, };

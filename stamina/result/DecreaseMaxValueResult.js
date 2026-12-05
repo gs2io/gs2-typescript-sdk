@@ -21,6 +21,7 @@ var DecreaseMaxValueResult = /** @class */ (function () {
     function DecreaseMaxValueResult() {
         this.item = null;
         this.staminaModel = null;
+        this.revertAcquireActions = null;
     }
     DecreaseMaxValueResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var DecreaseMaxValueResult = /** @class */ (function () {
         this.staminaModel = staminaModel;
         return this;
     };
+    DecreaseMaxValueResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    DecreaseMaxValueResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    DecreaseMaxValueResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     DecreaseMaxValueResult.fromDict = function (data) {
         return new DecreaseMaxValueResult()
             .withItem(Gs2Stamina.Stamina.fromDict(data["item"]))
-            .withStaminaModel(Gs2Stamina.StaminaModel.fromDict(data["staminaModel"]));
+            .withStaminaModel(Gs2Stamina.StaminaModel.fromDict(data["staminaModel"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Stamina.AcquireAction.fromDict(item);
+            }) : null);
     };
     DecreaseMaxValueResult.prototype.toDict = function () {
         var _a, _b;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "staminaModel": (_b = this.getStaminaModel()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return DecreaseMaxValueResult;

@@ -253,6 +253,32 @@ var Gs2MissionRestClient = /** @class */ (function (_super) {
             return Result.RevertReceiveByUserIdResult.fromDict(data);
         });
     };
+    Gs2MissionRestClient.prototype.batchRevertReceiveByUserId = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+        var url = (((_a = Gs2MissionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/complete/group/{missionGroupName}/task/any/revert/batch')
+            .replace('{service}', 'mission')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{missionGroupName}', String((_d = request.getMissionGroupName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getMissionGroupName()) !== null && _e !== void 0 ? _e : 'null'))
+            .replace('{userId}', String((_f = request.getUserId()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getUserId()) !== null && _g !== void 0 ? _g : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_h = request.getDuplicationAvoider()) !== null && _h !== void 0 ? _h : null;
+        }
+        if (request.getTimeOffsetToken()) {
+            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_j = request.getTimeOffsetToken()) !== null && _j !== void 0 ? _j : null;
+        }
+        var body = {
+            'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
+            'missionTaskNames': (_l = request.getMissionTaskNames()) !== null && _l !== void 0 ? _l : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.BatchRevertReceiveByUserIdResult.fromDict(data);
+        });
+    };
     Gs2MissionRestClient.prototype.getComplete = function (request) {
         var _a, _b, _c, _d, _e, _f, _g;
         var url = (((_a = Gs2MissionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/me/complete/group/{missionGroupName}')
@@ -477,6 +503,24 @@ var Gs2MissionRestClient = /** @class */ (function (_super) {
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.RevertReceiveByStampSheetResult.fromDict(data);
+        });
+    };
+    Gs2MissionRestClient.prototype.batchRevertReceiveByStampSheet = function (request) {
+        var _a, _b, _c, _d;
+        var url = (((_a = Gs2MissionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/revert/batch')
+            .replace('{service}', 'mission')
+            .replace('{region}', this.session.region);
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_b = request.getContextStack()) !== null && _b !== void 0 ? _b : null,
+            'stampSheet': (_c = request.getStampSheet()) !== null && _c !== void 0 ? _c : null,
+            'keyId': (_d = request.getKeyId()) !== null && _d !== void 0 ? _d : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.BatchRevertReceiveByStampSheetResult.fromDict(data);
         });
     };
     Gs2MissionRestClient.prototype.verifyCompleteByStampTask = function (request) {

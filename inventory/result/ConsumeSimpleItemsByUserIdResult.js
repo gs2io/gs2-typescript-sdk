@@ -20,6 +20,7 @@ var Gs2Inventory = tslib_1.__importStar(require("../model"));
 var ConsumeSimpleItemsByUserIdResult = /** @class */ (function () {
     function ConsumeSimpleItemsByUserIdResult() {
         this.items = null;
+        this.revertAcquireActions = null;
     }
     ConsumeSimpleItemsByUserIdResult.prototype.getItems = function () {
         return this.items;
@@ -32,17 +33,36 @@ var ConsumeSimpleItemsByUserIdResult = /** @class */ (function () {
         this.items = items;
         return this;
     };
+    ConsumeSimpleItemsByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    ConsumeSimpleItemsByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    ConsumeSimpleItemsByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     ConsumeSimpleItemsByUserIdResult.fromDict = function (data) {
         return new ConsumeSimpleItemsByUserIdResult()
             .withItems(data.items ?
             data.items.map(function (item) {
                 return Gs2Inventory.SimpleItem.fromDict(item);
+            }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Inventory.AcquireAction.fromDict(item);
             }) : null);
     };
     ConsumeSimpleItemsByUserIdResult.prototype.toDict = function () {
         return {
             "items": this.getItems() ?
                 this.getItems().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
         };

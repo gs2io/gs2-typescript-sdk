@@ -424,7 +424,7 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2QuestRestClient.prototype.createQuestModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x;
         var url = (((_a = Gs2QuestRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/group/{questGroupName}/quest')
             .replace('{service}', 'quest')
             .replace('{region}', this.session.region)
@@ -444,8 +444,9 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
             'firstCompleteAcquireActions': (_p = (_o = request.getFirstCompleteAcquireActions()) === null || _o === void 0 ? void 0 : _o.map(function (item) { return item.toDict(); })) !== null && _p !== void 0 ? _p : null,
             'verifyActions': (_r = (_q = request.getVerifyActions()) === null || _q === void 0 ? void 0 : _q.map(function (item) { return item.toDict(); })) !== null && _r !== void 0 ? _r : null,
             'consumeActions': (_t = (_s = request.getConsumeActions()) === null || _s === void 0 ? void 0 : _s.map(function (item) { return item.toDict(); })) !== null && _t !== void 0 ? _t : null,
-            'failedAcquireActions': (_v = (_u = request.getFailedAcquireActions()) === null || _u === void 0 ? void 0 : _u.map(function (item) { return item.toDict(); })) !== null && _v !== void 0 ? _v : null,
-            'premiseQuestNames': (_w = request.getPremiseQuestNames()) !== null && _w !== void 0 ? _w : null,
+            'failedAcquireActionsMode': (_u = request.getFailedAcquireActionsMode()) !== null && _u !== void 0 ? _u : null,
+            'failedAcquireActions': (_w = (_v = request.getFailedAcquireActions()) === null || _v === void 0 ? void 0 : _v.map(function (item) { return item.toDict(); })) !== null && _w !== void 0 ? _w : null,
+            'premiseQuestNames': (_x = request.getPremiseQuestNames()) !== null && _x !== void 0 ? _x : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateQuestModelMasterResult.fromDict(data);
@@ -471,7 +472,7 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2QuestRestClient.prototype.updateQuestModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y;
         var url = (((_a = Gs2QuestRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/group/{questGroupName}/quest/{questName}')
             .replace('{service}', 'quest')
             .replace('{region}', this.session.region)
@@ -491,8 +492,9 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
             'firstCompleteAcquireActions': (_q = (_p = request.getFirstCompleteAcquireActions()) === null || _p === void 0 ? void 0 : _p.map(function (item) { return item.toDict(); })) !== null && _q !== void 0 ? _q : null,
             'verifyActions': (_s = (_r = request.getVerifyActions()) === null || _r === void 0 ? void 0 : _r.map(function (item) { return item.toDict(); })) !== null && _s !== void 0 ? _s : null,
             'consumeActions': (_u = (_t = request.getConsumeActions()) === null || _t === void 0 ? void 0 : _t.map(function (item) { return item.toDict(); })) !== null && _u !== void 0 ? _u : null,
-            'failedAcquireActions': (_w = (_v = request.getFailedAcquireActions()) === null || _v === void 0 ? void 0 : _v.map(function (item) { return item.toDict(); })) !== null && _w !== void 0 ? _w : null,
-            'premiseQuestNames': (_x = request.getPremiseQuestNames()) !== null && _x !== void 0 ? _x : null,
+            'failedAcquireActionsMode': (_v = request.getFailedAcquireActionsMode()) !== null && _v !== void 0 ? _v : null,
+            'failedAcquireActions': (_x = (_w = request.getFailedAcquireActions()) === null || _w === void 0 ? void 0 : _w.map(function (item) { return item.toDict(); })) !== null && _x !== void 0 ? _x : null,
+            'premiseQuestNames': (_y = request.getPremiseQuestNames()) !== null && _y !== void 0 ? _y : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateQuestModelMasterResult.fromDict(data);
@@ -630,7 +632,7 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2QuestRestClient.prototype.createProgressByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
         var url = (((_a = Gs2QuestRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/progress')
             .replace('{service}', 'quest')
             .replace('{region}', this.session.region)
@@ -651,6 +653,7 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
             'questModelId': (_j = request.getQuestModelId()) !== null && _j !== void 0 ? _j : null,
             'force': (_k = request.getForce()) !== null && _k !== void 0 ? _k : null,
             'config': (_m = (_l = request.getConfig()) === null || _l === void 0 ? void 0 : _l.map(function (item) { return item.toDict(); })) !== null && _m !== void 0 ? _m : null,
+            'revertAcquireActions': (_p = (_o = request.getRevertAcquireActions()) === null || _o === void 0 ? void 0 : _o.map(function (item) { return item.toDict(); })) !== null && _p !== void 0 ? _p : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateProgressByUserIdResult.fromDict(data);
@@ -805,6 +808,31 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
             return Result.EndByUserIdResult.fromDict(data);
         });
     };
+    Gs2QuestRestClient.prototype.restoreProgressByUserId = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var url = (((_a = Gs2QuestRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/progress/restore')
+            .replace('{service}', 'quest')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_f = request.getDuplicationAvoider()) !== null && _f !== void 0 ? _f : null;
+        }
+        if (request.getTimeOffsetToken()) {
+            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_g = request.getTimeOffsetToken()) !== null && _g !== void 0 ? _g : null;
+        }
+        var body = {
+            'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
+            'progress': (_k = (_j = request.getProgress()) === null || _j === void 0 ? void 0 : _j.toDict()) !== null && _k !== void 0 ? _k : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.RestoreProgressByUserIdResult.fromDict(data);
+        });
+    };
     Gs2QuestRestClient.prototype.deleteProgress = function (request) {
         var _a, _b, _c, _d, _e, _f;
         var url = (((_a = Gs2QuestRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/me/progress')
@@ -868,6 +896,24 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateProgressByStampSheetResult.fromDict(data);
+        });
+    };
+    Gs2QuestRestClient.prototype.restoreProgressByStampSheet = function (request) {
+        var _a, _b, _c, _d;
+        var url = (((_a = Gs2QuestRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/progress/restore')
+            .replace('{service}', 'quest')
+            .replace('{region}', this.session.region);
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_b = request.getContextStack()) !== null && _b !== void 0 ? _b : null,
+            'stampSheet': (_c = request.getStampSheet()) !== null && _c !== void 0 ? _c : null,
+            'keyId': (_d = request.getKeyId()) !== null && _d !== void 0 ? _d : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.RestoreProgressByStampSheetResult.fromDict(data);
         });
     };
     Gs2QuestRestClient.prototype.deleteProgressByStampTask = function (request) {

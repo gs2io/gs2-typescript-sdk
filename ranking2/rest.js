@@ -929,6 +929,24 @@ var Gs2Ranking2RestClient = /** @class */ (function (_super) {
             return Result.CreateGlobalRankingReceivedRewardByStampTaskResult.fromDict(data);
         });
     };
+    Gs2Ranking2RestClient.prototype.deleteGlobalRankingReceivedRewardByStampSheet = function (request) {
+        var _a, _b, _c, _d;
+        var url = (((_a = Gs2Ranking2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/ranking/global/reward/received/delete')
+            .replace('{service}', 'ranking2')
+            .replace('{region}', this.session.region);
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_b = request.getContextStack()) !== null && _b !== void 0 ? _b : null,
+            'stampSheet': (_c = request.getStampSheet()) !== null && _c !== void 0 ? _c : null,
+            'keyId': (_d = request.getKeyId()) !== null && _d !== void 0 ? _d : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.DeleteGlobalRankingReceivedRewardByStampSheetResult.fromDict(data);
+        });
+    };
     Gs2Ranking2RestClient.prototype.describeGlobalRankings = function (request) {
         var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
         var url = (((_a = Gs2Ranking2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/ranking/global/{rankingName}/user/me')
@@ -1678,6 +1696,24 @@ var Gs2Ranking2RestClient = /** @class */ (function (_super) {
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateClusterRankingReceivedRewardByStampTaskResult.fromDict(data);
+        });
+    };
+    Gs2Ranking2RestClient.prototype.deleteClusterRankingReceivedRewardByStampSheet = function (request) {
+        var _a, _b, _c, _d;
+        var url = (((_a = Gs2Ranking2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/ranking/cluster/reward/received/delete')
+            .replace('{service}', 'ranking2')
+            .replace('{region}', this.session.region);
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_b = request.getContextStack()) !== null && _b !== void 0 ? _b : null,
+            'stampSheet': (_c = request.getStampSheet()) !== null && _c !== void 0 ? _c : null,
+            'keyId': (_d = request.getKeyId()) !== null && _d !== void 0 ? _d : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.DeleteClusterRankingReceivedRewardByStampSheetResult.fromDict(data);
         });
     };
     Gs2Ranking2RestClient.prototype.describeClusterRankings = function (request) {

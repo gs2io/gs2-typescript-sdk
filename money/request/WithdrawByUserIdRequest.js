@@ -24,6 +24,7 @@ var WithdrawByUserIdRequest = /** @class */ (function () {
         this.slot = null;
         this.count = null;
         this.paidOnly = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -104,6 +105,17 @@ var WithdrawByUserIdRequest = /** @class */ (function () {
         this.paidOnly = paidOnly;
         return this;
     };
+    WithdrawByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    WithdrawByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    WithdrawByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     WithdrawByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -133,6 +145,7 @@ var WithdrawByUserIdRequest = /** @class */ (function () {
             .withSlot(data["slot"])
             .withCount(data["count"])
             .withPaidOnly(data["paidOnly"])
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     WithdrawByUserIdRequest.prototype.toDict = function () {
@@ -142,6 +155,7 @@ var WithdrawByUserIdRequest = /** @class */ (function () {
             "slot": this.getSlot(),
             "count": this.getCount(),
             "paidOnly": this.getPaidOnly(),
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

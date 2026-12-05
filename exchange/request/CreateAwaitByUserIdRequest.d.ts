@@ -8,6 +8,7 @@ export default class CreateAwaitByUserIdRequest implements IRequest {
     private rateName;
     private count;
     private config;
+    private revertAcquireActions;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -31,6 +32,9 @@ export default class CreateAwaitByUserIdRequest implements IRequest {
     getConfig(): Gs2Exchange.Config[] | null;
     setConfig(config: Gs2Exchange.Config[] | null): this;
     withConfig(config: Gs2Exchange.Config[] | null): this;
+    getRevertAcquireActions(): Gs2Exchange.AcquireAction[] | null;
+    setRevertAcquireActions(revertAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
+    withRevertAcquireActions(revertAcquireActions: Gs2Exchange.AcquireAction[] | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

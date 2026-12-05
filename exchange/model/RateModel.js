@@ -28,6 +28,8 @@ var RateModel = /** @class */ (function () {
         this.timingType = null;
         this.lockTime = null;
         this.acquireActions = null;
+        this.cancelMode = null;
+        this.cancelAcquireActions = null;
     }
     RateModel.getRegion = function (grn) {
         var match = grn.match(grnFormat
@@ -183,6 +185,28 @@ var RateModel = /** @class */ (function () {
         this.acquireActions = acquireActions;
         return this;
     };
+    RateModel.prototype.getCancelMode = function () {
+        return this.cancelMode;
+    };
+    RateModel.prototype.setCancelMode = function (cancelMode) {
+        this.cancelMode = cancelMode;
+        return this;
+    };
+    RateModel.prototype.withCancelMode = function (cancelMode) {
+        this.cancelMode = cancelMode;
+        return this;
+    };
+    RateModel.prototype.getCancelAcquireActions = function () {
+        return this.cancelAcquireActions;
+    };
+    RateModel.prototype.setCancelAcquireActions = function (cancelAcquireActions) {
+        this.cancelAcquireActions = cancelAcquireActions;
+        return this;
+    };
+    RateModel.prototype.withCancelAcquireActions = function (cancelAcquireActions) {
+        this.cancelAcquireActions = cancelAcquireActions;
+        return this;
+    };
     RateModel.fromDict = function (data) {
         if (data == undefined || data == null) {
             return null;
@@ -204,6 +228,11 @@ var RateModel = /** @class */ (function () {
             .withAcquireActions(data.acquireActions ?
             data.acquireActions.map(function (item) {
                 return Gs2Exchange.AcquireAction.fromDict(item);
+            }) : null)
+            .withCancelMode(data["cancelMode"])
+            .withCancelAcquireActions(data.cancelAcquireActions ?
+            data.cancelAcquireActions.map(function (item) {
+                return Gs2Exchange.AcquireAction.fromDict(item);
             }) : null);
     };
     RateModel.prototype.toDict = function () {
@@ -223,6 +252,11 @@ var RateModel = /** @class */ (function () {
             "lockTime": this.getLockTime(),
             "acquireActions": this.getAcquireActions() ?
                 this.getAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "cancelMode": this.getCancelMode(),
+            "cancelAcquireActions": this.getCancelAcquireActions() ?
+                this.getCancelAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
         };

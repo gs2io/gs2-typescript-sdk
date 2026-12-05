@@ -21,6 +21,7 @@ var DecreaseCounterByUserIdResult = /** @class */ (function () {
     function DecreaseCounterByUserIdResult() {
         this.item = null;
         this.changedCompletes = null;
+        this.revertAcquireActions = null;
     }
     DecreaseCounterByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -44,12 +45,27 @@ var DecreaseCounterByUserIdResult = /** @class */ (function () {
         this.changedCompletes = changedCompletes;
         return this;
     };
+    DecreaseCounterByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    DecreaseCounterByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    DecreaseCounterByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     DecreaseCounterByUserIdResult.fromDict = function (data) {
         return new DecreaseCounterByUserIdResult()
             .withItem(Gs2Mission.Counter.fromDict(data["item"]))
             .withChangedCompletes(data.changedCompletes ?
             data.changedCompletes.map(function (item) {
                 return Gs2Mission.Complete.fromDict(item);
+            }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Mission.AcquireAction.fromDict(item);
             }) : null);
     };
     DecreaseCounterByUserIdResult.prototype.toDict = function () {
@@ -58,6 +74,10 @@ var DecreaseCounterByUserIdResult = /** @class */ (function () {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "changedCompletes": this.getChangedCompletes() ?
                 this.getChangedCompletes().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
         };

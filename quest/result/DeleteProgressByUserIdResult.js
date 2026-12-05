@@ -20,6 +20,7 @@ var Gs2Quest = tslib_1.__importStar(require("../model"));
 var DeleteProgressByUserIdResult = /** @class */ (function () {
     function DeleteProgressByUserIdResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     DeleteProgressByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var DeleteProgressByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    DeleteProgressByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    DeleteProgressByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    DeleteProgressByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     DeleteProgressByUserIdResult.fromDict = function (data) {
         return new DeleteProgressByUserIdResult()
-            .withItem(Gs2Quest.Progress.fromDict(data["item"]));
+            .withItem(Gs2Quest.Progress.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Quest.AcquireAction.fromDict(item);
+            }) : null);
     };
     DeleteProgressByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return DeleteProgressByUserIdResult;

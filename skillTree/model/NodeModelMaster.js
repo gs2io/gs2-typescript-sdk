@@ -26,7 +26,6 @@ var NodeModelMaster = /** @class */ (function () {
         this.metadata = null;
         this.releaseVerifyActions = null;
         this.releaseConsumeActions = null;
-        this.restrainReturnRate = null;
         this.premiseNodeNames = null;
         this.createdAt = null;
         this.updatedAt = null;
@@ -164,17 +163,6 @@ var NodeModelMaster = /** @class */ (function () {
         this.releaseConsumeActions = releaseConsumeActions;
         return this;
     };
-    NodeModelMaster.prototype.getRestrainReturnRate = function () {
-        return this.restrainReturnRate;
-    };
-    NodeModelMaster.prototype.setRestrainReturnRate = function (restrainReturnRate) {
-        this.restrainReturnRate = restrainReturnRate;
-        return this;
-    };
-    NodeModelMaster.prototype.withRestrainReturnRate = function (restrainReturnRate) {
-        this.restrainReturnRate = restrainReturnRate;
-        return this;
-    };
     NodeModelMaster.prototype.getPremiseNodeNames = function () {
         return this.premiseNodeNames;
     };
@@ -236,7 +224,6 @@ var NodeModelMaster = /** @class */ (function () {
             data.releaseConsumeActions.map(function (item) {
                 return Gs2SkillTree.ConsumeAction.fromDict(item);
             }) : null)
-            .withRestrainReturnRate(data["restrainReturnRate"])
             .withPremiseNodeNames(data.premiseNodeNames ?
             data.premiseNodeNames.map(function (item) {
                 return item;
@@ -259,7 +246,6 @@ var NodeModelMaster = /** @class */ (function () {
                 this.getReleaseConsumeActions().map(function (item) {
                     return item.toDict();
                 }) : null,
-            "restrainReturnRate": this.getRestrainReturnRate(),
             "premiseNodeNames": this.getPremiseNodeNames() ?
                 this.getPremiseNodeNames().map(function (item) {
                     return item;

@@ -25,6 +25,7 @@ var DepositByUserIdRequest = /** @class */ (function () {
         this.userId = null;
         this.slot = null;
         this.depositTransactions = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -94,6 +95,17 @@ var DepositByUserIdRequest = /** @class */ (function () {
         this.depositTransactions = depositTransactions;
         return this;
     };
+    DepositByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    DepositByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    DepositByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     DepositByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -125,6 +137,7 @@ var DepositByUserIdRequest = /** @class */ (function () {
             data.depositTransactions.map(function (item) {
                 return Gs2Money2.DepositTransaction.fromDict(item);
             }) : null)
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     DepositByUserIdRequest.prototype.toDict = function () {
@@ -136,6 +149,7 @@ var DepositByUserIdRequest = /** @class */ (function () {
                 this.getDepositTransactions().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

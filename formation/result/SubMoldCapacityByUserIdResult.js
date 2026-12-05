@@ -21,6 +21,7 @@ var SubMoldCapacityByUserIdResult = /** @class */ (function () {
     function SubMoldCapacityByUserIdResult() {
         this.item = null;
         this.moldModel = null;
+        this.revertAcquireActions = null;
     }
     SubMoldCapacityByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var SubMoldCapacityByUserIdResult = /** @class */ (function () {
         this.moldModel = moldModel;
         return this;
     };
+    SubMoldCapacityByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    SubMoldCapacityByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    SubMoldCapacityByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     SubMoldCapacityByUserIdResult.fromDict = function (data) {
         return new SubMoldCapacityByUserIdResult()
             .withItem(Gs2Formation.Mold.fromDict(data["item"]))
-            .withMoldModel(Gs2Formation.MoldModel.fromDict(data["moldModel"]));
+            .withMoldModel(Gs2Formation.MoldModel.fromDict(data["moldModel"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Formation.AcquireAction.fromDict(item);
+            }) : null);
     };
     SubMoldCapacityByUserIdResult.prototype.toDict = function () {
         var _a, _b;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "moldModel": (_b = this.getMoldModel()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return SubMoldCapacityByUserIdResult;

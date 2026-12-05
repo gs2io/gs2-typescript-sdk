@@ -4,6 +4,7 @@ export default class ConsumeItemSetByUserIdResult implements IResult {
     private items;
     private itemModel;
     private inventory;
+    private revertAcquireActions;
     getItems(): Gs2Inventory.ItemSet[] | null;
     setItems(items: Gs2Inventory.ItemSet[] | null): this;
     withItems(items: Gs2Inventory.ItemSet[] | null): this;
@@ -13,6 +14,9 @@ export default class ConsumeItemSetByUserIdResult implements IResult {
     getInventory(): Gs2Inventory.Inventory | null;
     setInventory(inventory: Gs2Inventory.Inventory | null): this;
     withInventory(inventory: Gs2Inventory.Inventory | null): this;
+    getRevertAcquireActions(): Gs2Inventory.AcquireAction[] | null;
+    setRevertAcquireActions(revertAcquireActions: Gs2Inventory.AcquireAction[] | null): this;
+    withRevertAcquireActions(revertAcquireActions: Gs2Inventory.AcquireAction[] | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): ConsumeItemSetByUserIdResult;

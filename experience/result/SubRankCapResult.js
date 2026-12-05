@@ -20,6 +20,7 @@ var Gs2Experience = tslib_1.__importStar(require("../model"));
 var SubRankCapResult = /** @class */ (function () {
     function SubRankCapResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     SubRankCapResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var SubRankCapResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    SubRankCapResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    SubRankCapResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    SubRankCapResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     SubRankCapResult.fromDict = function (data) {
         return new SubRankCapResult()
-            .withItem(Gs2Experience.Status.fromDict(data["item"]));
+            .withItem(Gs2Experience.Status.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Experience.AcquireAction.fromDict(item);
+            }) : null);
     };
     SubRankCapResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return SubRankCapResult;

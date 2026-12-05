@@ -21,6 +21,7 @@ var WithdrawResult = /** @class */ (function () {
     function WithdrawResult() {
         this.item = null;
         this.price = null;
+        this.revertAcquireActions = null;
     }
     WithdrawResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var WithdrawResult = /** @class */ (function () {
         this.price = price;
         return this;
     };
+    WithdrawResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    WithdrawResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    WithdrawResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     WithdrawResult.fromDict = function (data) {
         return new WithdrawResult()
             .withItem(Gs2Money.Wallet.fromDict(data["item"]))
-            .withPrice(data["price"]);
+            .withPrice(data["price"])
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Money.AcquireAction.fromDict(item);
+            }) : null);
     };
     WithdrawResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "price": this.getPrice(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return WithdrawResult;

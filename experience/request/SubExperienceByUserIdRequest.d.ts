@@ -7,6 +7,7 @@ export default class SubExperienceByUserIdRequest implements IRequest {
     private experienceName;
     private propertyId;
     private experienceValue;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -30,6 +31,9 @@ export default class SubExperienceByUserIdRequest implements IRequest {
     getExperienceValue(): number | null;
     setExperienceValue(experienceValue: number | null): this;
     withExperienceValue(experienceValue: number | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

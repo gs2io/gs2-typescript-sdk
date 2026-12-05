@@ -27,7 +27,6 @@ var CreateNodeModelMasterRequest = /** @class */ (function () {
         this.metadata = null;
         this.releaseVerifyActions = null;
         this.releaseConsumeActions = null;
-        this.restrainReturnRate = null;
         this.premiseNodeNames = null;
     }
     CreateNodeModelMasterRequest.prototype.getRequestId = function () {
@@ -118,17 +117,6 @@ var CreateNodeModelMasterRequest = /** @class */ (function () {
         this.releaseConsumeActions = releaseConsumeActions;
         return this;
     };
-    CreateNodeModelMasterRequest.prototype.getRestrainReturnRate = function () {
-        return this.restrainReturnRate;
-    };
-    CreateNodeModelMasterRequest.prototype.setRestrainReturnRate = function (restrainReturnRate) {
-        this.restrainReturnRate = restrainReturnRate;
-        return this;
-    };
-    CreateNodeModelMasterRequest.prototype.withRestrainReturnRate = function (restrainReturnRate) {
-        this.restrainReturnRate = restrainReturnRate;
-        return this;
-    };
     CreateNodeModelMasterRequest.prototype.getPremiseNodeNames = function () {
         return this.premiseNodeNames;
     };
@@ -154,7 +142,6 @@ var CreateNodeModelMasterRequest = /** @class */ (function () {
             data.releaseConsumeActions.map(function (item) {
                 return Gs2SkillTree.ConsumeAction.fromDict(item);
             }) : null)
-            .withRestrainReturnRate(data["restrainReturnRate"])
             .withPremiseNodeNames(data.premiseNodeNames ?
             data.premiseNodeNames.map(function (item) {
                 return item;
@@ -174,7 +161,6 @@ var CreateNodeModelMasterRequest = /** @class */ (function () {
                 this.getReleaseConsumeActions().map(function (item) {
                     return item.toDict();
                 }) : null,
-            "restrainReturnRate": this.getRestrainReturnRate(),
             "premiseNodeNames": this.getPremiseNodeNames() ?
                 this.getPremiseNodeNames().map(function (item) {
                     return item;

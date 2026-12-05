@@ -7,6 +7,7 @@ export default class DepositByUserIdRequest implements IRequest {
     private userId;
     private slot;
     private depositTransactions;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -27,6 +28,9 @@ export default class DepositByUserIdRequest implements IRequest {
     getDepositTransactions(): Gs2Money2.DepositTransaction[] | null;
     setDepositTransactions(depositTransactions: Gs2Money2.DepositTransaction[] | null): this;
     withDepositTransactions(depositTransactions: Gs2Money2.DepositTransaction[] | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

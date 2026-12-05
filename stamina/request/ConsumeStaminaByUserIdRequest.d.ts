@@ -6,6 +6,7 @@ export default class ConsumeStaminaByUserIdRequest implements IRequest {
     private staminaName;
     private userId;
     private consumeValue;
+    private ignoreBuff;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -26,6 +27,9 @@ export default class ConsumeStaminaByUserIdRequest implements IRequest {
     getConsumeValue(): number | null;
     setConsumeValue(consumeValue: number | null): this;
     withConsumeValue(consumeValue: number | null): this;
+    getIgnoreBuff(): boolean | null;
+    setIgnoreBuff(ignoreBuff: boolean | null): this;
+    withIgnoreBuff(ignoreBuff: boolean | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

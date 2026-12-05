@@ -27,4 +27,5 @@ import TransactionSettingV2 from "./TransactionSettingV2";
 import AcquireCount from "./AcquireCount";
 import ConsumeCount from "./ConsumeCount";
 import HeldCount from "./HeldCount";
-export { Namespace, InventoryModelMaster, InventoryModel, ItemModelMaster, ItemModel, SimpleInventoryModelMaster, SimpleInventoryModel, SimpleItemModelMaster, SimpleItemModel, BigInventoryModelMaster, BigInventoryModel, BigItemModelMaster, BigItemModel, CurrentItemModelMaster, Inventory, ItemSet, ReferenceOf, SimpleInventory, SimpleItem, BigInventory, BigItem, GitHubCheckoutSetting, ScriptSetting, LogSetting, TransactionSetting, TransactionSettingV2, AcquireCount, ConsumeCount, HeldCount, };
+import AcquireAction from "./AcquireAction";
+export { Namespace, InventoryModelMaster, InventoryModel, ItemModelMaster, ItemModel, SimpleInventoryModelMaster, SimpleInventoryModel, SimpleItemModelMaster, SimpleItemModel, BigInventoryModelMaster, BigInventoryModel, BigItemModelMaster, BigItemModel, CurrentItemModelMaster, Inventory, ItemSet, ReferenceOf, SimpleInventory, SimpleItem, BigInventory, BigItem, GitHubCheckoutSetting, ScriptSetting, LogSetting, TransactionSetting, TransactionSettingV2, AcquireCount, ConsumeCount, HeldCount, AcquireAction, };

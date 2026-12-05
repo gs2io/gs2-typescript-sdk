@@ -20,6 +20,7 @@ var Gs2Mission = tslib_1.__importStar(require("../model"));
 var BatchReceiveByUserIdResult = /** @class */ (function () {
     function BatchReceiveByUserIdResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     BatchReceiveByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var BatchReceiveByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    BatchReceiveByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    BatchReceiveByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    BatchReceiveByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     BatchReceiveByUserIdResult.fromDict = function (data) {
         return new BatchReceiveByUserIdResult()
-            .withItem(Gs2Mission.Complete.fromDict(data["item"]));
+            .withItem(Gs2Mission.Complete.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Mission.AcquireAction.fromDict(item);
+            }) : null);
     };
     BatchReceiveByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return BatchReceiveByUserIdResult;

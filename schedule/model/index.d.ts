@@ -9,4 +9,5 @@ import GitHubCheckoutSetting from "./GitHubCheckoutSetting";
 import LogSetting from "./LogSetting";
 import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
-export { Namespace, EventMaster, Trigger, Event, RepeatSetting, RepeatSchedule, CurrentEventMaster, GitHubCheckoutSetting, LogSetting, TransactionSetting, TransactionSettingV2, };
+import AcquireAction from "./AcquireAction";
+export { Namespace, EventMaster, Trigger, Event, RepeatSetting, RepeatSchedule, CurrentEventMaster, GitHubCheckoutSetting, LogSetting, TransactionSetting, TransactionSettingV2, AcquireAction, };

@@ -25,6 +25,7 @@ var ConsumeSimpleItemsByUserIdRequest = /** @class */ (function () {
         this.inventoryName = null;
         this.userId = null;
         this.consumeCounts = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -94,6 +95,17 @@ var ConsumeSimpleItemsByUserIdRequest = /** @class */ (function () {
         this.consumeCounts = consumeCounts;
         return this;
     };
+    ConsumeSimpleItemsByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    ConsumeSimpleItemsByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    ConsumeSimpleItemsByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     ConsumeSimpleItemsByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -125,6 +137,7 @@ var ConsumeSimpleItemsByUserIdRequest = /** @class */ (function () {
             data.consumeCounts.map(function (item) {
                 return Gs2Inventory.ConsumeCount.fromDict(item);
             }) : null)
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     ConsumeSimpleItemsByUserIdRequest.prototype.toDict = function () {
@@ -136,6 +149,7 @@ var ConsumeSimpleItemsByUserIdRequest = /** @class */ (function () {
                 this.getConsumeCounts().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

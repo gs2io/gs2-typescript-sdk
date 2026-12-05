@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DeleteAwaitByUserIdRequest = exports.DeleteAwaitRequest = exports.SkipByUserIdRequest = exports.AcquireForceByUserIdRequest = exports.AcquireByUserIdRequest = exports.AcquireRequest = exports.GetAwaitByUserIdRequest = exports.GetAwaitRequest = exports.DescribeAwaitsByUserIdRequest = exports.DescribeAwaitsRequest = exports.CreateAwaitByUserIdRequest = exports.UpdateCurrentRateMasterFromGitHubRequest = exports.UpdateCurrentRateMasterRequest = exports.PreUpdateCurrentRateMasterRequest = exports.GetCurrentRateMasterRequest = exports.ExportMasterRequest = exports.IncrementalExchangeByStampSheetRequest = exports.IncrementalExchangeByUserIdRequest = exports.IncrementalExchangeRequest = exports.ExchangeByStampSheetRequest = exports.ExchangeByUserIdRequest = exports.ExchangeRequest = exports.DeleteIncrementalRateModelMasterRequest = exports.UpdateIncrementalRateModelMasterRequest = exports.GetIncrementalRateModelMasterRequest = exports.CreateIncrementalRateModelMasterRequest = exports.DescribeIncrementalRateModelMastersRequest = exports.GetIncrementalRateModelRequest = exports.DescribeIncrementalRateModelsRequest = exports.DeleteRateModelMasterRequest = exports.UpdateRateModelMasterRequest = exports.GetRateModelMasterRequest = exports.CreateRateModelMasterRequest = exports.DescribeRateModelMastersRequest = exports.GetRateModelRequest = exports.DescribeRateModelsRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
-exports.DeleteAwaitByStampTaskRequest = exports.SkipByStampSheetRequest = exports.AcquireForceByStampSheetRequest = exports.CreateAwaitByStampSheetRequest = void 0;
+exports.SkipByUserIdRequest = exports.AcquireForceByUserIdRequest = exports.CancelAwaitByUserIdRequest = exports.CancelAwaitRequest = exports.AcquireByUserIdRequest = exports.AcquireRequest = exports.GetAwaitByUserIdRequest = exports.GetAwaitRequest = exports.DescribeAwaitsByUserIdRequest = exports.DescribeAwaitsRequest = exports.CreateAwaitByUserIdRequest = exports.UpdateCurrentRateMasterFromGitHubRequest = exports.UpdateCurrentRateMasterRequest = exports.PreUpdateCurrentRateMasterRequest = exports.GetCurrentRateMasterRequest = exports.ExportMasterRequest = exports.IncrementalExchangeByStampSheetRequest = exports.IncrementalExchangeByUserIdRequest = exports.IncrementalExchangeRequest = exports.ExchangeByStampSheetRequest = exports.ExchangeByUserIdRequest = exports.ExchangeRequest = exports.DeleteIncrementalRateModelMasterRequest = exports.UpdateIncrementalRateModelMasterRequest = exports.GetIncrementalRateModelMasterRequest = exports.CreateIncrementalRateModelMasterRequest = exports.DescribeIncrementalRateModelMastersRequest = exports.GetIncrementalRateModelRequest = exports.DescribeIncrementalRateModelsRequest = exports.DeleteRateModelMasterRequest = exports.UpdateRateModelMasterRequest = exports.GetRateModelMasterRequest = exports.CreateRateModelMasterRequest = exports.DescribeRateModelMastersRequest = exports.GetRateModelRequest = exports.DescribeRateModelsRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
+exports.DeleteAwaitByStampTaskRequest = exports.SkipByStampSheetRequest = exports.AcquireForceByStampSheetRequest = exports.RestoreAwaitByStampSheetRequest = exports.CreateAwaitByStampSheetRequest = exports.DeleteAwaitByUserIdRequest = exports.DeleteAwaitRequest = exports.RestoreAwaitByUserIdRequest = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -110,16 +110,24 @@ var AcquireRequest_1 = tslib_1.__importDefault(require("./AcquireRequest"));
 exports.AcquireRequest = AcquireRequest_1.default;
 var AcquireByUserIdRequest_1 = tslib_1.__importDefault(require("./AcquireByUserIdRequest"));
 exports.AcquireByUserIdRequest = AcquireByUserIdRequest_1.default;
+var CancelAwaitRequest_1 = tslib_1.__importDefault(require("./CancelAwaitRequest"));
+exports.CancelAwaitRequest = CancelAwaitRequest_1.default;
+var CancelAwaitByUserIdRequest_1 = tslib_1.__importDefault(require("./CancelAwaitByUserIdRequest"));
+exports.CancelAwaitByUserIdRequest = CancelAwaitByUserIdRequest_1.default;
 var AcquireForceByUserIdRequest_1 = tslib_1.__importDefault(require("./AcquireForceByUserIdRequest"));
 exports.AcquireForceByUserIdRequest = AcquireForceByUserIdRequest_1.default;
 var SkipByUserIdRequest_1 = tslib_1.__importDefault(require("./SkipByUserIdRequest"));
 exports.SkipByUserIdRequest = SkipByUserIdRequest_1.default;
+var RestoreAwaitByUserIdRequest_1 = tslib_1.__importDefault(require("./RestoreAwaitByUserIdRequest"));
+exports.RestoreAwaitByUserIdRequest = RestoreAwaitByUserIdRequest_1.default;
 var DeleteAwaitRequest_1 = tslib_1.__importDefault(require("./DeleteAwaitRequest"));
 exports.DeleteAwaitRequest = DeleteAwaitRequest_1.default;
 var DeleteAwaitByUserIdRequest_1 = tslib_1.__importDefault(require("./DeleteAwaitByUserIdRequest"));
 exports.DeleteAwaitByUserIdRequest = DeleteAwaitByUserIdRequest_1.default;
 var CreateAwaitByStampSheetRequest_1 = tslib_1.__importDefault(require("./CreateAwaitByStampSheetRequest"));
 exports.CreateAwaitByStampSheetRequest = CreateAwaitByStampSheetRequest_1.default;
+var RestoreAwaitByStampSheetRequest_1 = tslib_1.__importDefault(require("./RestoreAwaitByStampSheetRequest"));
+exports.RestoreAwaitByStampSheetRequest = RestoreAwaitByStampSheetRequest_1.default;
 var AcquireForceByStampSheetRequest_1 = tslib_1.__importDefault(require("./AcquireForceByStampSheetRequest"));
 exports.AcquireForceByStampSheetRequest = AcquireForceByStampSheetRequest_1.default;
 var SkipByStampSheetRequest_1 = tslib_1.__importDefault(require("./SkipByStampSheetRequest"));

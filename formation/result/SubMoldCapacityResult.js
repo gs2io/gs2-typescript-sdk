@@ -21,6 +21,7 @@ var SubMoldCapacityResult = /** @class */ (function () {
     function SubMoldCapacityResult() {
         this.item = null;
         this.moldModel = null;
+        this.revertAcquireActions = null;
     }
     SubMoldCapacityResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var SubMoldCapacityResult = /** @class */ (function () {
         this.moldModel = moldModel;
         return this;
     };
+    SubMoldCapacityResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    SubMoldCapacityResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    SubMoldCapacityResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     SubMoldCapacityResult.fromDict = function (data) {
         return new SubMoldCapacityResult()
             .withItem(Gs2Formation.Mold.fromDict(data["item"]))
-            .withMoldModel(Gs2Formation.MoldModel.fromDict(data["moldModel"]));
+            .withMoldModel(Gs2Formation.MoldModel.fromDict(data["moldModel"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Formation.AcquireAction.fromDict(item);
+            }) : null);
     };
     SubMoldCapacityResult.prototype.toDict = function () {
         var _a, _b;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "moldModel": (_b = this.getMoldModel()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return SubMoldCapacityResult;

@@ -19,4 +19,5 @@ import ScriptSetting from "./ScriptSetting";
 import LogSetting from "./LogSetting";
 import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
-export { Namespace, RateModel, RateModelMaster, UnleashRateModel, UnleashRateModelMaster, Progress, CurrentRateMaster, BonusRate, Material, UnleashRateEntryModel, UnleashRecipe, UnleashMaterial, UnleashIndividualMaterialSetting, UnleashQuantityMaterialSetting, UnleashMaterialSelection, Config, GitHubCheckoutSetting, ScriptSetting, LogSetting, TransactionSetting, TransactionSettingV2, };
+import AcquireAction from "./AcquireAction";
+export { Namespace, RateModel, RateModelMaster, UnleashRateModel, UnleashRateModelMaster, Progress, CurrentRateMaster, BonusRate, Material, UnleashRateEntryModel, UnleashRecipe, UnleashMaterial, UnleashIndividualMaterialSetting, UnleashQuantityMaterialSetting, UnleashMaterialSelection, Config, GitHubCheckoutSetting, ScriptSetting, LogSetting, TransactionSetting, TransactionSettingV2, AcquireAction, };

@@ -23,6 +23,7 @@ var SubGradeResult = /** @class */ (function () {
         this.item = null;
         this.experienceNamespaceName = null;
         this.experienceStatus = null;
+        this.revertAcquireActions = null;
     }
     SubGradeResult.prototype.getItem = function () {
         return this.item;
@@ -57,11 +58,26 @@ var SubGradeResult = /** @class */ (function () {
         this.experienceStatus = experienceStatus;
         return this;
     };
+    SubGradeResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    SubGradeResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    SubGradeResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     SubGradeResult.fromDict = function (data) {
         return new SubGradeResult()
             .withItem(Gs2Grade.Status.fromDict(data["item"]))
             .withExperienceNamespaceName(data["experienceNamespaceName"])
-            .withExperienceStatus(Gs2Experience.Status.fromDict(data["experienceStatus"]));
+            .withExperienceStatus(Gs2Experience.Status.fromDict(data["experienceStatus"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Grade.AcquireAction.fromDict(item);
+            }) : null);
     };
     SubGradeResult.prototype.toDict = function () {
         var _a, _b;
@@ -69,6 +85,10 @@ var SubGradeResult = /** @class */ (function () {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "experienceNamespaceName": this.getExperienceNamespaceName(),
             "experienceStatus": (_b = this.getExperienceStatus()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return SubGradeResult;

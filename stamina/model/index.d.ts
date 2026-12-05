@@ -14,4 +14,5 @@ import LogSetting from "./LogSetting";
 import ScriptSetting from "./ScriptSetting";
 import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
-export { Namespace, StaminaModelMaster, MaxStaminaTableMaster, RecoverIntervalTableMaster, RecoverValueTableMaster, CurrentStaminaMaster, StaminaModel, MaxStaminaTable, RecoverIntervalTable, RecoverValueTable, Stamina, GitHubCheckoutSetting, LogSetting, ScriptSetting, TransactionSetting, TransactionSettingV2, };
+import AcquireAction from "./AcquireAction";
+export { Namespace, StaminaModelMaster, MaxStaminaTableMaster, RecoverIntervalTableMaster, RecoverValueTableMaster, CurrentStaminaMaster, StaminaModel, MaxStaminaTable, RecoverIntervalTable, RecoverValueTable, Stamina, GitHubCheckoutSetting, LogSetting, ScriptSetting, TransactionSetting, TransactionSettingV2, AcquireAction, };

@@ -29,10 +29,6 @@ export default class Gs2SkillTreeRestClient extends AbstractGs2RestClient {
     markReleaseByUserId(request: Request.MarkReleaseByUserIdRequest): Promise<Result.MarkReleaseByUserIdResult>;
     release(request: Request.ReleaseRequest): Promise<Result.ReleaseResult>;
     releaseByUserId(request: Request.ReleaseByUserIdRequest): Promise<Result.ReleaseByUserIdResult>;
-    markRestrain(request: Request.MarkRestrainRequest): Promise<Result.MarkRestrainResult>;
-    markRestrainByUserId(request: Request.MarkRestrainByUserIdRequest): Promise<Result.MarkRestrainByUserIdResult>;
-    restrain(request: Request.RestrainRequest): Promise<Result.RestrainResult>;
-    restrainByUserId(request: Request.RestrainByUserIdRequest): Promise<Result.RestrainByUserIdResult>;
     describeStatuses(request: Request.DescribeStatusesRequest): Promise<Result.DescribeStatusesResult>;
     describeStatusesByUserId(request: Request.DescribeStatusesByUserIdRequest): Promise<Result.DescribeStatusesByUserIdResult>;
     getStatus(request: Request.GetStatusRequest): Promise<Result.GetStatusResult>;
@@ -41,8 +37,11 @@ export default class Gs2SkillTreeRestClient extends AbstractGs2RestClient {
     verifyStatusByUserId(request: Request.VerifyStatusByUserIdRequest): Promise<Result.VerifyStatusByUserIdResult>;
     reset(request: Request.ResetRequest): Promise<Result.ResetResult>;
     resetByUserId(request: Request.ResetByUserIdRequest): Promise<Result.ResetByUserIdResult>;
+    markResetByUserId(request: Request.MarkResetByUserIdRequest): Promise<Result.MarkResetByUserIdResult>;
+    restoreStatusByUserId(request: Request.RestoreStatusByUserIdRequest): Promise<Result.RestoreStatusByUserIdResult>;
     markReleaseByStampSheet(request: Request.MarkReleaseByStampSheetRequest): Promise<Result.MarkReleaseByStampSheetResult>;
-    markRestrainByStampTask(request: Request.MarkRestrainByStampTaskRequest): Promise<Result.MarkRestrainByStampTaskResult>;
+    markResetByStampTask(request: Request.MarkResetByStampTaskRequest): Promise<Result.MarkResetByStampTaskResult>;
+    restoreStatusByStampSheet(request: Request.RestoreStatusByStampSheetRequest): Promise<Result.RestoreStatusByStampSheetResult>;
     verifyStatusByStampTask(request: Request.VerifyStatusByStampTaskRequest): Promise<Result.VerifyStatusByStampTaskResult>;
     exportMaster(request: Request.ExportMasterRequest): Promise<Result.ExportMasterResult>;
     getCurrentTreeMaster(request: Request.GetCurrentTreeMasterRequest): Promise<Result.GetCurrentTreeMasterResult>;

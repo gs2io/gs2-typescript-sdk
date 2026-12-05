@@ -20,6 +20,7 @@ var Gs2Inventory = tslib_1.__importStar(require("../model"));
 var ConsumeSimpleItemsResult = /** @class */ (function () {
     function ConsumeSimpleItemsResult() {
         this.items = null;
+        this.revertAcquireActions = null;
     }
     ConsumeSimpleItemsResult.prototype.getItems = function () {
         return this.items;
@@ -32,17 +33,36 @@ var ConsumeSimpleItemsResult = /** @class */ (function () {
         this.items = items;
         return this;
     };
+    ConsumeSimpleItemsResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    ConsumeSimpleItemsResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    ConsumeSimpleItemsResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     ConsumeSimpleItemsResult.fromDict = function (data) {
         return new ConsumeSimpleItemsResult()
             .withItems(data.items ?
             data.items.map(function (item) {
                 return Gs2Inventory.SimpleItem.fromDict(item);
+            }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Inventory.AcquireAction.fromDict(item);
             }) : null);
     };
     ConsumeSimpleItemsResult.prototype.toDict = function () {
         return {
             "items": this.getItems() ?
                 this.getItems().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
         };

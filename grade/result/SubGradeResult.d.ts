@@ -5,6 +5,7 @@ export default class SubGradeResult implements IResult {
     private item;
     private experienceNamespaceName;
     private experienceStatus;
+    private revertAcquireActions;
     getItem(): Gs2Grade.Status | null;
     setItem(item: Gs2Grade.Status | null): this;
     withItem(item: Gs2Grade.Status | null): this;
@@ -14,6 +15,9 @@ export default class SubGradeResult implements IResult {
     getExperienceStatus(): Gs2Experience.Status | null;
     setExperienceStatus(experienceStatus: Gs2Experience.Status | null): this;
     withExperienceStatus(experienceStatus: Gs2Experience.Status | null): this;
+    getRevertAcquireActions(): Gs2Grade.AcquireAction[] | null;
+    setRevertAcquireActions(revertAcquireActions: Gs2Grade.AcquireAction[] | null): this;
+    withRevertAcquireActions(revertAcquireActions: Gs2Grade.AcquireAction[] | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): SubGradeResult;

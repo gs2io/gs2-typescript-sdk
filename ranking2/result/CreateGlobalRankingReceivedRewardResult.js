@@ -20,6 +20,7 @@ var Gs2Ranking2 = tslib_1.__importStar(require("../model"));
 var CreateGlobalRankingReceivedRewardResult = /** @class */ (function () {
     function CreateGlobalRankingReceivedRewardResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     CreateGlobalRankingReceivedRewardResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var CreateGlobalRankingReceivedRewardResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    CreateGlobalRankingReceivedRewardResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    CreateGlobalRankingReceivedRewardResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    CreateGlobalRankingReceivedRewardResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     CreateGlobalRankingReceivedRewardResult.fromDict = function (data) {
         return new CreateGlobalRankingReceivedRewardResult()
-            .withItem(Gs2Ranking2.GlobalRankingReceivedReward.fromDict(data["item"]));
+            .withItem(Gs2Ranking2.GlobalRankingReceivedReward.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Ranking2.AcquireAction.fromDict(item);
+            }) : null);
     };
     CreateGlobalRankingReceivedRewardResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return CreateGlobalRankingReceivedRewardResult;

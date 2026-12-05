@@ -25,6 +25,7 @@ var AcquireSimpleItemsByUserIdRequest = /** @class */ (function () {
         this.inventoryName = null;
         this.userId = null;
         this.acquireCounts = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -94,6 +95,17 @@ var AcquireSimpleItemsByUserIdRequest = /** @class */ (function () {
         this.acquireCounts = acquireCounts;
         return this;
     };
+    AcquireSimpleItemsByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    AcquireSimpleItemsByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    AcquireSimpleItemsByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     AcquireSimpleItemsByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -125,6 +137,7 @@ var AcquireSimpleItemsByUserIdRequest = /** @class */ (function () {
             data.acquireCounts.map(function (item) {
                 return Gs2Inventory.AcquireCount.fromDict(item);
             }) : null)
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     AcquireSimpleItemsByUserIdRequest.prototype.toDict = function () {
@@ -136,6 +149,7 @@ var AcquireSimpleItemsByUserIdRequest = /** @class */ (function () {
                 this.getAcquireCounts().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

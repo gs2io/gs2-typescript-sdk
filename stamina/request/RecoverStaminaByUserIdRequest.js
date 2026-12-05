@@ -23,6 +23,7 @@ var RecoverStaminaByUserIdRequest = /** @class */ (function () {
         this.staminaName = null;
         this.userId = null;
         this.recoverValue = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -92,6 +93,17 @@ var RecoverStaminaByUserIdRequest = /** @class */ (function () {
         this.recoverValue = recoverValue;
         return this;
     };
+    RecoverStaminaByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    RecoverStaminaByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    RecoverStaminaByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     RecoverStaminaByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -120,6 +132,7 @@ var RecoverStaminaByUserIdRequest = /** @class */ (function () {
             .withStaminaName(data["staminaName"])
             .withUserId(data["userId"])
             .withRecoverValue(data["recoverValue"])
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     RecoverStaminaByUserIdRequest.prototype.toDict = function () {
@@ -128,6 +141,7 @@ var RecoverStaminaByUserIdRequest = /** @class */ (function () {
             "staminaName": this.getStaminaName(),
             "userId": this.getUserId(),
             "recoverValue": this.getRecoverValue(),
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

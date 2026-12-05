@@ -28,6 +28,8 @@ var CreateRateModelMasterRequest = /** @class */ (function () {
         this.timingType = null;
         this.lockTime = null;
         this.acquireActions = null;
+        this.cancelMode = null;
+        this.cancelAcquireActions = null;
         this.verifyActions = null;
         this.consumeActions = null;
     }
@@ -130,6 +132,28 @@ var CreateRateModelMasterRequest = /** @class */ (function () {
         this.acquireActions = acquireActions;
         return this;
     };
+    CreateRateModelMasterRequest.prototype.getCancelMode = function () {
+        return this.cancelMode;
+    };
+    CreateRateModelMasterRequest.prototype.setCancelMode = function (cancelMode) {
+        this.cancelMode = cancelMode;
+        return this;
+    };
+    CreateRateModelMasterRequest.prototype.withCancelMode = function (cancelMode) {
+        this.cancelMode = cancelMode;
+        return this;
+    };
+    CreateRateModelMasterRequest.prototype.getCancelAcquireActions = function () {
+        return this.cancelAcquireActions;
+    };
+    CreateRateModelMasterRequest.prototype.setCancelAcquireActions = function (cancelAcquireActions) {
+        this.cancelAcquireActions = cancelAcquireActions;
+        return this;
+    };
+    CreateRateModelMasterRequest.prototype.withCancelAcquireActions = function (cancelAcquireActions) {
+        this.cancelAcquireActions = cancelAcquireActions;
+        return this;
+    };
     CreateRateModelMasterRequest.prototype.getVerifyActions = function () {
         return this.verifyActions;
     };
@@ -164,6 +188,11 @@ var CreateRateModelMasterRequest = /** @class */ (function () {
             data.acquireActions.map(function (item) {
                 return Gs2Exchange.AcquireAction.fromDict(item);
             }) : null)
+            .withCancelMode(data["cancelMode"])
+            .withCancelAcquireActions(data.cancelAcquireActions ?
+            data.cancelAcquireActions.map(function (item) {
+                return Gs2Exchange.AcquireAction.fromDict(item);
+            }) : null)
             .withVerifyActions(data.verifyActions ?
             data.verifyActions.map(function (item) {
                 return Gs2Exchange.VerifyAction.fromDict(item);
@@ -183,6 +212,11 @@ var CreateRateModelMasterRequest = /** @class */ (function () {
             "lockTime": this.getLockTime(),
             "acquireActions": this.getAcquireActions() ?
                 this.getAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "cancelMode": this.getCancelMode(),
+            "cancelAcquireActions": this.getCancelAcquireActions() ?
+                this.getCancelAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
             "verifyActions": this.getVerifyActions() ?

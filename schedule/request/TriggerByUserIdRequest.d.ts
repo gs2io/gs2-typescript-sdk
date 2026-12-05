@@ -8,6 +8,8 @@ export default class TriggerByUserIdRequest implements IRequest {
     private triggerStrategy;
     private ttl;
     private eventId;
+    private triggeredAt;
+    private expiresAt;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -34,6 +36,12 @@ export default class TriggerByUserIdRequest implements IRequest {
     getEventId(): string | null;
     setEventId(eventId: string | null): this;
     withEventId(eventId: string | null): this;
+    getTriggeredAt(): number | null;
+    setTriggeredAt(triggeredAt: number | null): this;
+    withTriggeredAt(triggeredAt: number | null): this;
+    getExpiresAt(): number | null;
+    setExpiresAt(expiresAt: number | null): this;
+    withExpiresAt(expiresAt: number | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

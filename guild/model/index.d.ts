@@ -17,4 +17,5 @@ import MobileNotificationMessage from "./MobileNotificationMessage";
 import ScriptSetting from "./ScriptSetting";
 import LogSetting from "./LogSetting";
 import GitHubCheckoutSetting from "./GitHubCheckoutSetting";
-export { Namespace, GuildModelMaster, GuildModel, Guild, JoinedGuild, LastGuildMasterActivity, CurrentGuildMaster, RoleModel, Member, ReceiveMemberRequest, SendMemberRequest, IgnoreUser, TransactionSetting, TransactionSettingV2, NotificationSetting, MobileNotificationMessage, ScriptSetting, LogSetting, GitHubCheckoutSetting, };
+import AcquireAction from "./AcquireAction";
+export { Namespace, GuildModelMaster, GuildModel, Guild, JoinedGuild, LastGuildMasterActivity, CurrentGuildMaster, RoleModel, Member, ReceiveMemberRequest, SendMemberRequest, IgnoreUser, TransactionSetting, TransactionSettingV2, NotificationSetting, MobileNotificationMessage, ScriptSetting, LogSetting, GitHubCheckoutSetting, AcquireAction, };

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GitHubCheckoutSetting = exports.LogSetting = exports.ScriptSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.IgnoreUser = exports.SendMemberRequest = exports.ReceiveMemberRequest = exports.Member = exports.RoleModel = exports.CurrentGuildMaster = exports.LastGuildMasterActivity = exports.JoinedGuild = exports.Guild = exports.GuildModel = exports.GuildModelMaster = exports.Namespace = void 0;
+exports.AcquireAction = exports.GitHubCheckoutSetting = exports.LogSetting = exports.ScriptSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.IgnoreUser = exports.SendMemberRequest = exports.ReceiveMemberRequest = exports.Member = exports.RoleModel = exports.CurrentGuildMaster = exports.LastGuildMasterActivity = exports.JoinedGuild = exports.Guild = exports.GuildModel = exports.GuildModelMaster = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -55,4 +55,6 @@ var LogSetting_1 = tslib_1.__importDefault(require("./LogSetting"));
 exports.LogSetting = LogSetting_1.default;
 var GitHubCheckoutSetting_1 = tslib_1.__importDefault(require("./GitHubCheckoutSetting"));
 exports.GitHubCheckoutSetting = GitHubCheckoutSetting_1.default;
+var AcquireAction_1 = tslib_1.__importDefault(require("./AcquireAction"));
+exports.AcquireAction = AcquireAction_1.default;
 //# sourceMappingURL=index.js.map

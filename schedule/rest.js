@@ -503,7 +503,7 @@ var Gs2ScheduleRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2ScheduleRestClient.prototype.triggerByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
         var url = (((_a = Gs2ScheduleRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/trigger/{triggerName}')
             .replace('{service}', 'schedule')
             .replace('{region}', this.session.region)
@@ -525,6 +525,8 @@ var Gs2ScheduleRestClient = /** @class */ (function (_super) {
             'triggerStrategy': (_l = request.getTriggerStrategy()) !== null && _l !== void 0 ? _l : null,
             'ttl': (_m = request.getTtl()) !== null && _m !== void 0 ? _m : null,
             'eventId': (_o = request.getEventId()) !== null && _o !== void 0 ? _o : null,
+            'triggeredAt': (_p = request.getTriggeredAt()) !== null && _p !== void 0 ? _p : null,
+            'expiresAt': (_q = request.getExpiresAt()) !== null && _q !== void 0 ? _q : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.TriggerByUserIdResult.fromDict(data);

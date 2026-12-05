@@ -11,6 +11,7 @@ export default class QuestModelMaster implements IModel {
     private firstCompleteAcquireActions;
     private verifyActions;
     private consumeActions;
+    private failedAcquireActionsMode;
     private failedAcquireActions;
     private premiseQuestNames;
     private createdAt;
@@ -53,6 +54,9 @@ export default class QuestModelMaster implements IModel {
     getConsumeActions(): Gs2Quest.ConsumeAction[] | null;
     setConsumeActions(consumeActions: Gs2Quest.ConsumeAction[] | null): this;
     withConsumeActions(consumeActions: Gs2Quest.ConsumeAction[] | null): this;
+    getFailedAcquireActionsMode(): string | null;
+    setFailedAcquireActionsMode(failedAcquireActionsMode: string | null): this;
+    withFailedAcquireActionsMode(failedAcquireActionsMode: string | null): this;
     getFailedAcquireActions(): Gs2Quest.AcquireAction[] | null;
     setFailedAcquireActions(failedAcquireActions: Gs2Quest.AcquireAction[] | null): this;
     withFailedAcquireActions(failedAcquireActions: Gs2Quest.AcquireAction[] | null): this;

@@ -27,6 +27,7 @@ var Await = /** @class */ (function () {
         this.count = null;
         this.skipSeconds = null;
         this.config = null;
+        this.revertAcquireActions = null;
         this.acquirableAt = null;
         this.exchangedAt = null;
         this.createdAt = null;
@@ -195,6 +196,17 @@ var Await = /** @class */ (function () {
         this.config = config;
         return this;
     };
+    Await.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    Await.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    Await.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     Await.prototype.getAcquirableAt = function () {
         return this.acquirableAt;
     };
@@ -254,6 +266,10 @@ var Await = /** @class */ (function () {
             data.config.map(function (item) {
                 return Gs2Exchange.Config.fromDict(item);
             }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Exchange.AcquireAction.fromDict(item);
+            }) : null)
             .withAcquirableAt(data["acquirableAt"])
             .withExchangedAt(data["exchangedAt"])
             .withCreatedAt(data["createdAt"])
@@ -269,6 +285,10 @@ var Await = /** @class */ (function () {
             "skipSeconds": this.getSkipSeconds(),
             "config": this.getConfig() ?
                 this.getConfig().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
             "acquirableAt": this.getAcquirableAt(),

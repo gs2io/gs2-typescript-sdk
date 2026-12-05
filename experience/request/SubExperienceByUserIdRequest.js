@@ -24,6 +24,7 @@ var SubExperienceByUserIdRequest = /** @class */ (function () {
         this.experienceName = null;
         this.propertyId = null;
         this.experienceValue = null;
+        this.ignoreBuff = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -104,6 +105,17 @@ var SubExperienceByUserIdRequest = /** @class */ (function () {
         this.experienceValue = experienceValue;
         return this;
     };
+    SubExperienceByUserIdRequest.prototype.getIgnoreBuff = function () {
+        return this.ignoreBuff;
+    };
+    SubExperienceByUserIdRequest.prototype.setIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
+    SubExperienceByUserIdRequest.prototype.withIgnoreBuff = function (ignoreBuff) {
+        this.ignoreBuff = ignoreBuff;
+        return this;
+    };
     SubExperienceByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -133,6 +145,7 @@ var SubExperienceByUserIdRequest = /** @class */ (function () {
             .withExperienceName(data["experienceName"])
             .withPropertyId(data["propertyId"])
             .withExperienceValue(data["experienceValue"])
+            .withIgnoreBuff(data["ignoreBuff"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     SubExperienceByUserIdRequest.prototype.toDict = function () {
@@ -142,6 +155,7 @@ var SubExperienceByUserIdRequest = /** @class */ (function () {
             "experienceName": this.getExperienceName(),
             "propertyId": this.getPropertyId(),
             "experienceValue": this.getExperienceValue(),
+            "ignoreBuff": this.getIgnoreBuff(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

@@ -20,6 +20,7 @@ var Gs2AdReward = tslib_1.__importStar(require("../model"));
 var ConsumePointByUserIdResult = /** @class */ (function () {
     function ConsumePointByUserIdResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     ConsumePointByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var ConsumePointByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    ConsumePointByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    ConsumePointByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    ConsumePointByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     ConsumePointByUserIdResult.fromDict = function (data) {
         return new ConsumePointByUserIdResult()
-            .withItem(Gs2AdReward.Point.fromDict(data["item"]));
+            .withItem(Gs2AdReward.Point.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2AdReward.AcquireAction.fromDict(item);
+            }) : null);
     };
     ConsumePointByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return ConsumePointByUserIdResult;

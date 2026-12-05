@@ -1,6 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DeleteReceivedByUserIdResult = exports.UpdateReceivedByUserIdResult = exports.GetReceivedByUserIdResult = exports.GetGlobalMessageResult = exports.DescribeGlobalMessagesResult = exports.DeleteGlobalMessageMasterResult = exports.UpdateGlobalMessageMasterResult = exports.GetGlobalMessageMasterResult = exports.CreateGlobalMessageMasterResult = exports.DescribeGlobalMessageMastersResult = exports.UpdateCurrentMessageMasterFromGitHubResult = exports.UpdateCurrentMessageMasterResult = exports.PreUpdateCurrentMessageMasterResult = exports.GetCurrentMessageMasterResult = exports.ExportMasterResult = exports.DeleteMessageByStampTaskResult = exports.OpenByStampTaskResult = exports.SendByStampSheetResult = exports.DeleteMessageByUserIdResult = exports.DeleteMessageResult = exports.BatchReadMessagesByUserIdResult = exports.BatchReadMessagesResult = exports.ReadMessageByUserIdResult = exports.ReadMessageResult = exports.CloseMessageByUserIdResult = exports.OpenMessageByUserIdResult = exports.OpenMessageResult = exports.ReceiveGlobalMessageByUserIdResult = exports.ReceiveGlobalMessageResult = exports.GetMessageByUserIdResult = exports.GetMessageResult = exports.SendMessageByUserIdResult = exports.DescribeMessagesByUserIdResult = exports.DescribeMessagesResult = exports.CheckImportUserDataByUserIdResult = exports.ImportUserDataByUserIdResult = exports.PrepareImportUserDataByUserIdResult = exports.CheckCleanUserDataByUserIdResult = exports.CleanUserDataByUserIdResult = exports.CheckDumpUserDataByUserIdResult = exports.DumpUserDataByUserIdResult = exports.GetServiceVersionResult = exports.DeleteNamespaceResult = exports.UpdateNamespaceResult = exports.GetNamespaceResult = exports.GetNamespaceStatusResult = exports.CreateNamespaceResult = exports.DescribeNamespacesResult = void 0;
+exports.UpdateReceivedByUserIdResult = exports.GetReceivedByUserIdResult = exports.GetGlobalMessageResult = exports.DescribeGlobalMessagesResult = exports.DeleteGlobalMessageMasterResult = exports.UpdateGlobalMessageMasterResult = exports.GetGlobalMessageMasterResult = exports.CreateGlobalMessageMasterResult = exports.DescribeGlobalMessageMastersResult = exports.UpdateCurrentMessageMasterFromGitHubResult = exports.UpdateCurrentMessageMasterResult = exports.PreUpdateCurrentMessageMasterResult = exports.GetCurrentMessageMasterResult = exports.ExportMasterResult = exports.DeleteMessageByStampTaskResult = exports.OpenByStampTaskResult = exports.RestoreByStampSheetResult = exports.CloseByStampSheetResult = exports.SendByStampSheetResult = exports.DeleteMessageByUserIdResult = exports.DeleteMessageResult = exports.RestoreMessageByUserIdResult = exports.BatchReadMessagesByUserIdResult = exports.BatchReadMessagesResult = exports.ReadMessageByUserIdResult = exports.ReadMessageResult = exports.CloseMessageByUserIdResult = exports.OpenMessageByUserIdResult = exports.OpenMessageResult = exports.ReceiveGlobalMessageByUserIdResult = exports.ReceiveGlobalMessageResult = exports.GetMessageByUserIdResult = exports.GetMessageResult = exports.SendMessageByUserIdResult = exports.DescribeMessagesByUserIdResult = exports.DescribeMessagesResult = exports.CheckImportUserDataByUserIdResult = exports.ImportUserDataByUserIdResult = exports.PrepareImportUserDataByUserIdResult = exports.CheckCleanUserDataByUserIdResult = exports.CleanUserDataByUserIdResult = exports.CheckDumpUserDataByUserIdResult = exports.DumpUserDataByUserIdResult = exports.GetServiceVersionResult = exports.DeleteNamespaceResult = exports.UpdateNamespaceResult = exports.GetNamespaceResult = exports.GetNamespaceStatusResult = exports.CreateNamespaceResult = exports.DescribeNamespacesResult = void 0;
+exports.DeleteReceivedByUserIdResult = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -73,12 +74,18 @@ var BatchReadMessagesResult_1 = tslib_1.__importDefault(require("./BatchReadMess
 exports.BatchReadMessagesResult = BatchReadMessagesResult_1.default;
 var BatchReadMessagesByUserIdResult_1 = tslib_1.__importDefault(require("./BatchReadMessagesByUserIdResult"));
 exports.BatchReadMessagesByUserIdResult = BatchReadMessagesByUserIdResult_1.default;
+var RestoreMessageByUserIdResult_1 = tslib_1.__importDefault(require("./RestoreMessageByUserIdResult"));
+exports.RestoreMessageByUserIdResult = RestoreMessageByUserIdResult_1.default;
 var DeleteMessageResult_1 = tslib_1.__importDefault(require("./DeleteMessageResult"));
 exports.DeleteMessageResult = DeleteMessageResult_1.default;
 var DeleteMessageByUserIdResult_1 = tslib_1.__importDefault(require("./DeleteMessageByUserIdResult"));
 exports.DeleteMessageByUserIdResult = DeleteMessageByUserIdResult_1.default;
 var SendByStampSheetResult_1 = tslib_1.__importDefault(require("./SendByStampSheetResult"));
 exports.SendByStampSheetResult = SendByStampSheetResult_1.default;
+var CloseByStampSheetResult_1 = tslib_1.__importDefault(require("./CloseByStampSheetResult"));
+exports.CloseByStampSheetResult = CloseByStampSheetResult_1.default;
+var RestoreByStampSheetResult_1 = tslib_1.__importDefault(require("./RestoreByStampSheetResult"));
+exports.RestoreByStampSheetResult = RestoreByStampSheetResult_1.default;
 var OpenByStampTaskResult_1 = tslib_1.__importDefault(require("./OpenByStampTaskResult"));
 exports.OpenByStampTaskResult = OpenByStampTaskResult_1.default;
 var DeleteMessageByStampTaskResult_1 = tslib_1.__importDefault(require("./DeleteMessageByStampTaskResult"));

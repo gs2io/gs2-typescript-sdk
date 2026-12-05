@@ -21,6 +21,7 @@ var WithdrawResult = /** @class */ (function () {
     function WithdrawResult() {
         this.item = null;
         this.withdrawTransactions = null;
+        this.revertAcquireActions = null;
     }
     WithdrawResult.prototype.getItem = function () {
         return this.item;
@@ -44,12 +45,27 @@ var WithdrawResult = /** @class */ (function () {
         this.withdrawTransactions = withdrawTransactions;
         return this;
     };
+    WithdrawResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    WithdrawResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    WithdrawResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     WithdrawResult.fromDict = function (data) {
         return new WithdrawResult()
             .withItem(Gs2Money2.Wallet.fromDict(data["item"]))
             .withWithdrawTransactions(data.withdrawTransactions ?
             data.withdrawTransactions.map(function (item) {
                 return Gs2Money2.DepositTransaction.fromDict(item);
+            }) : null)
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Money2.AcquireAction.fromDict(item);
             }) : null);
     };
     WithdrawResult.prototype.toDict = function () {
@@ -58,6 +74,10 @@ var WithdrawResult = /** @class */ (function () {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "withdrawTransactions": this.getWithdrawTransactions() ?
                 this.getWithdrawTransactions().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
                     return item.toDict();
                 }) : null,
         };

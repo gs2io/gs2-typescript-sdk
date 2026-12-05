@@ -21,6 +21,7 @@ var MarkReceivedByUserIdResult = /** @class */ (function () {
     function MarkReceivedByUserIdResult() {
         this.item = null;
         this.bonusModel = null;
+        this.revertAcquireActions = null;
     }
     MarkReceivedByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -44,16 +45,35 @@ var MarkReceivedByUserIdResult = /** @class */ (function () {
         this.bonusModel = bonusModel;
         return this;
     };
+    MarkReceivedByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    MarkReceivedByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    MarkReceivedByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     MarkReceivedByUserIdResult.fromDict = function (data) {
         return new MarkReceivedByUserIdResult()
             .withItem(Gs2LoginReward.ReceiveStatus.fromDict(data["item"]))
-            .withBonusModel(Gs2LoginReward.BonusModel.fromDict(data["bonusModel"]));
+            .withBonusModel(Gs2LoginReward.BonusModel.fromDict(data["bonusModel"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2LoginReward.AcquireAction.fromDict(item);
+            }) : null);
     };
     MarkReceivedByUserIdResult.prototype.toDict = function () {
         var _a, _b;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "bonusModel": (_b = this.getBonusModel()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return MarkReceivedByUserIdResult;

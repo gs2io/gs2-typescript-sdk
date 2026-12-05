@@ -6,8 +6,6 @@ export default class NodeModel implements IModel {
     private metadata;
     private releaseVerifyActions;
     private releaseConsumeActions;
-    private returnAcquireActions;
-    private restrainReturnRate;
     private premiseNodeNames;
     static getRegion(grn: string): string | null;
     static getOwnerId(grn: string): string | null;
@@ -30,12 +28,6 @@ export default class NodeModel implements IModel {
     getReleaseConsumeActions(): Gs2SkillTree.ConsumeAction[] | null;
     setReleaseConsumeActions(releaseConsumeActions: Gs2SkillTree.ConsumeAction[] | null): this;
     withReleaseConsumeActions(releaseConsumeActions: Gs2SkillTree.ConsumeAction[] | null): this;
-    getReturnAcquireActions(): Gs2SkillTree.AcquireAction[] | null;
-    setReturnAcquireActions(returnAcquireActions: Gs2SkillTree.AcquireAction[] | null): this;
-    withReturnAcquireActions(returnAcquireActions: Gs2SkillTree.AcquireAction[] | null): this;
-    getRestrainReturnRate(): number | null;
-    setRestrainReturnRate(restrainReturnRate: number | null): this;
-    withRestrainReturnRate(restrainReturnRate: number | null): this;
     getPremiseNodeNames(): string[] | null;
     setPremiseNodeNames(premiseNodeNames: string[] | null): this;
     withPremiseNodeNames(premiseNodeNames: string[] | null): this;

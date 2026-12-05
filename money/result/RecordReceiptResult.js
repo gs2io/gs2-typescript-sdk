@@ -20,6 +20,7 @@ var Gs2Money = tslib_1.__importStar(require("../model"));
 var RecordReceiptResult = /** @class */ (function () {
     function RecordReceiptResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     RecordReceiptResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var RecordReceiptResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    RecordReceiptResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    RecordReceiptResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    RecordReceiptResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     RecordReceiptResult.fromDict = function (data) {
         return new RecordReceiptResult()
-            .withItem(Gs2Money.Receipt.fromDict(data["item"]));
+            .withItem(Gs2Money.Receipt.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Money.AcquireAction.fromDict(item);
+            }) : null);
     };
     RecordReceiptResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return RecordReceiptResult;

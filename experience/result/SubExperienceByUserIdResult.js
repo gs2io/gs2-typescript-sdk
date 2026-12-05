@@ -20,6 +20,7 @@ var Gs2Experience = tslib_1.__importStar(require("../model"));
 var SubExperienceByUserIdResult = /** @class */ (function () {
     function SubExperienceByUserIdResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     SubExperienceByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var SubExperienceByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    SubExperienceByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    SubExperienceByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    SubExperienceByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     SubExperienceByUserIdResult.fromDict = function (data) {
         return new SubExperienceByUserIdResult()
-            .withItem(Gs2Experience.Status.fromDict(data["item"]));
+            .withItem(Gs2Experience.Status.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2Experience.AcquireAction.fromDict(item);
+            }) : null);
     };
     SubExperienceByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return SubExperienceByUserIdResult;
