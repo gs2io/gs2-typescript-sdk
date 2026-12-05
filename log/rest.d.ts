@@ -47,4 +47,6 @@ export default class Gs2LogRestClient extends AbstractGs2RestClient {
     queryMetricsTimeseries(request: Request.QueryMetricsTimeseriesRequest): Promise<Result.QueryMetricsTimeseriesResult>;
     describeMetrics(request: Request.DescribeMetricsRequest): Promise<Result.DescribeMetricsResult>;
     describeLabelValues(request: Request.DescribeLabelValuesRequest): Promise<Result.DescribeLabelValuesResult>;
+    queryResourceFlow(request: Request.QueryResourceFlowRequest): Promise<Result.QueryResourceFlowResult>;
+    describeResourceFlowPivots(request: Request.DescribeResourceFlowPivotsRequest): Promise<Result.DescribeResourceFlowPivotsResult>;
 }

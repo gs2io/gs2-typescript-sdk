@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.InGameLogTag = exports.MetricModel = exports.Trace = exports.TimeseriesValue = exports.TimeseriesPoint = exports.TimeseriesMetadata = exports.NumericRange = exports.LogEntry = exports.Label = exports.FacetValueCount = exports.Facet = exports.AggregationConfig = exports.Dashboard = exports.FacetModel = exports.Insight = exports.AccessLogWithTelemetry = exports.InGameLog = exports.ExecuteStampTaskLogCount = exports.ExecuteStampTaskLog = exports.ExecuteStampSheetLogCount = exports.ExecuteStampSheetLog = exports.IssueStampSheetLogCount = exports.IssueStampSheetLog = exports.AccessLogCount = exports.AccessLog = exports.Namespace = void 0;
+exports.InGameLogTag = exports.ResourceFlowTrigger = exports.ResourceFlowPivot = exports.ResourceFlowLink = exports.ResourceFlowNode = exports.MetricModel = exports.Trace = exports.TimeseriesValue = exports.TimeseriesPoint = exports.TimeseriesMetadata = exports.NumericRange = exports.LogEntry = exports.Label = exports.FacetValueCount = exports.Facet = exports.AggregationConfig = exports.Dashboard = exports.FacetModel = exports.Insight = exports.AccessLogWithTelemetry = exports.InGameLog = exports.ExecuteStampTaskLogCount = exports.ExecuteStampTaskLog = exports.ExecuteStampSheetLogCount = exports.ExecuteStampSheetLog = exports.IssueStampSheetLogCount = exports.IssueStampSheetLog = exports.AccessLogCount = exports.AccessLog = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -67,6 +67,14 @@ var Trace_1 = tslib_1.__importDefault(require("./Trace"));
 exports.Trace = Trace_1.default;
 var MetricModel_1 = tslib_1.__importDefault(require("./MetricModel"));
 exports.MetricModel = MetricModel_1.default;
+var ResourceFlowNode_1 = tslib_1.__importDefault(require("./ResourceFlowNode"));
+exports.ResourceFlowNode = ResourceFlowNode_1.default;
+var ResourceFlowLink_1 = tslib_1.__importDefault(require("./ResourceFlowLink"));
+exports.ResourceFlowLink = ResourceFlowLink_1.default;
+var ResourceFlowPivot_1 = tslib_1.__importDefault(require("./ResourceFlowPivot"));
+exports.ResourceFlowPivot = ResourceFlowPivot_1.default;
+var ResourceFlowTrigger_1 = tslib_1.__importDefault(require("./ResourceFlowTrigger"));
+exports.ResourceFlowTrigger = ResourceFlowTrigger_1.default;
 var InGameLogTag_1 = tslib_1.__importDefault(require("./InGameLogTag"));
 exports.InGameLogTag = InGameLogTag_1.default;
 //# sourceMappingURL=index.js.map

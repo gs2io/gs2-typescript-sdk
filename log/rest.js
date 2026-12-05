@@ -959,6 +959,47 @@ var Gs2LogRestClient = /** @class */ (function (_super) {
             return Result.DescribeLabelValuesResult.fromDict(data);
         });
     };
+    Gs2LogRestClient.prototype.queryResourceFlow = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+        var url = (((_a = Gs2LogRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/metrics/resourceFlow')
+            .replace('{service}', 'log')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+            'begin': (_e = request.getBegin()) !== null && _e !== void 0 ? _e : null,
+            'end': (_f = request.getEnd()) !== null && _f !== void 0 ? _f : null,
+            'pivotType': (_g = request.getPivotType()) !== null && _g !== void 0 ? _g : null,
+            'pivotKey': (_h = request.getPivotKey()) !== null && _h !== void 0 ? _h : null,
+            'maxNodesPerColumn': (_j = request.getMaxNodesPerColumn()) !== null && _j !== void 0 ? _j : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.QueryResourceFlowResult.fromDict(data);
+        });
+    };
+    Gs2LogRestClient.prototype.describeResourceFlowPivots = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2LogRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/metrics/resourceFlow/pivots')
+            .replace('{service}', 'log')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+            'begin': (_e = request.getBegin()) !== null && _e !== void 0 ? _e : null,
+            'end': (_f = request.getEnd()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.DescribeResourceFlowPivotsResult.fromDict(data);
+        });
+    };
     Gs2LogRestClient.ENDPOINT_HOST = null;
     return Gs2LogRestClient;
 }(AbstractGs2RestClient_1.default));
