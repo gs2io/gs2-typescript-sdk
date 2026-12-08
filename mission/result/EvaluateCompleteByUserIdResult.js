@@ -20,6 +20,7 @@ var Gs2Mission = tslib_1.__importStar(require("../model"));
 var EvaluateCompleteByUserIdResult = /** @class */ (function () {
     function EvaluateCompleteByUserIdResult() {
         this.item = null;
+        this.newlyCompletedMissionTasks = null;
     }
     EvaluateCompleteByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var EvaluateCompleteByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    EvaluateCompleteByUserIdResult.prototype.getNewlyCompletedMissionTasks = function () {
+        return this.newlyCompletedMissionTasks;
+    };
+    EvaluateCompleteByUserIdResult.prototype.setNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
+    EvaluateCompleteByUserIdResult.prototype.withNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
     EvaluateCompleteByUserIdResult.fromDict = function (data) {
         return new EvaluateCompleteByUserIdResult()
-            .withItem(Gs2Mission.Complete.fromDict(data["item"]));
+            .withItem(Gs2Mission.Complete.fromDict(data["item"]))
+            .withNewlyCompletedMissionTasks(data.newlyCompletedMissionTasks ?
+            data.newlyCompletedMissionTasks.map(function (item) {
+                return Gs2Mission.CompletedMissionTask.fromDict(item);
+            }) : null);
     };
     EvaluateCompleteByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "newlyCompletedMissionTasks": this.getNewlyCompletedMissionTasks() ?
+                this.getNewlyCompletedMissionTasks().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return EvaluateCompleteByUserIdResult;

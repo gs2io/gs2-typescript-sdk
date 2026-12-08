@@ -8,6 +8,7 @@ export default class Namespace implements IModel {
     private transactionSettingV2;
     private allowCreateRoom;
     private messageLifeTimeDays;
+    private enableBackendPostBan;
     private postMessageScript;
     private createRoomScript;
     private deleteRoomScript;
@@ -47,6 +48,9 @@ export default class Namespace implements IModel {
     getMessageLifeTimeDays(): number | null;
     setMessageLifeTimeDays(messageLifeTimeDays: number | null): this;
     withMessageLifeTimeDays(messageLifeTimeDays: number | null): this;
+    getEnableBackendPostBan(): boolean | null;
+    setEnableBackendPostBan(enableBackendPostBan: boolean | null): this;
+    withEnableBackendPostBan(enableBackendPostBan: boolean | null): this;
     getPostMessageScript(): Gs2Chat.ScriptSetting | null;
     setPostMessageScript(postMessageScript: Gs2Chat.ScriptSetting | null): this;
     withPostMessageScript(postMessageScript: Gs2Chat.ScriptSetting | null): this;

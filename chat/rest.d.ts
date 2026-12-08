@@ -47,6 +47,10 @@ export default class Gs2ChatRestClient extends AbstractGs2RestClient {
     updateNotificationTypeByUserId(request: Request.UpdateNotificationTypeByUserIdRequest): Promise<Result.UpdateNotificationTypeByUserIdResult>;
     unsubscribe(request: Request.UnsubscribeRequest): Promise<Result.UnsubscribeResult>;
     unsubscribeByUserId(request: Request.UnsubscribeByUserIdRequest): Promise<Result.UnsubscribeByUserIdResult>;
+    describePostBans(request: Request.DescribePostBansRequest): Promise<Result.DescribePostBansResult>;
+    describePostBansByUserId(request: Request.DescribePostBansByUserIdRequest): Promise<Result.DescribePostBansByUserIdResult>;
+    addPostBanByUserId(request: Request.AddPostBanByUserIdRequest): Promise<Result.AddPostBanByUserIdResult>;
+    deletePostBanByUserId(request: Request.DeletePostBanByUserIdRequest): Promise<Result.DeletePostBanByUserIdResult>;
     describeCategoryModels(request: Request.DescribeCategoryModelsRequest): Promise<Result.DescribeCategoryModelsResult>;
     getCategoryModel(request: Request.GetCategoryModelRequest): Promise<Result.GetCategoryModelResult>;
     describeCategoryModelMasters(request: Request.DescribeCategoryModelMastersRequest): Promise<Result.DescribeCategoryModelMastersResult>;

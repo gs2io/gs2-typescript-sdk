@@ -22,6 +22,7 @@ var SetByStampSheetResult = /** @class */ (function () {
         this.item = null;
         this.old = null;
         this.changedCompletes = null;
+        this.newlyCompletedMissionTasks = null;
     }
     SetByStampSheetResult.prototype.getItem = function () {
         return this.item;
@@ -56,6 +57,17 @@ var SetByStampSheetResult = /** @class */ (function () {
         this.changedCompletes = changedCompletes;
         return this;
     };
+    SetByStampSheetResult.prototype.getNewlyCompletedMissionTasks = function () {
+        return this.newlyCompletedMissionTasks;
+    };
+    SetByStampSheetResult.prototype.setNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
+    SetByStampSheetResult.prototype.withNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
     SetByStampSheetResult.fromDict = function (data) {
         return new SetByStampSheetResult()
             .withItem(Gs2Mission.Counter.fromDict(data["item"]))
@@ -63,6 +75,10 @@ var SetByStampSheetResult = /** @class */ (function () {
             .withChangedCompletes(data.changedCompletes ?
             data.changedCompletes.map(function (item) {
                 return Gs2Mission.Complete.fromDict(item);
+            }) : null)
+            .withNewlyCompletedMissionTasks(data.newlyCompletedMissionTasks ?
+            data.newlyCompletedMissionTasks.map(function (item) {
+                return Gs2Mission.CompletedMissionTask.fromDict(item);
             }) : null);
     };
     SetByStampSheetResult.prototype.toDict = function () {
@@ -72,6 +88,10 @@ var SetByStampSheetResult = /** @class */ (function () {
             "old": (_b = this.getOld()) === null || _b === void 0 ? void 0 : _b.toDict(),
             "changedCompletes": this.getChangedCompletes() ?
                 this.getChangedCompletes().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "newlyCompletedMissionTasks": this.getNewlyCompletedMissionTasks() ?
+                this.getNewlyCompletedMissionTasks().map(function (item) {
                     return item.toDict();
                 }) : null,
         };

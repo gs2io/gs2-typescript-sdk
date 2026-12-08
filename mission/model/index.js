@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TransactionSettingV2 = exports.TransactionSetting = exports.ScriptSetting = exports.GitHubCheckoutSetting = exports.LogSetting = exports.Config = exports.VerifyAction = exports.ConsumeAction = exports.AcquireAction = exports.TargetCounterModel = exports.ScopedValue = exports.MissionTaskModelMaster = exports.MissionTaskModel = exports.MissionGroupModel = exports.CounterModel = exports.CurrentMissionMaster = exports.Counter = exports.Namespace = exports.MissionGroupModelMaster = exports.CounterScopeModel = exports.CounterModelMaster = exports.MobileNotificationMessage = exports.NotificationSetting = exports.Complete = void 0;
+exports.TransactionSettingV2 = exports.TransactionSetting = exports.ScriptSetting = exports.GitHubCheckoutSetting = exports.LogSetting = exports.Config = exports.VerifyAction = exports.ConsumeAction = exports.AcquireAction = exports.TargetCounterModel = exports.CompletedMissionTask = exports.ScopedValue = exports.MissionTaskModelMaster = exports.MissionTaskModel = exports.MissionGroupModel = exports.CounterModel = exports.CurrentMissionMaster = exports.Counter = exports.Namespace = exports.MissionGroupModelMaster = exports.CounterScopeModel = exports.CounterModelMaster = exports.MobileNotificationMessage = exports.NotificationSetting = exports.Complete = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -45,6 +45,8 @@ var MissionTaskModelMaster_1 = tslib_1.__importDefault(require("./MissionTaskMod
 exports.MissionTaskModelMaster = MissionTaskModelMaster_1.default;
 var ScopedValue_1 = tslib_1.__importDefault(require("./ScopedValue"));
 exports.ScopedValue = ScopedValue_1.default;
+var CompletedMissionTask_1 = tslib_1.__importDefault(require("./CompletedMissionTask"));
+exports.CompletedMissionTask = CompletedMissionTask_1.default;
 var TargetCounterModel_1 = tslib_1.__importDefault(require("./TargetCounterModel"));
 exports.TargetCounterModel = TargetCounterModel_1.default;
 var AcquireAction_1 = tslib_1.__importDefault(require("./AcquireAction"));

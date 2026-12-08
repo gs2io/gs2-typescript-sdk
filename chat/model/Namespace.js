@@ -27,6 +27,7 @@ var Namespace = /** @class */ (function () {
         this.transactionSettingV2 = null;
         this.allowCreateRoom = null;
         this.messageLifeTimeDays = null;
+        this.enableBackendPostBan = null;
         this.postMessageScript = null;
         this.createRoomScript = null;
         this.deleteRoomScript = null;
@@ -166,6 +167,17 @@ var Namespace = /** @class */ (function () {
         this.messageLifeTimeDays = messageLifeTimeDays;
         return this;
     };
+    Namespace.prototype.getEnableBackendPostBan = function () {
+        return this.enableBackendPostBan;
+    };
+    Namespace.prototype.setEnableBackendPostBan = function (enableBackendPostBan) {
+        this.enableBackendPostBan = enableBackendPostBan;
+        return this;
+    };
+    Namespace.prototype.withEnableBackendPostBan = function (enableBackendPostBan) {
+        this.enableBackendPostBan = enableBackendPostBan;
+        return this;
+    };
     Namespace.prototype.getPostMessageScript = function () {
         return this.postMessageScript;
     };
@@ -288,6 +300,7 @@ var Namespace = /** @class */ (function () {
             .withTransactionSettingV2(Gs2Chat.TransactionSettingV2.fromDict(data["transactionSettingV2"]))
             .withAllowCreateRoom(data["allowCreateRoom"])
             .withMessageLifeTimeDays(data["messageLifeTimeDays"])
+            .withEnableBackendPostBan(data["enableBackendPostBan"])
             .withPostMessageScript(Gs2Chat.ScriptSetting.fromDict(data["postMessageScript"]))
             .withCreateRoomScript(Gs2Chat.ScriptSetting.fromDict(data["createRoomScript"]))
             .withDeleteRoomScript(Gs2Chat.ScriptSetting.fromDict(data["deleteRoomScript"]))
@@ -309,6 +322,7 @@ var Namespace = /** @class */ (function () {
             "transactionSettingV2": (_b = this.getTransactionSettingV2()) === null || _b === void 0 ? void 0 : _b.toDict(),
             "allowCreateRoom": this.getAllowCreateRoom(),
             "messageLifeTimeDays": this.getMessageLifeTimeDays(),
+            "enableBackendPostBan": this.getEnableBackendPostBan(),
             "postMessageScript": (_c = this.getPostMessageScript()) === null || _c === void 0 ? void 0 : _c.toDict(),
             "createRoomScript": (_d = this.getCreateRoomScript()) === null || _d === void 0 ? void 0 : _d.toDict(),
             "deleteRoomScript": (_e = this.getDeleteRoomScript()) === null || _e === void 0 ? void 0 : _e.toDict(),

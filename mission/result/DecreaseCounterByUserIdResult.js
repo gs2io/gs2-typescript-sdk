@@ -21,6 +21,7 @@ var DecreaseCounterByUserIdResult = /** @class */ (function () {
     function DecreaseCounterByUserIdResult() {
         this.item = null;
         this.changedCompletes = null;
+        this.newlyCompletedMissionTasks = null;
         this.revertAcquireActions = null;
     }
     DecreaseCounterByUserIdResult.prototype.getItem = function () {
@@ -45,6 +46,17 @@ var DecreaseCounterByUserIdResult = /** @class */ (function () {
         this.changedCompletes = changedCompletes;
         return this;
     };
+    DecreaseCounterByUserIdResult.prototype.getNewlyCompletedMissionTasks = function () {
+        return this.newlyCompletedMissionTasks;
+    };
+    DecreaseCounterByUserIdResult.prototype.setNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
+    DecreaseCounterByUserIdResult.prototype.withNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
     DecreaseCounterByUserIdResult.prototype.getRevertAcquireActions = function () {
         return this.revertAcquireActions;
     };
@@ -63,6 +75,10 @@ var DecreaseCounterByUserIdResult = /** @class */ (function () {
             data.changedCompletes.map(function (item) {
                 return Gs2Mission.Complete.fromDict(item);
             }) : null)
+            .withNewlyCompletedMissionTasks(data.newlyCompletedMissionTasks ?
+            data.newlyCompletedMissionTasks.map(function (item) {
+                return Gs2Mission.CompletedMissionTask.fromDict(item);
+            }) : null)
             .withRevertAcquireActions(data.revertAcquireActions ?
             data.revertAcquireActions.map(function (item) {
                 return Gs2Mission.AcquireAction.fromDict(item);
@@ -74,6 +90,10 @@ var DecreaseCounterByUserIdResult = /** @class */ (function () {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "changedCompletes": this.getChangedCompletes() ?
                 this.getChangedCompletes().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "newlyCompletedMissionTasks": this.getNewlyCompletedMissionTasks() ?
+                this.getNewlyCompletedMissionTasks().map(function (item) {
                     return item.toDict();
                 }) : null,
             "revertAcquireActions": this.getRevertAcquireActions() ?

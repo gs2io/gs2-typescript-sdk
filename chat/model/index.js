@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.VerifyAction = exports.GitHubCheckoutSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.ScriptSetting = exports.NotificationType = exports.CurrentModelMaster = exports.CategoryModelMaster = exports.CategoryModel = exports.Subscribe = exports.Message = exports.Room = exports.Namespace = void 0;
+exports.VerifyAction = exports.GitHubCheckoutSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.ScriptSetting = exports.NotificationType = exports.CurrentModelMaster = exports.CategoryModelMaster = exports.CategoryModel = exports.PostBan = exports.Subscribe = exports.Message = exports.Room = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -25,6 +25,8 @@ var Message_1 = tslib_1.__importDefault(require("./Message"));
 exports.Message = Message_1.default;
 var Subscribe_1 = tslib_1.__importDefault(require("./Subscribe"));
 exports.Subscribe = Subscribe_1.default;
+var PostBan_1 = tslib_1.__importDefault(require("./PostBan"));
+exports.PostBan = PostBan_1.default;
 var CategoryModel_1 = tslib_1.__importDefault(require("./CategoryModel"));
 exports.CategoryModel = CategoryModel_1.default;
 var CategoryModelMaster_1 = tslib_1.__importDefault(require("./CategoryModelMaster"));

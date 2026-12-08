@@ -21,6 +21,7 @@ var DecreaseByStampTaskResult = /** @class */ (function () {
     function DecreaseByStampTaskResult() {
         this.item = null;
         this.changedCompletes = null;
+        this.newlyCompletedMissionTasks = null;
         this.newContextStack = null;
     }
     DecreaseByStampTaskResult.prototype.getItem = function () {
@@ -45,6 +46,17 @@ var DecreaseByStampTaskResult = /** @class */ (function () {
         this.changedCompletes = changedCompletes;
         return this;
     };
+    DecreaseByStampTaskResult.prototype.getNewlyCompletedMissionTasks = function () {
+        return this.newlyCompletedMissionTasks;
+    };
+    DecreaseByStampTaskResult.prototype.setNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
+    DecreaseByStampTaskResult.prototype.withNewlyCompletedMissionTasks = function (newlyCompletedMissionTasks) {
+        this.newlyCompletedMissionTasks = newlyCompletedMissionTasks;
+        return this;
+    };
     DecreaseByStampTaskResult.prototype.getNewContextStack = function () {
         return this.newContextStack;
     };
@@ -63,6 +75,10 @@ var DecreaseByStampTaskResult = /** @class */ (function () {
             data.changedCompletes.map(function (item) {
                 return Gs2Mission.Complete.fromDict(item);
             }) : null)
+            .withNewlyCompletedMissionTasks(data.newlyCompletedMissionTasks ?
+            data.newlyCompletedMissionTasks.map(function (item) {
+                return Gs2Mission.CompletedMissionTask.fromDict(item);
+            }) : null)
             .withNewContextStack(data["newContextStack"]);
     };
     DecreaseByStampTaskResult.prototype.toDict = function () {
@@ -71,6 +87,10 @@ var DecreaseByStampTaskResult = /** @class */ (function () {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "changedCompletes": this.getChangedCompletes() ?
                 this.getChangedCompletes().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "newlyCompletedMissionTasks": this.getNewlyCompletedMissionTasks() ?
+                this.getNewlyCompletedMissionTasks().map(function (item) {
                     return item.toDict();
                 }) : null,
             "newContextStack": this.getNewContextStack(),
