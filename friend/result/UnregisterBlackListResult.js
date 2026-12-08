@@ -20,6 +20,7 @@ var Gs2Friend = tslib_1.__importStar(require("../model"));
 var UnregisterBlackListResult = /** @class */ (function () {
     function UnregisterBlackListResult() {
         this.item = null;
+        this.newContextStack = null;
     }
     UnregisterBlackListResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,27 @@ var UnregisterBlackListResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    UnregisterBlackListResult.prototype.getNewContextStack = function () {
+        return this.newContextStack;
+    };
+    UnregisterBlackListResult.prototype.setNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
+    UnregisterBlackListResult.prototype.withNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
     UnregisterBlackListResult.fromDict = function (data) {
         return new UnregisterBlackListResult()
-            .withItem(Gs2Friend.BlackList.fromDict(data["item"]));
+            .withItem(Gs2Friend.BlackList.fromDict(data["item"]))
+            .withNewContextStack(data["newContextStack"]);
     };
     UnregisterBlackListResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "newContextStack": this.getNewContextStack(),
         };
     };
     return UnregisterBlackListResult;

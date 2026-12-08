@@ -20,6 +20,7 @@ var Gs2Friend = tslib_1.__importStar(require("../model"));
 var RegisterBlackListByUserIdResult = /** @class */ (function () {
     function RegisterBlackListByUserIdResult() {
         this.item = null;
+        this.newContextStack = null;
     }
     RegisterBlackListByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,27 @@ var RegisterBlackListByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    RegisterBlackListByUserIdResult.prototype.getNewContextStack = function () {
+        return this.newContextStack;
+    };
+    RegisterBlackListByUserIdResult.prototype.setNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
+    RegisterBlackListByUserIdResult.prototype.withNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
     RegisterBlackListByUserIdResult.fromDict = function (data) {
         return new RegisterBlackListByUserIdResult()
-            .withItem(Gs2Friend.BlackList.fromDict(data["item"]));
+            .withItem(Gs2Friend.BlackList.fromDict(data["item"]))
+            .withNewContextStack(data["newContextStack"]);
     };
     RegisterBlackListByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "newContextStack": this.getNewContextStack(),
         };
     };
     return RegisterBlackListByUserIdResult;

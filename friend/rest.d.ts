@@ -38,6 +38,8 @@ export default class Gs2FriendRestClient extends AbstractGs2RestClient {
     verifyFriendCountByStampTask(request: Request.VerifyFriendCountByStampTaskRequest): Promise<Result.VerifyFriendCountByStampTaskResult>;
     describeBlackList(request: Request.DescribeBlackListRequest): Promise<Result.DescribeBlackListResult>;
     describeBlackListByUserId(request: Request.DescribeBlackListByUserIdRequest): Promise<Result.DescribeBlackListByUserIdResult>;
+    applyBlackList(request: Request.ApplyBlackListRequest): Promise<Result.ApplyBlackListResult>;
+    applyBlackListByUserId(request: Request.ApplyBlackListByUserIdRequest): Promise<Result.ApplyBlackListByUserIdResult>;
     registerBlackList(request: Request.RegisterBlackListRequest): Promise<Result.RegisterBlackListResult>;
     registerBlackListByUserId(request: Request.RegisterBlackListByUserIdRequest): Promise<Result.RegisterBlackListByUserIdResult>;
     unregisterBlackList(request: Request.UnregisterBlackListRequest): Promise<Result.UnregisterBlackListResult>;
