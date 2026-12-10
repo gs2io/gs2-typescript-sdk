@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.VerifyAction = exports.GitHubCheckoutSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.ScriptSetting = exports.NotificationType = exports.CurrentModelMaster = exports.CategoryModelMaster = exports.CategoryModel = exports.PostBan = exports.Subscribe = exports.Message = exports.Room = exports.Namespace = void 0;
+exports.VerifyAction = exports.GitHubCheckoutSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.MobileNotificationMessage = exports.NotificationSetting = exports.ScriptSetting = exports.TimeSpan = exports.NotificationType = exports.CurrentModelMaster = exports.CategoryModelMaster = exports.CategoryModel = exports.PostBan = exports.Subscribe = exports.Message = exports.Room = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -35,6 +35,8 @@ var CurrentModelMaster_1 = tslib_1.__importDefault(require("./CurrentModelMaster
 exports.CurrentModelMaster = CurrentModelMaster_1.default;
 var NotificationType_1 = tslib_1.__importDefault(require("./NotificationType"));
 exports.NotificationType = NotificationType_1.default;
+var TimeSpan_1 = tslib_1.__importDefault(require("./TimeSpan"));
+exports.TimeSpan = TimeSpan_1.default;
 var ScriptSetting_1 = tslib_1.__importDefault(require("./ScriptSetting"));
 exports.ScriptSetting = ScriptSetting_1.default;
 var NotificationSetting_1 = tslib_1.__importDefault(require("./NotificationSetting"));

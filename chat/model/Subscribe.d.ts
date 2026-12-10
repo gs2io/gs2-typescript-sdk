@@ -6,6 +6,7 @@ export default class Subscribe implements IModel {
     private roomName;
     private notificationTypes;
     private createdAt;
+    private expiresAt;
     private revision;
     static getRegion(grn: string): string | null;
     static getOwnerId(grn: string): string | null;
@@ -29,6 +30,9 @@ export default class Subscribe implements IModel {
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;
+    getExpiresAt(): number | null;
+    setExpiresAt(expiresAt: number | null): this;
+    withExpiresAt(expiresAt: number | null): this;
     getRevision(): number | null;
     setRevision(revision: number | null): this;
     withRevision(revision: number | null): this;

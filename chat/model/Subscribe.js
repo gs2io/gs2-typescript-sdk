@@ -25,6 +25,7 @@ var Subscribe = /** @class */ (function () {
         this.roomName = null;
         this.notificationTypes = null;
         this.createdAt = null;
+        this.expiresAt = null;
         this.revision = null;
     }
     Subscribe.getRegion = function (grn) {
@@ -168,6 +169,17 @@ var Subscribe = /** @class */ (function () {
         this.createdAt = createdAt;
         return this;
     };
+    Subscribe.prototype.getExpiresAt = function () {
+        return this.expiresAt;
+    };
+    Subscribe.prototype.setExpiresAt = function (expiresAt) {
+        this.expiresAt = expiresAt;
+        return this;
+    };
+    Subscribe.prototype.withExpiresAt = function (expiresAt) {
+        this.expiresAt = expiresAt;
+        return this;
+    };
     Subscribe.prototype.getRevision = function () {
         return this.revision;
     };
@@ -192,6 +204,7 @@ var Subscribe = /** @class */ (function () {
                 return Gs2Chat.NotificationType.fromDict(item);
             }) : null)
             .withCreatedAt(data["createdAt"])
+            .withExpiresAt(data["expiresAt"])
             .withRevision(data["revision"]);
     };
     Subscribe.prototype.toDict = function () {
@@ -204,6 +217,7 @@ var Subscribe = /** @class */ (function () {
                     return item.toDict();
                 }) : null,
             "createdAt": this.getCreatedAt(),
+            "expiresAt": this.getExpiresAt(),
             "revision": this.getRevision(),
         };
     };

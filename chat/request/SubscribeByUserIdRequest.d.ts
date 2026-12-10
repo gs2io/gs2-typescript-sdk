@@ -8,6 +8,7 @@ export default class SubscribeByUserIdRequest implements IRequest {
     private password;
     private userId;
     private notificationTypes;
+    private ttl;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -31,6 +32,9 @@ export default class SubscribeByUserIdRequest implements IRequest {
     getNotificationTypes(): Gs2Chat.NotificationType[] | null;
     setNotificationTypes(notificationTypes: Gs2Chat.NotificationType[] | null): this;
     withNotificationTypes(notificationTypes: Gs2Chat.NotificationType[] | null): this;
+    getTtl(): Gs2Chat.TimeSpan | null;
+    setTtl(ttl: Gs2Chat.TimeSpan | null): this;
+    withTtl(ttl: Gs2Chat.TimeSpan | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

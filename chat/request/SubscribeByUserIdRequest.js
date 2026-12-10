@@ -26,6 +26,7 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
         this.password = null;
         this.userId = null;
         this.notificationTypes = null;
+        this.ttl = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -106,6 +107,17 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
         this.notificationTypes = notificationTypes;
         return this;
     };
+    SubscribeByUserIdRequest.prototype.getTtl = function () {
+        return this.ttl;
+    };
+    SubscribeByUserIdRequest.prototype.setTtl = function (ttl) {
+        this.ttl = ttl;
+        return this;
+    };
+    SubscribeByUserIdRequest.prototype.withTtl = function (ttl) {
+        this.ttl = ttl;
+        return this;
+    };
     SubscribeByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -138,9 +150,11 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
             data.notificationTypes.map(function (item) {
                 return Gs2Chat.NotificationType.fromDict(item);
             }) : null)
+            .withTtl(Gs2Chat.TimeSpan.fromDict(data["ttl"]))
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     SubscribeByUserIdRequest.prototype.toDict = function () {
+        var _a;
         return {
             "namespaceName": this.getNamespaceName(),
             "roomName": this.getRoomName(),
@@ -150,6 +164,7 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
                 this.getNotificationTypes().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "ttl": (_a = this.getTtl()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };
