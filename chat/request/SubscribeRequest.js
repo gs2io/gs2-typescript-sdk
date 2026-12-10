@@ -23,6 +23,7 @@ var SubscribeRequest = /** @class */ (function () {
         this.contextStack = null;
         this.namespaceName = null;
         this.roomName = null;
+        this.password = null;
         this.accessToken = null;
         this.notificationTypes = null;
         this.duplicationAvoider = null;
@@ -71,6 +72,17 @@ var SubscribeRequest = /** @class */ (function () {
         this.roomName = roomName;
         return this;
     };
+    SubscribeRequest.prototype.getPassword = function () {
+        return this.password;
+    };
+    SubscribeRequest.prototype.setPassword = function (password) {
+        this.password = password;
+        return this;
+    };
+    SubscribeRequest.prototype.withPassword = function (password) {
+        this.password = password;
+        return this;
+    };
     SubscribeRequest.prototype.getAccessToken = function () {
         return this.accessToken;
     };
@@ -108,6 +120,7 @@ var SubscribeRequest = /** @class */ (function () {
         return new SubscribeRequest()
             .withNamespaceName(data["namespaceName"])
             .withRoomName(data["roomName"])
+            .withPassword(data["password"])
             .withAccessToken(data["accessToken"])
             .withNotificationTypes(data.notificationTypes ?
             data.notificationTypes.map(function (item) {
@@ -118,6 +131,7 @@ var SubscribeRequest = /** @class */ (function () {
         return {
             "namespaceName": this.getNamespaceName(),
             "roomName": this.getRoomName(),
+            "password": this.getPassword(),
             "accessToken": this.getAccessToken(),
             "notificationTypes": this.getNotificationTypes() ?
                 this.getNotificationTypes().map(function (item) {

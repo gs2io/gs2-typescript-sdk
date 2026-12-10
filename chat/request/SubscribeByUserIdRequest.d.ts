@@ -5,6 +5,7 @@ export default class SubscribeByUserIdRequest implements IRequest {
     private contextStack;
     private namespaceName;
     private roomName;
+    private password;
     private userId;
     private notificationTypes;
     private timeOffsetToken;
@@ -21,6 +22,9 @@ export default class SubscribeByUserIdRequest implements IRequest {
     getRoomName(): string | null;
     setRoomName(roomName: string | null): this;
     withRoomName(roomName: string | null): this;
+    getPassword(): string | null;
+    setPassword(password: string | null): this;
+    withPassword(password: string | null): this;
     getUserId(): string | null;
     setUserId(userId: string | null): this;
     withUserId(userId: string | null): this;

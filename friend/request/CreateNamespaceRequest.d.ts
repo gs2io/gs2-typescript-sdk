@@ -7,6 +7,7 @@ export default class CreateNamespaceRequest implements IRequest {
     private description;
     private transactionSetting;
     private transactionSettingV2;
+    private enableBlackListRestriction;
     private followScript;
     private unfollowScript;
     private sendRequestScript;
@@ -43,6 +44,9 @@ export default class CreateNamespaceRequest implements IRequest {
     getTransactionSettingV2(): Gs2Friend.TransactionSettingV2 | null;
     setTransactionSettingV2(transactionSettingV2: Gs2Friend.TransactionSettingV2 | null): this;
     withTransactionSettingV2(transactionSettingV2: Gs2Friend.TransactionSettingV2 | null): this;
+    getEnableBlackListRestriction(): boolean | null;
+    setEnableBlackListRestriction(enableBlackListRestriction: boolean | null): this;
+    withEnableBlackListRestriction(enableBlackListRestriction: boolean | null): this;
     getFollowScript(): Gs2Friend.ScriptSetting | null;
     setFollowScript(followScript: Gs2Friend.ScriptSetting | null): this;
     withFollowScript(followScript: Gs2Friend.ScriptSetting | null): this;

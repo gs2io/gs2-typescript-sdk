@@ -44,7 +44,7 @@ var Gs2FriendRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2FriendRestClient.prototype.createNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14;
         var url = (((_a = Gs2FriendRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/')
             .replace('{service}', 'friend')
             .replace('{region}', this.session.region);
@@ -58,21 +58,22 @@ var Gs2FriendRestClient = /** @class */ (function (_super) {
             'description': (_d = request.getDescription()) !== null && _d !== void 0 ? _d : null,
             'transactionSetting': (_f = (_e = request.getTransactionSetting()) === null || _e === void 0 ? void 0 : _e.toDict()) !== null && _f !== void 0 ? _f : null,
             'transactionSettingV2': (_h = (_g = request.getTransactionSettingV2()) === null || _g === void 0 ? void 0 : _g.toDict()) !== null && _h !== void 0 ? _h : null,
-            'followScript': (_k = (_j = request.getFollowScript()) === null || _j === void 0 ? void 0 : _j.toDict()) !== null && _k !== void 0 ? _k : null,
-            'unfollowScript': (_m = (_l = request.getUnfollowScript()) === null || _l === void 0 ? void 0 : _l.toDict()) !== null && _m !== void 0 ? _m : null,
-            'sendRequestScript': (_p = (_o = request.getSendRequestScript()) === null || _o === void 0 ? void 0 : _o.toDict()) !== null && _p !== void 0 ? _p : null,
-            'cancelRequestScript': (_r = (_q = request.getCancelRequestScript()) === null || _q === void 0 ? void 0 : _q.toDict()) !== null && _r !== void 0 ? _r : null,
-            'acceptRequestScript': (_t = (_s = request.getAcceptRequestScript()) === null || _s === void 0 ? void 0 : _s.toDict()) !== null && _t !== void 0 ? _t : null,
-            'rejectRequestScript': (_v = (_u = request.getRejectRequestScript()) === null || _u === void 0 ? void 0 : _u.toDict()) !== null && _v !== void 0 ? _v : null,
-            'deleteFriendScript': (_x = (_w = request.getDeleteFriendScript()) === null || _w === void 0 ? void 0 : _w.toDict()) !== null && _x !== void 0 ? _x : null,
-            'updateProfileScript': (_z = (_y = request.getUpdateProfileScript()) === null || _y === void 0 ? void 0 : _y.toDict()) !== null && _z !== void 0 ? _z : null,
-            'followNotification': (_1 = (_0 = request.getFollowNotification()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
-            'receiveRequestNotification': (_3 = (_2 = request.getReceiveRequestNotification()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
-            'cancelRequestNotification': (_5 = (_4 = request.getCancelRequestNotification()) === null || _4 === void 0 ? void 0 : _4.toDict()) !== null && _5 !== void 0 ? _5 : null,
-            'acceptRequestNotification': (_7 = (_6 = request.getAcceptRequestNotification()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
-            'rejectRequestNotification': (_9 = (_8 = request.getRejectRequestNotification()) === null || _8 === void 0 ? void 0 : _8.toDict()) !== null && _9 !== void 0 ? _9 : null,
-            'deleteFriendNotification': (_11 = (_10 = request.getDeleteFriendNotification()) === null || _10 === void 0 ? void 0 : _10.toDict()) !== null && _11 !== void 0 ? _11 : null,
-            'logSetting': (_13 = (_12 = request.getLogSetting()) === null || _12 === void 0 ? void 0 : _12.toDict()) !== null && _13 !== void 0 ? _13 : null,
+            'enableBlackListRestriction': (_j = request.getEnableBlackListRestriction()) !== null && _j !== void 0 ? _j : null,
+            'followScript': (_l = (_k = request.getFollowScript()) === null || _k === void 0 ? void 0 : _k.toDict()) !== null && _l !== void 0 ? _l : null,
+            'unfollowScript': (_o = (_m = request.getUnfollowScript()) === null || _m === void 0 ? void 0 : _m.toDict()) !== null && _o !== void 0 ? _o : null,
+            'sendRequestScript': (_q = (_p = request.getSendRequestScript()) === null || _p === void 0 ? void 0 : _p.toDict()) !== null && _q !== void 0 ? _q : null,
+            'cancelRequestScript': (_s = (_r = request.getCancelRequestScript()) === null || _r === void 0 ? void 0 : _r.toDict()) !== null && _s !== void 0 ? _s : null,
+            'acceptRequestScript': (_u = (_t = request.getAcceptRequestScript()) === null || _t === void 0 ? void 0 : _t.toDict()) !== null && _u !== void 0 ? _u : null,
+            'rejectRequestScript': (_w = (_v = request.getRejectRequestScript()) === null || _v === void 0 ? void 0 : _v.toDict()) !== null && _w !== void 0 ? _w : null,
+            'deleteFriendScript': (_y = (_x = request.getDeleteFriendScript()) === null || _x === void 0 ? void 0 : _x.toDict()) !== null && _y !== void 0 ? _y : null,
+            'updateProfileScript': (_0 = (_z = request.getUpdateProfileScript()) === null || _z === void 0 ? void 0 : _z.toDict()) !== null && _0 !== void 0 ? _0 : null,
+            'followNotification': (_2 = (_1 = request.getFollowNotification()) === null || _1 === void 0 ? void 0 : _1.toDict()) !== null && _2 !== void 0 ? _2 : null,
+            'receiveRequestNotification': (_4 = (_3 = request.getReceiveRequestNotification()) === null || _3 === void 0 ? void 0 : _3.toDict()) !== null && _4 !== void 0 ? _4 : null,
+            'cancelRequestNotification': (_6 = (_5 = request.getCancelRequestNotification()) === null || _5 === void 0 ? void 0 : _5.toDict()) !== null && _6 !== void 0 ? _6 : null,
+            'acceptRequestNotification': (_8 = (_7 = request.getAcceptRequestNotification()) === null || _7 === void 0 ? void 0 : _7.toDict()) !== null && _8 !== void 0 ? _8 : null,
+            'rejectRequestNotification': (_10 = (_9 = request.getRejectRequestNotification()) === null || _9 === void 0 ? void 0 : _9.toDict()) !== null && _10 !== void 0 ? _10 : null,
+            'deleteFriendNotification': (_12 = (_11 = request.getDeleteFriendNotification()) === null || _11 === void 0 ? void 0 : _11.toDict()) !== null && _12 !== void 0 ? _12 : null,
+            'logSetting': (_14 = (_13 = request.getLogSetting()) === null || _13 === void 0 ? void 0 : _13.toDict()) !== null && _14 !== void 0 ? _14 : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateNamespaceResult.fromDict(data);
@@ -113,7 +114,7 @@ var Gs2FriendRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2FriendRestClient.prototype.updateNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9, _10, _11, _12, _13, _14, _15;
         var url = (((_a = Gs2FriendRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}')
             .replace('{service}', 'friend')
             .replace('{region}', this.session.region)
@@ -127,21 +128,22 @@ var Gs2FriendRestClient = /** @class */ (function (_super) {
             'description': (_e = request.getDescription()) !== null && _e !== void 0 ? _e : null,
             'transactionSetting': (_g = (_f = request.getTransactionSetting()) === null || _f === void 0 ? void 0 : _f.toDict()) !== null && _g !== void 0 ? _g : null,
             'transactionSettingV2': (_j = (_h = request.getTransactionSettingV2()) === null || _h === void 0 ? void 0 : _h.toDict()) !== null && _j !== void 0 ? _j : null,
-            'followScript': (_l = (_k = request.getFollowScript()) === null || _k === void 0 ? void 0 : _k.toDict()) !== null && _l !== void 0 ? _l : null,
-            'unfollowScript': (_o = (_m = request.getUnfollowScript()) === null || _m === void 0 ? void 0 : _m.toDict()) !== null && _o !== void 0 ? _o : null,
-            'sendRequestScript': (_q = (_p = request.getSendRequestScript()) === null || _p === void 0 ? void 0 : _p.toDict()) !== null && _q !== void 0 ? _q : null,
-            'cancelRequestScript': (_s = (_r = request.getCancelRequestScript()) === null || _r === void 0 ? void 0 : _r.toDict()) !== null && _s !== void 0 ? _s : null,
-            'acceptRequestScript': (_u = (_t = request.getAcceptRequestScript()) === null || _t === void 0 ? void 0 : _t.toDict()) !== null && _u !== void 0 ? _u : null,
-            'rejectRequestScript': (_w = (_v = request.getRejectRequestScript()) === null || _v === void 0 ? void 0 : _v.toDict()) !== null && _w !== void 0 ? _w : null,
-            'deleteFriendScript': (_y = (_x = request.getDeleteFriendScript()) === null || _x === void 0 ? void 0 : _x.toDict()) !== null && _y !== void 0 ? _y : null,
-            'updateProfileScript': (_0 = (_z = request.getUpdateProfileScript()) === null || _z === void 0 ? void 0 : _z.toDict()) !== null && _0 !== void 0 ? _0 : null,
-            'followNotification': (_2 = (_1 = request.getFollowNotification()) === null || _1 === void 0 ? void 0 : _1.toDict()) !== null && _2 !== void 0 ? _2 : null,
-            'receiveRequestNotification': (_4 = (_3 = request.getReceiveRequestNotification()) === null || _3 === void 0 ? void 0 : _3.toDict()) !== null && _4 !== void 0 ? _4 : null,
-            'cancelRequestNotification': (_6 = (_5 = request.getCancelRequestNotification()) === null || _5 === void 0 ? void 0 : _5.toDict()) !== null && _6 !== void 0 ? _6 : null,
-            'acceptRequestNotification': (_8 = (_7 = request.getAcceptRequestNotification()) === null || _7 === void 0 ? void 0 : _7.toDict()) !== null && _8 !== void 0 ? _8 : null,
-            'rejectRequestNotification': (_10 = (_9 = request.getRejectRequestNotification()) === null || _9 === void 0 ? void 0 : _9.toDict()) !== null && _10 !== void 0 ? _10 : null,
-            'deleteFriendNotification': (_12 = (_11 = request.getDeleteFriendNotification()) === null || _11 === void 0 ? void 0 : _11.toDict()) !== null && _12 !== void 0 ? _12 : null,
-            'logSetting': (_14 = (_13 = request.getLogSetting()) === null || _13 === void 0 ? void 0 : _13.toDict()) !== null && _14 !== void 0 ? _14 : null,
+            'enableBlackListRestriction': (_k = request.getEnableBlackListRestriction()) !== null && _k !== void 0 ? _k : null,
+            'followScript': (_m = (_l = request.getFollowScript()) === null || _l === void 0 ? void 0 : _l.toDict()) !== null && _m !== void 0 ? _m : null,
+            'unfollowScript': (_p = (_o = request.getUnfollowScript()) === null || _o === void 0 ? void 0 : _o.toDict()) !== null && _p !== void 0 ? _p : null,
+            'sendRequestScript': (_r = (_q = request.getSendRequestScript()) === null || _q === void 0 ? void 0 : _q.toDict()) !== null && _r !== void 0 ? _r : null,
+            'cancelRequestScript': (_t = (_s = request.getCancelRequestScript()) === null || _s === void 0 ? void 0 : _s.toDict()) !== null && _t !== void 0 ? _t : null,
+            'acceptRequestScript': (_v = (_u = request.getAcceptRequestScript()) === null || _u === void 0 ? void 0 : _u.toDict()) !== null && _v !== void 0 ? _v : null,
+            'rejectRequestScript': (_x = (_w = request.getRejectRequestScript()) === null || _w === void 0 ? void 0 : _w.toDict()) !== null && _x !== void 0 ? _x : null,
+            'deleteFriendScript': (_z = (_y = request.getDeleteFriendScript()) === null || _y === void 0 ? void 0 : _y.toDict()) !== null && _z !== void 0 ? _z : null,
+            'updateProfileScript': (_1 = (_0 = request.getUpdateProfileScript()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
+            'followNotification': (_3 = (_2 = request.getFollowNotification()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
+            'receiveRequestNotification': (_5 = (_4 = request.getReceiveRequestNotification()) === null || _4 === void 0 ? void 0 : _4.toDict()) !== null && _5 !== void 0 ? _5 : null,
+            'cancelRequestNotification': (_7 = (_6 = request.getCancelRequestNotification()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
+            'acceptRequestNotification': (_9 = (_8 = request.getAcceptRequestNotification()) === null || _8 === void 0 ? void 0 : _8.toDict()) !== null && _9 !== void 0 ? _9 : null,
+            'rejectRequestNotification': (_11 = (_10 = request.getRejectRequestNotification()) === null || _10 === void 0 ? void 0 : _10.toDict()) !== null && _11 !== void 0 ? _11 : null,
+            'deleteFriendNotification': (_13 = (_12 = request.getDeleteFriendNotification()) === null || _12 === void 0 ? void 0 : _12.toDict()) !== null && _13 !== void 0 ? _13 : null,
+            'logSetting': (_15 = (_14 = request.getLogSetting()) === null || _14 === void 0 ? void 0 : _14.toDict()) !== null && _15 !== void 0 ? _15 : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateNamespaceResult.fromDict(data);

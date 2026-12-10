@@ -23,6 +23,7 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
         this.contextStack = null;
         this.namespaceName = null;
         this.roomName = null;
+        this.password = null;
         this.userId = null;
         this.notificationTypes = null;
         this.timeOffsetToken = null;
@@ -70,6 +71,17 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
     };
     SubscribeByUserIdRequest.prototype.withRoomName = function (roomName) {
         this.roomName = roomName;
+        return this;
+    };
+    SubscribeByUserIdRequest.prototype.getPassword = function () {
+        return this.password;
+    };
+    SubscribeByUserIdRequest.prototype.setPassword = function (password) {
+        this.password = password;
+        return this;
+    };
+    SubscribeByUserIdRequest.prototype.withPassword = function (password) {
+        this.password = password;
         return this;
     };
     SubscribeByUserIdRequest.prototype.getUserId = function () {
@@ -120,6 +132,7 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
         return new SubscribeByUserIdRequest()
             .withNamespaceName(data["namespaceName"])
             .withRoomName(data["roomName"])
+            .withPassword(data["password"])
             .withUserId(data["userId"])
             .withNotificationTypes(data.notificationTypes ?
             data.notificationTypes.map(function (item) {
@@ -131,6 +144,7 @@ var SubscribeByUserIdRequest = /** @class */ (function () {
         return {
             "namespaceName": this.getNamespaceName(),
             "roomName": this.getRoomName(),
+            "password": this.getPassword(),
             "userId": this.getUserId(),
             "notificationTypes": this.getNotificationTypes() ?
                 this.getNotificationTypes().map(function (item) {

@@ -25,6 +25,7 @@ var CreateNamespaceRequest = /** @class */ (function () {
         this.description = null;
         this.transactionSetting = null;
         this.transactionSettingV2 = null;
+        this.enableBlackListRestriction = null;
         this.followScript = null;
         this.unfollowScript = null;
         this.sendRequestScript = null;
@@ -108,6 +109,17 @@ var CreateNamespaceRequest = /** @class */ (function () {
     };
     CreateNamespaceRequest.prototype.withTransactionSettingV2 = function (transactionSettingV2) {
         this.transactionSettingV2 = transactionSettingV2;
+        return this;
+    };
+    CreateNamespaceRequest.prototype.getEnableBlackListRestriction = function () {
+        return this.enableBlackListRestriction;
+    };
+    CreateNamespaceRequest.prototype.setEnableBlackListRestriction = function (enableBlackListRestriction) {
+        this.enableBlackListRestriction = enableBlackListRestriction;
+        return this;
+    };
+    CreateNamespaceRequest.prototype.withEnableBlackListRestriction = function (enableBlackListRestriction) {
+        this.enableBlackListRestriction = enableBlackListRestriction;
         return this;
     };
     CreateNamespaceRequest.prototype.getFollowScript = function () {
@@ -281,6 +293,7 @@ var CreateNamespaceRequest = /** @class */ (function () {
             .withDescription(data["description"])
             .withTransactionSetting(Gs2Friend.TransactionSetting.fromDict(data["transactionSetting"]))
             .withTransactionSettingV2(Gs2Friend.TransactionSettingV2.fromDict(data["transactionSettingV2"]))
+            .withEnableBlackListRestriction(data["enableBlackListRestriction"])
             .withFollowScript(Gs2Friend.ScriptSetting.fromDict(data["followScript"]))
             .withUnfollowScript(Gs2Friend.ScriptSetting.fromDict(data["unfollowScript"]))
             .withSendRequestScript(Gs2Friend.ScriptSetting.fromDict(data["sendRequestScript"]))
@@ -304,6 +317,7 @@ var CreateNamespaceRequest = /** @class */ (function () {
             "description": this.getDescription(),
             "transactionSetting": (_a = this.getTransactionSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "transactionSettingV2": (_b = this.getTransactionSettingV2()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "enableBlackListRestriction": this.getEnableBlackListRestriction(),
             "followScript": (_c = this.getFollowScript()) === null || _c === void 0 ? void 0 : _c.toDict(),
             "unfollowScript": (_d = this.getUnfollowScript()) === null || _d === void 0 ? void 0 : _d.toDict(),
             "sendRequestScript": (_e = this.getSendRequestScript()) === null || _e === void 0 ? void 0 : _e.toDict(),

@@ -5,6 +5,7 @@ export default class SubscribeRequest implements IRequest {
     private contextStack;
     private namespaceName;
     private roomName;
+    private password;
     private accessToken;
     private notificationTypes;
     private duplicationAvoider;
@@ -20,6 +21,9 @@ export default class SubscribeRequest implements IRequest {
     getRoomName(): string | null;
     setRoomName(roomName: string | null): this;
     withRoomName(roomName: string | null): this;
+    getPassword(): string | null;
+    setPassword(password: string | null): this;
+    withPassword(password: string | null): this;
     getAccessToken(): string | null;
     setAccessToken(accessToken: string | null): this;
     withAccessToken(accessToken: string | null): this;
