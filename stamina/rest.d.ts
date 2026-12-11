@@ -56,6 +56,7 @@ export default class Gs2StaminaRestClient extends AbstractGs2RestClient {
     applyStamina(request: Request.ApplyStaminaRequest): Promise<Result.ApplyStaminaResult>;
     applyStaminaByUserId(request: Request.ApplyStaminaByUserIdRequest): Promise<Result.ApplyStaminaByUserIdResult>;
     recoverStaminaByUserId(request: Request.RecoverStaminaByUserIdRequest): Promise<Result.RecoverStaminaByUserIdResult>;
+    recoverStaminaByRateByUserId(request: Request.RecoverStaminaByRateByUserIdRequest): Promise<Result.RecoverStaminaByRateByUserIdResult>;
     raiseMaxValueByUserId(request: Request.RaiseMaxValueByUserIdRequest): Promise<Result.RaiseMaxValueByUserIdResult>;
     decreaseMaxValue(request: Request.DecreaseMaxValueRequest): Promise<Result.DecreaseMaxValueResult>;
     decreaseMaxValueByUserId(request: Request.DecreaseMaxValueByUserIdRequest): Promise<Result.DecreaseMaxValueByUserIdResult>;
@@ -77,6 +78,7 @@ export default class Gs2StaminaRestClient extends AbstractGs2RestClient {
     verifyStaminaOverflowValue(request: Request.VerifyStaminaOverflowValueRequest): Promise<Result.VerifyStaminaOverflowValueResult>;
     verifyStaminaOverflowValueByUserId(request: Request.VerifyStaminaOverflowValueByUserIdRequest): Promise<Result.VerifyStaminaOverflowValueByUserIdResult>;
     recoverStaminaByStampSheet(request: Request.RecoverStaminaByStampSheetRequest): Promise<Result.RecoverStaminaByStampSheetResult>;
+    recoverStaminaByRateByStampSheet(request: Request.RecoverStaminaByRateByStampSheetRequest): Promise<Result.RecoverStaminaByRateByStampSheetResult>;
     raiseMaxValueByStampSheet(request: Request.RaiseMaxValueByStampSheetRequest): Promise<Result.RaiseMaxValueByStampSheetResult>;
     decreaseMaxValueByStampTask(request: Request.DecreaseMaxValueByStampTaskRequest): Promise<Result.DecreaseMaxValueByStampTaskResult>;
     setMaxValueByStampSheet(request: Request.SetMaxValueByStampSheetRequest): Promise<Result.SetMaxValueByStampSheetResult>;
