@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateCurrentCampaignMasterFromGitHubResult = exports.UpdateCurrentCampaignMasterResult = exports.PreUpdateCurrentCampaignMasterResult = exports.GetCurrentCampaignMasterResult = exports.ExportMasterResult = exports.DeleteCampaignModelMasterResult = exports.UpdateCampaignModelMasterResult = exports.GetCampaignModelMasterResult = exports.CreateCampaignModelMasterResult = exports.DescribeCampaignModelMastersResult = exports.GetCampaignModelResult = exports.DescribeCampaignModelsResult = exports.IssueOnceByStampSheetResult = exports.VerifyByStampTaskResult = exports.RevertUseByStampSheetResult = exports.UseByStampTaskResult = exports.RevertUseByUserIdResult = exports.UseByUserIdResult = exports.UseResult = exports.VerifyCodeByUserIdResult = exports.VerifyCodeResult = exports.GetSerialKeyResult = exports.IssueOnceResult = exports.DownloadSerialCodesResult = exports.DescribeSerialKeysResult = exports.IssueResult = exports.GetIssueJobResult = exports.DescribeIssueJobsResult = exports.CheckImportUserDataByUserIdResult = exports.ImportUserDataByUserIdResult = exports.PrepareImportUserDataByUserIdResult = exports.CheckCleanUserDataByUserIdResult = exports.CleanUserDataByUserIdResult = exports.CheckDumpUserDataByUserIdResult = exports.DumpUserDataByUserIdResult = exports.GetServiceVersionResult = exports.DeleteNamespaceResult = exports.UpdateNamespaceResult = exports.GetNamespaceResult = exports.GetNamespaceStatusResult = exports.CreateNamespaceResult = exports.DescribeNamespacesResult = void 0;
+exports.UpdateCurrentCampaignMasterFromGitHubResult = exports.UpdateCurrentCampaignMasterResult = exports.PreUpdateCurrentCampaignMasterResult = exports.GetCurrentCampaignMasterResult = exports.ExportMasterResult = exports.DeleteCampaignModelMasterResult = exports.UpdateCampaignModelMasterResult = exports.GetCampaignModelMasterResult = exports.CreateCampaignModelMasterResult = exports.DescribeCampaignModelMastersResult = exports.GetCampaignModelResult = exports.DescribeCampaignModelsResult = exports.IssueOnceByStampSheetResult = exports.VerifyByStampTaskResult = exports.RevertUseByStampSheetResult = exports.UseByStampTaskResult = exports.ActivateSerialKeyResult = exports.InvalidateSerialKeyResult = exports.RevertUseByUserIdResult = exports.UseByUserIdResult = exports.UseResult = exports.VerifyCodeByUserIdResult = exports.VerifyCodeResult = exports.GetSerialKeyResult = exports.IssueOnceResult = exports.DownloadSerialCodesResult = exports.DescribeSerialKeysResult = exports.InvalidateIssueJobResult = exports.IssueResult = exports.GetIssueJobResult = exports.DescribeIssueJobsResult = exports.CheckImportUserDataByUserIdResult = exports.ImportUserDataByUserIdResult = exports.PrepareImportUserDataByUserIdResult = exports.CheckCleanUserDataByUserIdResult = exports.CleanUserDataByUserIdResult = exports.CheckDumpUserDataByUserIdResult = exports.DumpUserDataByUserIdResult = exports.GetServiceVersionResult = exports.DeleteNamespaceResult = exports.UpdateNamespaceResult = exports.GetNamespaceResult = exports.GetNamespaceStatusResult = exports.CreateNamespaceResult = exports.DescribeNamespacesResult = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -51,6 +51,8 @@ var GetIssueJobResult_1 = tslib_1.__importDefault(require("./GetIssueJobResult")
 exports.GetIssueJobResult = GetIssueJobResult_1.default;
 var IssueResult_1 = tslib_1.__importDefault(require("./IssueResult"));
 exports.IssueResult = IssueResult_1.default;
+var InvalidateIssueJobResult_1 = tslib_1.__importDefault(require("./InvalidateIssueJobResult"));
+exports.InvalidateIssueJobResult = InvalidateIssueJobResult_1.default;
 var DescribeSerialKeysResult_1 = tslib_1.__importDefault(require("./DescribeSerialKeysResult"));
 exports.DescribeSerialKeysResult = DescribeSerialKeysResult_1.default;
 var DownloadSerialCodesResult_1 = tslib_1.__importDefault(require("./DownloadSerialCodesResult"));
@@ -69,6 +71,10 @@ var UseByUserIdResult_1 = tslib_1.__importDefault(require("./UseByUserIdResult")
 exports.UseByUserIdResult = UseByUserIdResult_1.default;
 var RevertUseByUserIdResult_1 = tslib_1.__importDefault(require("./RevertUseByUserIdResult"));
 exports.RevertUseByUserIdResult = RevertUseByUserIdResult_1.default;
+var InvalidateSerialKeyResult_1 = tslib_1.__importDefault(require("./InvalidateSerialKeyResult"));
+exports.InvalidateSerialKeyResult = InvalidateSerialKeyResult_1.default;
+var ActivateSerialKeyResult_1 = tslib_1.__importDefault(require("./ActivateSerialKeyResult"));
+exports.ActivateSerialKeyResult = ActivateSerialKeyResult_1.default;
 var UseByStampTaskResult_1 = tslib_1.__importDefault(require("./UseByStampTaskResult"));
 exports.UseByStampTaskResult = UseByStampTaskResult_1.default;
 var RevertUseByStampSheetResult_1 = tslib_1.__importDefault(require("./RevertUseByStampSheetResult"));

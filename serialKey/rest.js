@@ -353,6 +353,25 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
             return Result.IssueResult.fromDict(data);
         });
     };
+    Gs2SerialKeyRestClient.prototype.invalidateIssueJob = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h;
+        var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/campaign/{campaignModelName}/issue/{issueJobName}/invalidate')
+            .replace('{service}', 'serial-key')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{campaignModelName}', String((_d = request.getCampaignModelName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getCampaignModelName()) !== null && _e !== void 0 ? _e : 'null'))
+            .replace('{issueJobName}', String((_f = request.getIssueJobName()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getIssueJobName()) !== null && _g !== void 0 ? _g : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.InvalidateIssueJobResult.fromDict(data);
+        });
+    };
     Gs2SerialKeyRestClient.prototype.describeSerialKeys = function (request) {
         var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
         var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/campaign/{campaignModelName}/issue/{issueJobName}/serialKey')
@@ -555,6 +574,42 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.RevertUseByUserIdResult.fromDict(data);
+        });
+    };
+    Gs2SerialKeyRestClient.prototype.invalidateSerialKey = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/serialKey/{code}/invalidate')
+            .replace('{service}', 'serial-key')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{code}', String((_d = request.getCode()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getCode()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.InvalidateSerialKeyResult.fromDict(data);
+        });
+    };
+    Gs2SerialKeyRestClient.prototype.activateSerialKey = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/serialKey/{code}/activate')
+            .replace('{service}', 'serial-key')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{code}', String((_d = request.getCode()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getCode()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.ActivateSerialKeyResult.fromDict(data);
         });
     };
     Gs2SerialKeyRestClient.prototype.useByStampTask = function (request) {

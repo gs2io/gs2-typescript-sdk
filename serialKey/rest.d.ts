@@ -22,6 +22,7 @@ export default class Gs2SerialKeyRestClient extends AbstractGs2RestClient {
     describeIssueJobs(request: Request.DescribeIssueJobsRequest): Promise<Result.DescribeIssueJobsResult>;
     getIssueJob(request: Request.GetIssueJobRequest): Promise<Result.GetIssueJobResult>;
     issue(request: Request.IssueRequest): Promise<Result.IssueResult>;
+    invalidateIssueJob(request: Request.InvalidateIssueJobRequest): Promise<Result.InvalidateIssueJobResult>;
     describeSerialKeys(request: Request.DescribeSerialKeysRequest): Promise<Result.DescribeSerialKeysResult>;
     downloadSerialCodes(request: Request.DownloadSerialCodesRequest): Promise<Result.DownloadSerialCodesResult>;
     issueOnce(request: Request.IssueOnceRequest): Promise<Result.IssueOnceResult>;
@@ -31,6 +32,8 @@ export default class Gs2SerialKeyRestClient extends AbstractGs2RestClient {
     use(request: Request.UseRequest): Promise<Result.UseResult>;
     useByUserId(request: Request.UseByUserIdRequest): Promise<Result.UseByUserIdResult>;
     revertUseByUserId(request: Request.RevertUseByUserIdRequest): Promise<Result.RevertUseByUserIdResult>;
+    invalidateSerialKey(request: Request.InvalidateSerialKeyRequest): Promise<Result.InvalidateSerialKeyResult>;
+    activateSerialKey(request: Request.ActivateSerialKeyRequest): Promise<Result.ActivateSerialKeyResult>;
     useByStampTask(request: Request.UseByStampTaskRequest): Promise<Result.UseByStampTaskResult>;
     revertUseByStampSheet(request: Request.RevertUseByStampSheetRequest): Promise<Result.RevertUseByStampSheetResult>;
     verifyByStampTask(request: Request.VerifyByStampTaskRequest): Promise<Result.VerifyByStampTaskResult>;
