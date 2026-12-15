@@ -21,6 +21,7 @@ var Room = /** @class */ (function () {
         this.roomId = null;
         this.name = null;
         this.ipAddress = null;
+        this.hostName = null;
         this.port = null;
         this.encryptionKey = null;
         this.notificationUserIds = null;
@@ -127,6 +128,17 @@ var Room = /** @class */ (function () {
         this.ipAddress = ipAddress;
         return this;
     };
+    Room.prototype.getHostName = function () {
+        return this.hostName;
+    };
+    Room.prototype.setHostName = function (hostName) {
+        this.hostName = hostName;
+        return this;
+    };
+    Room.prototype.withHostName = function (hostName) {
+        this.hostName = hostName;
+        return this;
+    };
     Room.prototype.getPort = function () {
         return this.port;
     };
@@ -201,6 +213,7 @@ var Room = /** @class */ (function () {
             .withRoomId(data["roomId"])
             .withName(data["name"])
             .withIpAddress(data["ipAddress"])
+            .withHostName(data["hostName"])
             .withPort(data["port"])
             .withEncryptionKey(data["encryptionKey"])
             .withNotificationUserIds(data.notificationUserIds ?
@@ -216,6 +229,7 @@ var Room = /** @class */ (function () {
             "roomId": this.getRoomId(),
             "name": this.getName(),
             "ipAddress": this.getIpAddress(),
+            "hostName": this.getHostName(),
             "port": this.getPort(),
             "encryptionKey": this.getEncryptionKey(),
             "notificationUserIds": this.getNotificationUserIds() ?

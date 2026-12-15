@@ -3,6 +3,7 @@ export default class Room implements IModel {
     private roomId;
     private name;
     private ipAddress;
+    private hostName;
     private port;
     private encryptionKey;
     private notificationUserIds;
@@ -24,6 +25,9 @@ export default class Room implements IModel {
     getIpAddress(): string | null;
     setIpAddress(ipAddress: string | null): this;
     withIpAddress(ipAddress: string | null): this;
+    getHostName(): string | null;
+    setHostName(hostName: string | null): this;
+    withHostName(hostName: string | null): this;
     getPort(): number | null;
     setPort(port: number | null): this;
     withPort(port: number | null): this;
