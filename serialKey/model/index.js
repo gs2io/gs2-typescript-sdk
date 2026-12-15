@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GitHubCheckoutSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.CurrentCampaignMaster = exports.CampaignModelMaster = exports.CampaignModel = exports.AcquireAction = exports.SerialKey = exports.IssueJob = exports.Namespace = void 0;
+exports.GitHubCheckoutSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.LogSetting = exports.LockoutSetting = exports.CurrentCampaignMaster = exports.CampaignModelMaster = exports.CampaignModel = exports.AcquireAction = exports.SerialKey = exports.IssueJob = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -31,6 +31,8 @@ var CampaignModelMaster_1 = tslib_1.__importDefault(require("./CampaignModelMast
 exports.CampaignModelMaster = CampaignModelMaster_1.default;
 var CurrentCampaignMaster_1 = tslib_1.__importDefault(require("./CurrentCampaignMaster"));
 exports.CurrentCampaignMaster = CurrentCampaignMaster_1.default;
+var LockoutSetting_1 = tslib_1.__importDefault(require("./LockoutSetting"));
+exports.LockoutSetting = LockoutSetting_1.default;
 var LogSetting_1 = tslib_1.__importDefault(require("./LogSetting"));
 exports.LogSetting = LogSetting_1.default;
 var TransactionSetting_1 = tslib_1.__importDefault(require("./TransactionSetting"));

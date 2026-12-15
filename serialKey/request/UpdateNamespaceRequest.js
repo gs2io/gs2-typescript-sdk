@@ -23,6 +23,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.contextStack = null;
         this.namespaceName = null;
         this.description = null;
+        this.lockoutSetting = null;
         this.transactionSetting = null;
         this.transactionSettingV2 = null;
         this.logSetting = null;
@@ -71,6 +72,17 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.description = description;
         return this;
     };
+    UpdateNamespaceRequest.prototype.getLockoutSetting = function () {
+        return this.lockoutSetting;
+    };
+    UpdateNamespaceRequest.prototype.setLockoutSetting = function (lockoutSetting) {
+        this.lockoutSetting = lockoutSetting;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withLockoutSetting = function (lockoutSetting) {
+        this.lockoutSetting = lockoutSetting;
+        return this;
+    };
     /** @deprecated */
     UpdateNamespaceRequest.prototype.getTransactionSetting = function () {
         return this.transactionSetting;
@@ -111,18 +123,20 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         return new UpdateNamespaceRequest()
             .withNamespaceName(data["namespaceName"])
             .withDescription(data["description"])
+            .withLockoutSetting(Gs2SerialKey.LockoutSetting.fromDict(data["lockoutSetting"]))
             .withTransactionSetting(Gs2SerialKey.TransactionSetting.fromDict(data["transactionSetting"]))
             .withTransactionSettingV2(Gs2SerialKey.TransactionSettingV2.fromDict(data["transactionSettingV2"]))
             .withLogSetting(Gs2SerialKey.LogSetting.fromDict(data["logSetting"]));
     };
     UpdateNamespaceRequest.prototype.toDict = function () {
-        var _a, _b, _c;
+        var _a, _b, _c, _d;
         return {
             "namespaceName": this.getNamespaceName(),
             "description": this.getDescription(),
-            "transactionSetting": (_a = this.getTransactionSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
-            "transactionSettingV2": (_b = this.getTransactionSettingV2()) === null || _b === void 0 ? void 0 : _b.toDict(),
-            "logSetting": (_c = this.getLogSetting()) === null || _c === void 0 ? void 0 : _c.toDict(),
+            "lockoutSetting": (_a = this.getLockoutSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "transactionSetting": (_b = this.getTransactionSetting()) === null || _b === void 0 ? void 0 : _b.toDict(),
+            "transactionSettingV2": (_c = this.getTransactionSettingV2()) === null || _c === void 0 ? void 0 : _c.toDict(),
+            "logSetting": (_d = this.getLogSetting()) === null || _d === void 0 ? void 0 : _d.toDict(),
         };
     };
     return UpdateNamespaceRequest;

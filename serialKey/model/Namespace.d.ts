@@ -4,6 +4,7 @@ export default class Namespace implements IModel {
     private namespaceId;
     private name;
     private description;
+    private lockoutSetting;
     private transactionSetting;
     private transactionSettingV2;
     private logSetting;
@@ -24,6 +25,9 @@ export default class Namespace implements IModel {
     getDescription(): string | null;
     setDescription(description: string | null): this;
     withDescription(description: string | null): this;
+    getLockoutSetting(): Gs2SerialKey.LockoutSetting | null;
+    setLockoutSetting(lockoutSetting: Gs2SerialKey.LockoutSetting | null): this;
+    withLockoutSetting(lockoutSetting: Gs2SerialKey.LockoutSetting | null): this;
     /** @deprecated */
     getTransactionSetting(): Gs2SerialKey.TransactionSetting | null;
     /** @deprecated */
