@@ -30,6 +30,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.passScript = null;
         this.errorScript = null;
         this.lowestStateMachineVersion = null;
+        this.allowDeleteStatus = null;
         this.logSetting = null;
     }
     UpdateNamespaceRequest.prototype.getRequestId = function () {
@@ -156,6 +157,17 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.lowestStateMachineVersion = lowestStateMachineVersion;
         return this;
     };
+    UpdateNamespaceRequest.prototype.getAllowDeleteStatus = function () {
+        return this.allowDeleteStatus;
+    };
+    UpdateNamespaceRequest.prototype.setAllowDeleteStatus = function (allowDeleteStatus) {
+        this.allowDeleteStatus = allowDeleteStatus;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withAllowDeleteStatus = function (allowDeleteStatus) {
+        this.allowDeleteStatus = allowDeleteStatus;
+        return this;
+    };
     UpdateNamespaceRequest.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -178,6 +190,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             .withPassScript(Gs2StateMachine.ScriptSetting.fromDict(data["passScript"]))
             .withErrorScript(Gs2StateMachine.ScriptSetting.fromDict(data["errorScript"]))
             .withLowestStateMachineVersion(data["lowestStateMachineVersion"])
+            .withAllowDeleteStatus(data["allowDeleteStatus"])
             .withLogSetting(Gs2StateMachine.LogSetting.fromDict(data["logSetting"]));
     };
     UpdateNamespaceRequest.prototype.toDict = function () {
@@ -192,6 +205,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             "passScript": (_d = this.getPassScript()) === null || _d === void 0 ? void 0 : _d.toDict(),
             "errorScript": (_e = this.getErrorScript()) === null || _e === void 0 ? void 0 : _e.toDict(),
             "lowestStateMachineVersion": this.getLowestStateMachineVersion(),
+            "allowDeleteStatus": this.getAllowDeleteStatus(),
             "logSetting": (_f = this.getLogSetting()) === null || _f === void 0 ? void 0 : _f.toDict(),
         };
     };

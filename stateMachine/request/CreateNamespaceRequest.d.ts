@@ -12,6 +12,7 @@ export default class CreateNamespaceRequest implements IRequest {
     private passScript;
     private errorScript;
     private lowestStateMachineVersion;
+    private allowDeleteStatus;
     private logSetting;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -49,6 +50,9 @@ export default class CreateNamespaceRequest implements IRequest {
     getLowestStateMachineVersion(): number | null;
     setLowestStateMachineVersion(lowestStateMachineVersion: number | null): this;
     withLowestStateMachineVersion(lowestStateMachineVersion: number | null): this;
+    getAllowDeleteStatus(): boolean | null;
+    setAllowDeleteStatus(allowDeleteStatus: boolean | null): this;
+    withAllowDeleteStatus(allowDeleteStatus: boolean | null): this;
     getLogSetting(): Gs2StateMachine.LogSetting | null;
     setLogSetting(logSetting: Gs2StateMachine.LogSetting | null): this;
     withLogSetting(logSetting: Gs2StateMachine.LogSetting | null): this;

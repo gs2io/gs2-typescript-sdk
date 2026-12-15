@@ -11,6 +11,7 @@ export default class Namespace implements IModel {
     private passScript;
     private errorScript;
     private lowestStateMachineVersion;
+    private allowDeleteStatus;
     private logSetting;
     private createdAt;
     private updatedAt;
@@ -53,6 +54,9 @@ export default class Namespace implements IModel {
     getLowestStateMachineVersion(): number | null;
     setLowestStateMachineVersion(lowestStateMachineVersion: number | null): this;
     withLowestStateMachineVersion(lowestStateMachineVersion: number | null): this;
+    getAllowDeleteStatus(): boolean | null;
+    setAllowDeleteStatus(allowDeleteStatus: boolean | null): this;
+    withAllowDeleteStatus(allowDeleteStatus: boolean | null): this;
     getLogSetting(): Gs2StateMachine.LogSetting | null;
     setLogSetting(logSetting: Gs2StateMachine.LogSetting | null): this;
     withLogSetting(logSetting: Gs2StateMachine.LogSetting | null): this;

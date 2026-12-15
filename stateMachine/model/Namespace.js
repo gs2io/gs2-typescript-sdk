@@ -30,6 +30,7 @@ var Namespace = /** @class */ (function () {
         this.passScript = null;
         this.errorScript = null;
         this.lowestStateMachineVersion = null;
+        this.allowDeleteStatus = null;
         this.logSetting = null;
         this.createdAt = null;
         this.updatedAt = null;
@@ -196,6 +197,17 @@ var Namespace = /** @class */ (function () {
         this.lowestStateMachineVersion = lowestStateMachineVersion;
         return this;
     };
+    Namespace.prototype.getAllowDeleteStatus = function () {
+        return this.allowDeleteStatus;
+    };
+    Namespace.prototype.setAllowDeleteStatus = function (allowDeleteStatus) {
+        this.allowDeleteStatus = allowDeleteStatus;
+        return this;
+    };
+    Namespace.prototype.withAllowDeleteStatus = function (allowDeleteStatus) {
+        this.allowDeleteStatus = allowDeleteStatus;
+        return this;
+    };
     Namespace.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -255,6 +267,7 @@ var Namespace = /** @class */ (function () {
             .withPassScript(Gs2StateMachine.ScriptSetting.fromDict(data["passScript"]))
             .withErrorScript(Gs2StateMachine.ScriptSetting.fromDict(data["errorScript"]))
             .withLowestStateMachineVersion(data["lowestStateMachineVersion"])
+            .withAllowDeleteStatus(data["allowDeleteStatus"])
             .withLogSetting(Gs2StateMachine.LogSetting.fromDict(data["logSetting"]))
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
@@ -273,6 +286,7 @@ var Namespace = /** @class */ (function () {
             "passScript": (_d = this.getPassScript()) === null || _d === void 0 ? void 0 : _d.toDict(),
             "errorScript": (_e = this.getErrorScript()) === null || _e === void 0 ? void 0 : _e.toDict(),
             "lowestStateMachineVersion": this.getLowestStateMachineVersion(),
+            "allowDeleteStatus": this.getAllowDeleteStatus(),
             "logSetting": (_f = this.getLogSetting()) === null || _f === void 0 ? void 0 : _f.toDict(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),
