@@ -966,6 +966,24 @@ var Gs2DistributorRestClient = /** @class */ (function (_super) {
             return Result.DescribeUserDataByUserIdResult.fromDict(data);
         });
     };
+    Gs2DistributorRestClient.prototype.describeMasterData = function (request) {
+        var _a, _b, _c, _d, _e;
+        var url = (((_a = Gs2DistributorRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/masterdata/describe')
+            .replace('{service}', 'distributor')
+            .replace('{region}', this.session.region);
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_b = request.getContextStack()) !== null && _b !== void 0 ? _b : null,
+            'targets': (_d = (_c = request.getTargets()) === null || _c === void 0 ? void 0 : _c.map(function (item) { return item.toDict(); })) !== null && _d !== void 0 ? _d : null,
+            'pageToken': (_e = request.getPageToken()) !== null && _e !== void 0 ? _e : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.DescribeMasterDataResult.fromDict(data);
+        });
+    };
     Gs2DistributorRestClient.prototype.runTransaction = function (request) {
         var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
         var url = (((_a = Gs2DistributorRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/system/{ownerId}/{namespaceName}/user/{userId}/transaction/run')

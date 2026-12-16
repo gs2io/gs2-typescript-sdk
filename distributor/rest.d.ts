@@ -52,6 +52,7 @@ export default class Gs2DistributorRestClient extends AbstractGs2RestClient {
     getStampSheetResultByUserId(request: Request.GetStampSheetResultByUserIdRequest): Promise<Result.GetStampSheetResultByUserIdResult>;
     describeUserData(request: Request.DescribeUserDataRequest): Promise<Result.DescribeUserDataResult>;
     describeUserDataByUserId(request: Request.DescribeUserDataByUserIdRequest): Promise<Result.DescribeUserDataByUserIdResult>;
+    describeMasterData(request: Request.DescribeMasterDataRequest): Promise<Result.DescribeMasterDataResult>;
     runTransaction(request: Request.RunTransactionRequest): Promise<Result.RunTransactionResult>;
     getTransactionResult(request: Request.GetTransactionResultRequest): Promise<Result.GetTransactionResultResult>;
     getTransactionResultByUserId(request: Request.GetTransactionResultByUserIdRequest): Promise<Result.GetTransactionResultByUserIdResult>;
