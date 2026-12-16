@@ -26,6 +26,8 @@ var Namespace = /** @class */ (function () {
         this.transactionSetting = null;
         this.transactionSettingV2 = null;
         this.assumeUserId = null;
+        this.enforceOnAllRequests = null;
+        this.enforcementExemptSecurityPolicyId = null;
         this.acceptVersionScript = null;
         this.checkVersionTriggerScriptId = null;
         this.logSetting = null;
@@ -150,6 +152,28 @@ var Namespace = /** @class */ (function () {
         this.assumeUserId = assumeUserId;
         return this;
     };
+    Namespace.prototype.getEnforceOnAllRequests = function () {
+        return this.enforceOnAllRequests;
+    };
+    Namespace.prototype.setEnforceOnAllRequests = function (enforceOnAllRequests) {
+        this.enforceOnAllRequests = enforceOnAllRequests;
+        return this;
+    };
+    Namespace.prototype.withEnforceOnAllRequests = function (enforceOnAllRequests) {
+        this.enforceOnAllRequests = enforceOnAllRequests;
+        return this;
+    };
+    Namespace.prototype.getEnforcementExemptSecurityPolicyId = function () {
+        return this.enforcementExemptSecurityPolicyId;
+    };
+    Namespace.prototype.setEnforcementExemptSecurityPolicyId = function (enforcementExemptSecurityPolicyId) {
+        this.enforcementExemptSecurityPolicyId = enforcementExemptSecurityPolicyId;
+        return this;
+    };
+    Namespace.prototype.withEnforcementExemptSecurityPolicyId = function (enforcementExemptSecurityPolicyId) {
+        this.enforcementExemptSecurityPolicyId = enforcementExemptSecurityPolicyId;
+        return this;
+    };
     Namespace.prototype.getAcceptVersionScript = function () {
         return this.acceptVersionScript;
     };
@@ -227,6 +251,8 @@ var Namespace = /** @class */ (function () {
             .withTransactionSetting(Gs2Version.TransactionSetting.fromDict(data["transactionSetting"]))
             .withTransactionSettingV2(Gs2Version.TransactionSettingV2.fromDict(data["transactionSettingV2"]))
             .withAssumeUserId(data["assumeUserId"])
+            .withEnforceOnAllRequests(data["enforceOnAllRequests"])
+            .withEnforcementExemptSecurityPolicyId(data["enforcementExemptSecurityPolicyId"])
             .withAcceptVersionScript(Gs2Version.ScriptSetting.fromDict(data["acceptVersionScript"]))
             .withCheckVersionTriggerScriptId(data["checkVersionTriggerScriptId"])
             .withLogSetting(Gs2Version.LogSetting.fromDict(data["logSetting"]))
@@ -243,6 +269,8 @@ var Namespace = /** @class */ (function () {
             "transactionSetting": (_a = this.getTransactionSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "transactionSettingV2": (_b = this.getTransactionSettingV2()) === null || _b === void 0 ? void 0 : _b.toDict(),
             "assumeUserId": this.getAssumeUserId(),
+            "enforceOnAllRequests": this.getEnforceOnAllRequests(),
+            "enforcementExemptSecurityPolicyId": this.getEnforcementExemptSecurityPolicyId(),
             "acceptVersionScript": (_c = this.getAcceptVersionScript()) === null || _c === void 0 ? void 0 : _c.toDict(),
             "checkVersionTriggerScriptId": this.getCheckVersionTriggerScriptId(),
             "logSetting": (_d = this.getLogSetting()) === null || _d === void 0 ? void 0 : _d.toDict(),

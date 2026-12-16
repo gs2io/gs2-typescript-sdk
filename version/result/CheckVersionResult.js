@@ -22,6 +22,7 @@ var CheckVersionResult = /** @class */ (function () {
         this.projectToken = null;
         this.warnings = null;
         this.errors = null;
+        this.newContextStack = null;
     }
     CheckVersionResult.prototype.getProjectToken = function () {
         return this.projectToken;
@@ -56,6 +57,17 @@ var CheckVersionResult = /** @class */ (function () {
         this.errors = errors;
         return this;
     };
+    CheckVersionResult.prototype.getNewContextStack = function () {
+        return this.newContextStack;
+    };
+    CheckVersionResult.prototype.setNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
+    CheckVersionResult.prototype.withNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
     CheckVersionResult.fromDict = function (data) {
         return new CheckVersionResult()
             .withProjectToken(data["projectToken"])
@@ -66,7 +78,8 @@ var CheckVersionResult = /** @class */ (function () {
             .withErrors(data.errors ?
             data.errors.map(function (item) {
                 return Gs2Version.Status.fromDict(item);
-            }) : null);
+            }) : null)
+            .withNewContextStack(data["newContextStack"]);
     };
     CheckVersionResult.prototype.toDict = function () {
         return {
@@ -79,6 +92,7 @@ var CheckVersionResult = /** @class */ (function () {
                 this.getErrors().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "newContextStack": this.getNewContextStack(),
         };
     };
     return CheckVersionResult;

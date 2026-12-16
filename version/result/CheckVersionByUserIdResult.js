@@ -22,6 +22,7 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
         this.projectToken = null;
         this.warnings = null;
         this.errors = null;
+        this.newContextStack = null;
     }
     CheckVersionByUserIdResult.prototype.getProjectToken = function () {
         return this.projectToken;
@@ -56,6 +57,17 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
         this.errors = errors;
         return this;
     };
+    CheckVersionByUserIdResult.prototype.getNewContextStack = function () {
+        return this.newContextStack;
+    };
+    CheckVersionByUserIdResult.prototype.setNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
+    CheckVersionByUserIdResult.prototype.withNewContextStack = function (newContextStack) {
+        this.newContextStack = newContextStack;
+        return this;
+    };
     CheckVersionByUserIdResult.fromDict = function (data) {
         return new CheckVersionByUserIdResult()
             .withProjectToken(data["projectToken"])
@@ -66,7 +78,8 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
             .withErrors(data.errors ?
             data.errors.map(function (item) {
                 return Gs2Version.Status.fromDict(item);
-            }) : null);
+            }) : null)
+            .withNewContextStack(data["newContextStack"]);
     };
     CheckVersionByUserIdResult.prototype.toDict = function () {
         return {
@@ -79,6 +92,7 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
                 this.getErrors().map(function (item) {
                     return item.toDict();
                 }) : null,
+            "newContextStack": this.getNewContextStack(),
         };
     };
     return CheckVersionByUserIdResult;

@@ -7,6 +7,8 @@ export default class Namespace implements IModel {
     private transactionSetting;
     private transactionSettingV2;
     private assumeUserId;
+    private enforceOnAllRequests;
+    private enforcementExemptSecurityPolicyId;
     private acceptVersionScript;
     private checkVersionTriggerScriptId;
     private logSetting;
@@ -39,6 +41,12 @@ export default class Namespace implements IModel {
     getAssumeUserId(): string | null;
     setAssumeUserId(assumeUserId: string | null): this;
     withAssumeUserId(assumeUserId: string | null): this;
+    getEnforceOnAllRequests(): boolean | null;
+    setEnforceOnAllRequests(enforceOnAllRequests: boolean | null): this;
+    withEnforceOnAllRequests(enforceOnAllRequests: boolean | null): this;
+    getEnforcementExemptSecurityPolicyId(): string | null;
+    setEnforcementExemptSecurityPolicyId(enforcementExemptSecurityPolicyId: string | null): this;
+    withEnforcementExemptSecurityPolicyId(enforcementExemptSecurityPolicyId: string | null): this;
     getAcceptVersionScript(): Gs2Version.ScriptSetting | null;
     setAcceptVersionScript(acceptVersionScript: Gs2Version.ScriptSetting | null): this;
     withAcceptVersionScript(acceptVersionScript: Gs2Version.ScriptSetting | null): this;

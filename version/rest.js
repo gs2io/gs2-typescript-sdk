@@ -44,7 +44,7 @@ var Gs2VersionRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2VersionRestClient.prototype.createNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
         var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/')
             .replace('{service}', 'version')
             .replace('{region}', this.session.region);
@@ -59,9 +59,11 @@ var Gs2VersionRestClient = /** @class */ (function (_super) {
             'transactionSetting': (_f = (_e = request.getTransactionSetting()) === null || _e === void 0 ? void 0 : _e.toDict()) !== null && _f !== void 0 ? _f : null,
             'transactionSettingV2': (_h = (_g = request.getTransactionSettingV2()) === null || _g === void 0 ? void 0 : _g.toDict()) !== null && _h !== void 0 ? _h : null,
             'assumeUserId': (_j = request.getAssumeUserId()) !== null && _j !== void 0 ? _j : null,
-            'acceptVersionScript': (_l = (_k = request.getAcceptVersionScript()) === null || _k === void 0 ? void 0 : _k.toDict()) !== null && _l !== void 0 ? _l : null,
-            'checkVersionTriggerScriptId': (_m = request.getCheckVersionTriggerScriptId()) !== null && _m !== void 0 ? _m : null,
-            'logSetting': (_p = (_o = request.getLogSetting()) === null || _o === void 0 ? void 0 : _o.toDict()) !== null && _p !== void 0 ? _p : null,
+            'enforceOnAllRequests': (_k = request.getEnforceOnAllRequests()) !== null && _k !== void 0 ? _k : null,
+            'enforcementExemptSecurityPolicyId': (_l = request.getEnforcementExemptSecurityPolicyId()) !== null && _l !== void 0 ? _l : null,
+            'acceptVersionScript': (_o = (_m = request.getAcceptVersionScript()) === null || _m === void 0 ? void 0 : _m.toDict()) !== null && _o !== void 0 ? _o : null,
+            'checkVersionTriggerScriptId': (_p = request.getCheckVersionTriggerScriptId()) !== null && _p !== void 0 ? _p : null,
+            'logSetting': (_r = (_q = request.getLogSetting()) === null || _q === void 0 ? void 0 : _q.toDict()) !== null && _r !== void 0 ? _r : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateNamespaceResult.fromDict(data);
@@ -102,7 +104,7 @@ var Gs2VersionRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2VersionRestClient.prototype.updateNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s;
         var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}')
             .replace('{service}', 'version')
             .replace('{region}', this.session.region)
@@ -117,9 +119,11 @@ var Gs2VersionRestClient = /** @class */ (function (_super) {
             'transactionSetting': (_g = (_f = request.getTransactionSetting()) === null || _f === void 0 ? void 0 : _f.toDict()) !== null && _g !== void 0 ? _g : null,
             'transactionSettingV2': (_j = (_h = request.getTransactionSettingV2()) === null || _h === void 0 ? void 0 : _h.toDict()) !== null && _j !== void 0 ? _j : null,
             'assumeUserId': (_k = request.getAssumeUserId()) !== null && _k !== void 0 ? _k : null,
-            'acceptVersionScript': (_m = (_l = request.getAcceptVersionScript()) === null || _l === void 0 ? void 0 : _l.toDict()) !== null && _m !== void 0 ? _m : null,
-            'checkVersionTriggerScriptId': (_o = request.getCheckVersionTriggerScriptId()) !== null && _o !== void 0 ? _o : null,
-            'logSetting': (_q = (_p = request.getLogSetting()) === null || _p === void 0 ? void 0 : _p.toDict()) !== null && _q !== void 0 ? _q : null,
+            'enforceOnAllRequests': (_l = request.getEnforceOnAllRequests()) !== null && _l !== void 0 ? _l : null,
+            'enforcementExemptSecurityPolicyId': (_m = request.getEnforcementExemptSecurityPolicyId()) !== null && _m !== void 0 ? _m : null,
+            'acceptVersionScript': (_p = (_o = request.getAcceptVersionScript()) === null || _o === void 0 ? void 0 : _o.toDict()) !== null && _p !== void 0 ? _p : null,
+            'checkVersionTriggerScriptId': (_q = request.getCheckVersionTriggerScriptId()) !== null && _q !== void 0 ? _q : null,
+            'logSetting': (_s = (_r = request.getLogSetting()) === null || _r === void 0 ? void 0 : _r.toDict()) !== null && _s !== void 0 ? _s : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateNamespaceResult.fromDict(data);
