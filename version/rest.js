@@ -453,6 +453,143 @@ var Gs2VersionRestClient = /** @class */ (function (_super) {
             return Result.GetVersionModelResult.fromDict(data);
         });
     };
+    Gs2VersionRestClient.prototype.describeMaintenanceModelMasters = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g;
+        var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/maintenance')
+            .replace('{service}', 'version')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+            'namePrefix': String((_e = request.getNamePrefix()) !== null && _e !== void 0 ? _e : null),
+            'pageToken': String((_f = request.getPageToken()) !== null && _f !== void 0 ? _f : null),
+            'limit': String((_g = request.getLimit()) !== null && _g !== void 0 ? _g : null),
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.DescribeMaintenanceModelMastersResult.fromDict(data);
+        });
+    };
+    Gs2VersionRestClient.prototype.createMaintenanceModelMaster = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/maintenance')
+            .replace('{service}', 'version')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+            'name': (_e = request.getName()) !== null && _e !== void 0 ? _e : null,
+            'description': (_f = request.getDescription()) !== null && _f !== void 0 ? _f : null,
+            'metadata': (_g = request.getMetadata()) !== null && _g !== void 0 ? _g : null,
+            'scheduleEventId': (_h = request.getScheduleEventId()) !== null && _h !== void 0 ? _h : null,
+            'denySecurityPolicyId': (_j = request.getDenySecurityPolicyId()) !== null && _j !== void 0 ? _j : null,
+            'allowUserIds': (_k = request.getAllowUserIds()) !== null && _k !== void 0 ? _k : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.CreateMaintenanceModelMasterResult.fromDict(data);
+        });
+    };
+    Gs2VersionRestClient.prototype.getMaintenanceModelMaster = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/maintenance/{maintenanceName}')
+            .replace('{service}', 'version')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{maintenanceName}', String((_d = request.getMaintenanceName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getMaintenanceName()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.GetMaintenanceModelMasterResult.fromDict(data);
+        });
+    };
+    Gs2VersionRestClient.prototype.updateMaintenanceModelMaster = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
+        var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/maintenance/{maintenanceName}')
+            .replace('{service}', 'version')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{maintenanceName}', String((_d = request.getMaintenanceName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getMaintenanceName()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+            'description': (_g = request.getDescription()) !== null && _g !== void 0 ? _g : null,
+            'metadata': (_h = request.getMetadata()) !== null && _h !== void 0 ? _h : null,
+            'scheduleEventId': (_j = request.getScheduleEventId()) !== null && _j !== void 0 ? _j : null,
+            'denySecurityPolicyId': (_k = request.getDenySecurityPolicyId()) !== null && _k !== void 0 ? _k : null,
+            'allowUserIds': (_l = request.getAllowUserIds()) !== null && _l !== void 0 ? _l : null,
+        };
+        return this.request('PUT', url, headers, undefined, body).then(function (data) {
+            return Result.UpdateMaintenanceModelMasterResult.fromDict(data);
+        });
+    };
+    Gs2VersionRestClient.prototype.deleteMaintenanceModelMaster = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/maintenance/{maintenanceName}')
+            .replace('{service}', 'version')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{maintenanceName}', String((_d = request.getMaintenanceName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getMaintenanceName()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('DELETE', url, headers, params, undefined).then(function (data) {
+            return Result.DeleteMaintenanceModelMasterResult.fromDict(data);
+        });
+    };
+    Gs2VersionRestClient.prototype.describeMaintenanceModels = function (request) {
+        var _a, _b, _c, _d;
+        var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/maintenance')
+            .replace('{service}', 'version')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.DescribeMaintenanceModelsResult.fromDict(data);
+        });
+    };
+    Gs2VersionRestClient.prototype.getMaintenanceModel = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/maintenance/{maintenanceName}')
+            .replace('{service}', 'version')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{maintenanceName}', String((_d = request.getMaintenanceName()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getMaintenanceName()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.GetMaintenanceModelResult.fromDict(data);
+        });
+    };
     Gs2VersionRestClient.prototype.describeAcceptVersions = function (request) {
         var _a, _b, _c, _d, _e, _f, _g;
         var url = (((_a = Gs2VersionRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/me/acceptVersion')

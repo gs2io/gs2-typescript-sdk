@@ -1,8 +1,11 @@
 import Namespace from "./Namespace";
 import VersionModelMaster from "./VersionModelMaster";
 import VersionModel from "./VersionModel";
+import MaintenanceModelMaster from "./MaintenanceModelMaster";
+import MaintenanceModel from "./MaintenanceModel";
 import AcceptVersion from "./AcceptVersion";
 import Status from "./Status";
+import Maintenance from "./Maintenance";
 import TargetVersion from "./TargetVersion";
 import SignTargetVersion from "./SignTargetVersion";
 import CurrentVersionMaster from "./CurrentVersionMaster";
@@ -13,4 +16,4 @@ import TransactionSetting from "./TransactionSetting";
 import TransactionSettingV2 from "./TransactionSettingV2";
 import Version from "./Version";
 import ScheduleVersion from "./ScheduleVersion";
-export { Namespace, VersionModelMaster, VersionModel, AcceptVersion, Status, TargetVersion, SignTargetVersion, CurrentVersionMaster, ScriptSetting, GitHubCheckoutSetting, LogSetting, TransactionSetting, TransactionSettingV2, Version, ScheduleVersion, };
+export { Namespace, VersionModelMaster, VersionModel, MaintenanceModelMaster, MaintenanceModel, AcceptVersion, Status, Maintenance, TargetVersion, SignTargetVersion, CurrentVersionMaster, ScriptSetting, GitHubCheckoutSetting, LogSetting, TransactionSetting, TransactionSettingV2, Version, ScheduleVersion, };

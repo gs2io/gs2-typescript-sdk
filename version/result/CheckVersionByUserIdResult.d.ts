@@ -4,6 +4,7 @@ export default class CheckVersionByUserIdResult implements IResult {
     private projectToken;
     private warnings;
     private errors;
+    private maintenances;
     private newContextStack;
     getProjectToken(): string | null;
     setProjectToken(projectToken: string | null): this;
@@ -14,6 +15,9 @@ export default class CheckVersionByUserIdResult implements IResult {
     getErrors(): Gs2Version.Status[] | null;
     setErrors(errors: Gs2Version.Status[] | null): this;
     withErrors(errors: Gs2Version.Status[] | null): this;
+    getMaintenances(): Gs2Version.Maintenance[] | null;
+    setMaintenances(maintenances: Gs2Version.Maintenance[] | null): this;
+    withMaintenances(maintenances: Gs2Version.Maintenance[] | null): this;
     getNewContextStack(): string | null;
     setNewContextStack(newContextStack: string | null): this;
     withNewContextStack(newContextStack: string | null): this;

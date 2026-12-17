@@ -22,6 +22,7 @@ var CheckVersionResult = /** @class */ (function () {
         this.projectToken = null;
         this.warnings = null;
         this.errors = null;
+        this.maintenances = null;
         this.newContextStack = null;
     }
     CheckVersionResult.prototype.getProjectToken = function () {
@@ -57,6 +58,17 @@ var CheckVersionResult = /** @class */ (function () {
         this.errors = errors;
         return this;
     };
+    CheckVersionResult.prototype.getMaintenances = function () {
+        return this.maintenances;
+    };
+    CheckVersionResult.prototype.setMaintenances = function (maintenances) {
+        this.maintenances = maintenances;
+        return this;
+    };
+    CheckVersionResult.prototype.withMaintenances = function (maintenances) {
+        this.maintenances = maintenances;
+        return this;
+    };
     CheckVersionResult.prototype.getNewContextStack = function () {
         return this.newContextStack;
     };
@@ -79,6 +91,10 @@ var CheckVersionResult = /** @class */ (function () {
             data.errors.map(function (item) {
                 return Gs2Version.Status.fromDict(item);
             }) : null)
+            .withMaintenances(data.maintenances ?
+            data.maintenances.map(function (item) {
+                return Gs2Version.Maintenance.fromDict(item);
+            }) : null)
             .withNewContextStack(data["newContextStack"]);
     };
     CheckVersionResult.prototype.toDict = function () {
@@ -90,6 +106,10 @@ var CheckVersionResult = /** @class */ (function () {
                 }) : null,
             "errors": this.getErrors() ?
                 this.getErrors().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "maintenances": this.getMaintenances() ?
+                this.getMaintenances().map(function (item) {
                     return item.toDict();
                 }) : null,
             "newContextStack": this.getNewContextStack(),

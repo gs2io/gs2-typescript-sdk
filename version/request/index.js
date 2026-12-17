@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateCurrentVersionMasterFromGitHubRequest = exports.UpdateCurrentVersionMasterRequest = exports.PreUpdateCurrentVersionMasterRequest = exports.GetCurrentVersionMasterRequest = exports.ExportMasterRequest = exports.CalculateSignatureRequest = exports.CheckVersionByUserIdRequest = exports.CheckVersionRequest = exports.DeleteAcceptVersionByUserIdRequest = exports.DeleteAcceptVersionRequest = exports.GetAcceptVersionByUserIdRequest = exports.GetAcceptVersionRequest = exports.RejectByUserIdRequest = exports.RejectRequest = exports.AcceptByUserIdRequest = exports.AcceptRequest = exports.DescribeAcceptVersionsByUserIdRequest = exports.DescribeAcceptVersionsRequest = exports.GetVersionModelRequest = exports.DescribeVersionModelsRequest = exports.DeleteVersionModelMasterRequest = exports.UpdateVersionModelMasterRequest = exports.GetVersionModelMasterRequest = exports.CreateVersionModelMasterRequest = exports.DescribeVersionModelMastersRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
+exports.UpdateCurrentVersionMasterFromGitHubRequest = exports.UpdateCurrentVersionMasterRequest = exports.PreUpdateCurrentVersionMasterRequest = exports.GetCurrentVersionMasterRequest = exports.ExportMasterRequest = exports.CalculateSignatureRequest = exports.CheckVersionByUserIdRequest = exports.CheckVersionRequest = exports.DeleteAcceptVersionByUserIdRequest = exports.DeleteAcceptVersionRequest = exports.GetAcceptVersionByUserIdRequest = exports.GetAcceptVersionRequest = exports.RejectByUserIdRequest = exports.RejectRequest = exports.AcceptByUserIdRequest = exports.AcceptRequest = exports.DescribeAcceptVersionsByUserIdRequest = exports.DescribeAcceptVersionsRequest = exports.GetMaintenanceModelRequest = exports.DescribeMaintenanceModelsRequest = exports.DeleteMaintenanceModelMasterRequest = exports.UpdateMaintenanceModelMasterRequest = exports.GetMaintenanceModelMasterRequest = exports.CreateMaintenanceModelMasterRequest = exports.DescribeMaintenanceModelMastersRequest = exports.GetVersionModelRequest = exports.DescribeVersionModelsRequest = exports.DeleteVersionModelMasterRequest = exports.UpdateVersionModelMasterRequest = exports.GetVersionModelMasterRequest = exports.CreateVersionModelMasterRequest = exports.DescribeVersionModelMastersRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -59,6 +59,20 @@ var DescribeVersionModelsRequest_1 = tslib_1.__importDefault(require("./Describe
 exports.DescribeVersionModelsRequest = DescribeVersionModelsRequest_1.default;
 var GetVersionModelRequest_1 = tslib_1.__importDefault(require("./GetVersionModelRequest"));
 exports.GetVersionModelRequest = GetVersionModelRequest_1.default;
+var DescribeMaintenanceModelMastersRequest_1 = tslib_1.__importDefault(require("./DescribeMaintenanceModelMastersRequest"));
+exports.DescribeMaintenanceModelMastersRequest = DescribeMaintenanceModelMastersRequest_1.default;
+var CreateMaintenanceModelMasterRequest_1 = tslib_1.__importDefault(require("./CreateMaintenanceModelMasterRequest"));
+exports.CreateMaintenanceModelMasterRequest = CreateMaintenanceModelMasterRequest_1.default;
+var GetMaintenanceModelMasterRequest_1 = tslib_1.__importDefault(require("./GetMaintenanceModelMasterRequest"));
+exports.GetMaintenanceModelMasterRequest = GetMaintenanceModelMasterRequest_1.default;
+var UpdateMaintenanceModelMasterRequest_1 = tslib_1.__importDefault(require("./UpdateMaintenanceModelMasterRequest"));
+exports.UpdateMaintenanceModelMasterRequest = UpdateMaintenanceModelMasterRequest_1.default;
+var DeleteMaintenanceModelMasterRequest_1 = tslib_1.__importDefault(require("./DeleteMaintenanceModelMasterRequest"));
+exports.DeleteMaintenanceModelMasterRequest = DeleteMaintenanceModelMasterRequest_1.default;
+var DescribeMaintenanceModelsRequest_1 = tslib_1.__importDefault(require("./DescribeMaintenanceModelsRequest"));
+exports.DescribeMaintenanceModelsRequest = DescribeMaintenanceModelsRequest_1.default;
+var GetMaintenanceModelRequest_1 = tslib_1.__importDefault(require("./GetMaintenanceModelRequest"));
+exports.GetMaintenanceModelRequest = GetMaintenanceModelRequest_1.default;
 var DescribeAcceptVersionsRequest_1 = tslib_1.__importDefault(require("./DescribeAcceptVersionsRequest"));
 exports.DescribeAcceptVersionsRequest = DescribeAcceptVersionsRequest_1.default;
 var DescribeAcceptVersionsByUserIdRequest_1 = tslib_1.__importDefault(require("./DescribeAcceptVersionsByUserIdRequest"));

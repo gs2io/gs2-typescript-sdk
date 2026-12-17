@@ -22,6 +22,7 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
         this.projectToken = null;
         this.warnings = null;
         this.errors = null;
+        this.maintenances = null;
         this.newContextStack = null;
     }
     CheckVersionByUserIdResult.prototype.getProjectToken = function () {
@@ -57,6 +58,17 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
         this.errors = errors;
         return this;
     };
+    CheckVersionByUserIdResult.prototype.getMaintenances = function () {
+        return this.maintenances;
+    };
+    CheckVersionByUserIdResult.prototype.setMaintenances = function (maintenances) {
+        this.maintenances = maintenances;
+        return this;
+    };
+    CheckVersionByUserIdResult.prototype.withMaintenances = function (maintenances) {
+        this.maintenances = maintenances;
+        return this;
+    };
     CheckVersionByUserIdResult.prototype.getNewContextStack = function () {
         return this.newContextStack;
     };
@@ -79,6 +91,10 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
             data.errors.map(function (item) {
                 return Gs2Version.Status.fromDict(item);
             }) : null)
+            .withMaintenances(data.maintenances ?
+            data.maintenances.map(function (item) {
+                return Gs2Version.Maintenance.fromDict(item);
+            }) : null)
             .withNewContextStack(data["newContextStack"]);
     };
     CheckVersionByUserIdResult.prototype.toDict = function () {
@@ -90,6 +106,10 @@ var CheckVersionByUserIdResult = /** @class */ (function () {
                 }) : null,
             "errors": this.getErrors() ?
                 this.getErrors().map(function (item) {
+                    return item.toDict();
+                }) : null,
+            "maintenances": this.getMaintenances() ?
+                this.getMaintenances().map(function (item) {
                     return item.toDict();
                 }) : null,
             "newContextStack": this.getNewContextStack(),

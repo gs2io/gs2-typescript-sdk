@@ -26,6 +26,13 @@ export default class Gs2VersionRestClient extends AbstractGs2RestClient {
     deleteVersionModelMaster(request: Request.DeleteVersionModelMasterRequest): Promise<Result.DeleteVersionModelMasterResult>;
     describeVersionModels(request: Request.DescribeVersionModelsRequest): Promise<Result.DescribeVersionModelsResult>;
     getVersionModel(request: Request.GetVersionModelRequest): Promise<Result.GetVersionModelResult>;
+    describeMaintenanceModelMasters(request: Request.DescribeMaintenanceModelMastersRequest): Promise<Result.DescribeMaintenanceModelMastersResult>;
+    createMaintenanceModelMaster(request: Request.CreateMaintenanceModelMasterRequest): Promise<Result.CreateMaintenanceModelMasterResult>;
+    getMaintenanceModelMaster(request: Request.GetMaintenanceModelMasterRequest): Promise<Result.GetMaintenanceModelMasterResult>;
+    updateMaintenanceModelMaster(request: Request.UpdateMaintenanceModelMasterRequest): Promise<Result.UpdateMaintenanceModelMasterResult>;
+    deleteMaintenanceModelMaster(request: Request.DeleteMaintenanceModelMasterRequest): Promise<Result.DeleteMaintenanceModelMasterResult>;
+    describeMaintenanceModels(request: Request.DescribeMaintenanceModelsRequest): Promise<Result.DescribeMaintenanceModelsResult>;
+    getMaintenanceModel(request: Request.GetMaintenanceModelRequest): Promise<Result.GetMaintenanceModelResult>;
     describeAcceptVersions(request: Request.DescribeAcceptVersionsRequest): Promise<Result.DescribeAcceptVersionsResult>;
     describeAcceptVersionsByUserId(request: Request.DescribeAcceptVersionsByUserIdRequest): Promise<Result.DescribeAcceptVersionsByUserIdResult>;
     accept(request: Request.AcceptRequest): Promise<Result.AcceptResult>;
