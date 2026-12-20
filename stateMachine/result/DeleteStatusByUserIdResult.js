@@ -20,6 +20,7 @@ var Gs2StateMachine = tslib_1.__importStar(require("../model"));
 var DeleteStatusByUserIdResult = /** @class */ (function () {
     function DeleteStatusByUserIdResult() {
         this.item = null;
+        this.revertAcquireActions = null;
     }
     DeleteStatusByUserIdResult.prototype.getItem = function () {
         return this.item;
@@ -32,14 +33,33 @@ var DeleteStatusByUserIdResult = /** @class */ (function () {
         this.item = item;
         return this;
     };
+    DeleteStatusByUserIdResult.prototype.getRevertAcquireActions = function () {
+        return this.revertAcquireActions;
+    };
+    DeleteStatusByUserIdResult.prototype.setRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
+    DeleteStatusByUserIdResult.prototype.withRevertAcquireActions = function (revertAcquireActions) {
+        this.revertAcquireActions = revertAcquireActions;
+        return this;
+    };
     DeleteStatusByUserIdResult.fromDict = function (data) {
         return new DeleteStatusByUserIdResult()
-            .withItem(Gs2StateMachine.Status.fromDict(data["item"]));
+            .withItem(Gs2StateMachine.Status.fromDict(data["item"]))
+            .withRevertAcquireActions(data.revertAcquireActions ?
+            data.revertAcquireActions.map(function (item) {
+                return Gs2StateMachine.AcquireAction.fromDict(item);
+            }) : null);
     };
     DeleteStatusByUserIdResult.prototype.toDict = function () {
         var _a;
         return {
             "item": (_a = this.getItem()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "revertAcquireActions": this.getRevertAcquireActions() ?
+                this.getRevertAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return DeleteStatusByUserIdResult;

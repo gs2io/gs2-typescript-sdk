@@ -35,6 +35,9 @@ export default class Gs2StateMachineRestClient extends AbstractGs2RestClient {
     reportByUserId(request: Request.ReportByUserIdRequest): Promise<Result.ReportByUserIdResult>;
     deleteStatus(request: Request.DeleteStatusRequest): Promise<Result.DeleteStatusResult>;
     deleteStatusByUserId(request: Request.DeleteStatusByUserIdRequest): Promise<Result.DeleteStatusByUserIdResult>;
+    restoreStatusByUserId(request: Request.RestoreStatusByUserIdRequest): Promise<Result.RestoreStatusByUserIdResult>;
     exitStateMachine(request: Request.ExitStateMachineRequest): Promise<Result.ExitStateMachineResult>;
     exitStateMachineByUserId(request: Request.ExitStateMachineByUserIdRequest): Promise<Result.ExitStateMachineByUserIdResult>;
+    restoreStatusByStampSheet(request: Request.RestoreStatusByStampSheetRequest): Promise<Result.RestoreStatusByStampSheetResult>;
+    deleteStatusByStampTask(request: Request.DeleteStatusByStampTaskRequest): Promise<Result.DeleteStatusByStampTaskResult>;
 }

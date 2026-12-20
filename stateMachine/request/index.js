@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ExitStateMachineByUserIdRequest = exports.ExitStateMachineRequest = exports.DeleteStatusByUserIdRequest = exports.DeleteStatusRequest = exports.ReportByUserIdRequest = exports.ReportRequest = exports.EmitByUserIdRequest = exports.EmitRequest = exports.StartStateMachineByStampSheetRequest = exports.StartStateMachineByUserIdRequest = exports.GetStatusByUserIdRequest = exports.GetStatusRequest = exports.DescribeStatusesByUserIdRequest = exports.DescribeStatusesRequest = exports.DeleteStateMachineMasterRequest = exports.GetStateMachineMasterRequest = exports.UpdateStateMachineMasterRequest = exports.DescribeStateMachineMastersRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
+exports.DeleteStatusByStampTaskRequest = exports.RestoreStatusByStampSheetRequest = exports.ExitStateMachineByUserIdRequest = exports.ExitStateMachineRequest = exports.RestoreStatusByUserIdRequest = exports.DeleteStatusByUserIdRequest = exports.DeleteStatusRequest = exports.ReportByUserIdRequest = exports.ReportRequest = exports.EmitByUserIdRequest = exports.EmitRequest = exports.StartStateMachineByStampSheetRequest = exports.StartStateMachineByUserIdRequest = exports.GetStatusByUserIdRequest = exports.GetStatusRequest = exports.DescribeStatusesByUserIdRequest = exports.DescribeStatusesRequest = exports.DeleteStateMachineMasterRequest = exports.GetStateMachineMasterRequest = exports.UpdateStateMachineMasterRequest = exports.DescribeStateMachineMastersRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -77,8 +77,14 @@ var DeleteStatusRequest_1 = tslib_1.__importDefault(require("./DeleteStatusReque
 exports.DeleteStatusRequest = DeleteStatusRequest_1.default;
 var DeleteStatusByUserIdRequest_1 = tslib_1.__importDefault(require("./DeleteStatusByUserIdRequest"));
 exports.DeleteStatusByUserIdRequest = DeleteStatusByUserIdRequest_1.default;
+var RestoreStatusByUserIdRequest_1 = tslib_1.__importDefault(require("./RestoreStatusByUserIdRequest"));
+exports.RestoreStatusByUserIdRequest = RestoreStatusByUserIdRequest_1.default;
 var ExitStateMachineRequest_1 = tslib_1.__importDefault(require("./ExitStateMachineRequest"));
 exports.ExitStateMachineRequest = ExitStateMachineRequest_1.default;
 var ExitStateMachineByUserIdRequest_1 = tslib_1.__importDefault(require("./ExitStateMachineByUserIdRequest"));
 exports.ExitStateMachineByUserIdRequest = ExitStateMachineByUserIdRequest_1.default;
+var RestoreStatusByStampSheetRequest_1 = tslib_1.__importDefault(require("./RestoreStatusByStampSheetRequest"));
+exports.RestoreStatusByStampSheetRequest = RestoreStatusByStampSheetRequest_1.default;
+var DeleteStatusByStampTaskRequest_1 = tslib_1.__importDefault(require("./DeleteStatusByStampTaskRequest"));
+exports.DeleteStatusByStampTaskRequest = DeleteStatusByStampTaskRequest_1.default;
 //# sourceMappingURL=index.js.map
