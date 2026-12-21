@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2SeasonRating = tslib_1.__importStar(require("../../seasonRating/model"));
 var TierModel = /** @class */ (function () {
     function TierModel() {
         this.metadata = null;
@@ -22,6 +24,7 @@ var TierModel = /** @class */ (function () {
         this.entryFee = null;
         this.minimumChangePoint = null;
         this.maximumChangePoint = null;
+        this.rewardAcquireActions = null;
     }
     TierModel.prototype.getMetadata = function () {
         return this.metadata;
@@ -78,6 +81,17 @@ var TierModel = /** @class */ (function () {
         this.maximumChangePoint = maximumChangePoint;
         return this;
     };
+    TierModel.prototype.getRewardAcquireActions = function () {
+        return this.rewardAcquireActions;
+    };
+    TierModel.prototype.setRewardAcquireActions = function (rewardAcquireActions) {
+        this.rewardAcquireActions = rewardAcquireActions;
+        return this;
+    };
+    TierModel.prototype.withRewardAcquireActions = function (rewardAcquireActions) {
+        this.rewardAcquireActions = rewardAcquireActions;
+        return this;
+    };
     TierModel.fromDict = function (data) {
         if (data == undefined || data == null) {
             return null;
@@ -87,7 +101,11 @@ var TierModel = /** @class */ (function () {
             .withRaiseRankBonus(data["raiseRankBonus"])
             .withEntryFee(data["entryFee"])
             .withMinimumChangePoint(data["minimumChangePoint"])
-            .withMaximumChangePoint(data["maximumChangePoint"]);
+            .withMaximumChangePoint(data["maximumChangePoint"])
+            .withRewardAcquireActions(data.rewardAcquireActions ?
+            data.rewardAcquireActions.map(function (item) {
+                return Gs2SeasonRating.AcquireAction.fromDict(item);
+            }) : null);
     };
     TierModel.prototype.toDict = function () {
         return {
@@ -96,6 +114,10 @@ var TierModel = /** @class */ (function () {
             "entryFee": this.getEntryFee(),
             "minimumChangePoint": this.getMinimumChangePoint(),
             "maximumChangePoint": this.getMaximumChangePoint(),
+            "rewardAcquireActions": this.getRewardAcquireActions() ?
+                this.getRewardAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return TierModel;

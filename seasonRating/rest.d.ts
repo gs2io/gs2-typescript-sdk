@@ -40,4 +40,16 @@ export default class Gs2SeasonRatingRestClient extends AbstractGs2RestClient {
     vote(request: Request.VoteRequest): Promise<Result.VoteResult>;
     voteMultiple(request: Request.VoteMultipleRequest): Promise<Result.VoteMultipleResult>;
     commitVote(request: Request.CommitVoteRequest): Promise<Result.CommitVoteResult>;
+    describeParticipations(request: Request.DescribeParticipationsRequest): Promise<Result.DescribeParticipationsResult>;
+    describeParticipationsByUserId(request: Request.DescribeParticipationsByUserIdRequest): Promise<Result.DescribeParticipationsByUserIdResult>;
+    getParticipation(request: Request.GetParticipationRequest): Promise<Result.GetParticipationResult>;
+    getParticipationByUserId(request: Request.GetParticipationByUserIdRequest): Promise<Result.GetParticipationByUserIdResult>;
+    describeReceivedSeasonRewards(request: Request.DescribeReceivedSeasonRewardsRequest): Promise<Result.DescribeReceivedSeasonRewardsResult>;
+    describeReceivedSeasonRewardsByUserId(request: Request.DescribeReceivedSeasonRewardsByUserIdRequest): Promise<Result.DescribeReceivedSeasonRewardsByUserIdResult>;
+    getReceivedSeasonReward(request: Request.GetReceivedSeasonRewardRequest): Promise<Result.GetReceivedSeasonRewardResult>;
+    getReceivedSeasonRewardByUserId(request: Request.GetReceivedSeasonRewardByUserIdRequest): Promise<Result.GetReceivedSeasonRewardByUserIdResult>;
+    receiveSeasonReward(request: Request.ReceiveSeasonRewardRequest): Promise<Result.ReceiveSeasonRewardResult>;
+    receiveSeasonRewardByUserId(request: Request.ReceiveSeasonRewardByUserIdRequest): Promise<Result.ReceiveSeasonRewardByUserIdResult>;
+    markSeasonRewardReceivedByUserId(request: Request.MarkSeasonRewardReceivedByUserIdRequest): Promise<Result.MarkSeasonRewardReceivedByUserIdResult>;
+    markSeasonRewardReceivedByStampTask(request: Request.MarkSeasonRewardReceivedByStampTaskRequest): Promise<Result.MarkSeasonRewardReceivedByStampTaskResult>;
 }

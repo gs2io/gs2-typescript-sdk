@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Vote = exports.WrittenBallot = exports.SignedBallot = exports.Ballot = exports.GameResult = exports.GitHubCheckoutSetting = exports.LogSetting = exports.ScriptSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.CurrentSeasonModelMaster = exports.TierModel = exports.SeasonModel = exports.SeasonModelMaster = exports.MatchSession = exports.Namespace = void 0;
+exports.Config = exports.AcquireAction = exports.ReceivedSeasonReward = exports.Participation = exports.Vote = exports.WrittenBallot = exports.SignedBallot = exports.Ballot = exports.GameResult = exports.GitHubCheckoutSetting = exports.LogSetting = exports.ScriptSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.CurrentSeasonModelMaster = exports.TierModel = exports.SeasonModel = exports.SeasonModelMaster = exports.MatchSession = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -49,4 +49,12 @@ var WrittenBallot_1 = tslib_1.__importDefault(require("./WrittenBallot"));
 exports.WrittenBallot = WrittenBallot_1.default;
 var Vote_1 = tslib_1.__importDefault(require("./Vote"));
 exports.Vote = Vote_1.default;
+var Participation_1 = tslib_1.__importDefault(require("./Participation"));
+exports.Participation = Participation_1.default;
+var ReceivedSeasonReward_1 = tslib_1.__importDefault(require("./ReceivedSeasonReward"));
+exports.ReceivedSeasonReward = ReceivedSeasonReward_1.default;
+var AcquireAction_1 = tslib_1.__importDefault(require("./AcquireAction"));
+exports.AcquireAction = AcquireAction_1.default;
+var Config_1 = tslib_1.__importDefault(require("./Config"));
+exports.Config = Config_1.default;
 //# sourceMappingURL=index.js.map

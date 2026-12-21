@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CommitVoteResult = exports.VoteMultipleResult = exports.VoteResult = exports.GetBallotByUserIdResult = exports.GetBallotResult = exports.UpdateCurrentSeasonModelMasterFromGitHubResult = exports.UpdateCurrentSeasonModelMasterResult = exports.PreUpdateCurrentSeasonModelMasterResult = exports.GetCurrentSeasonModelMasterResult = exports.ExportMasterResult = exports.GetSeasonModelResult = exports.DescribeSeasonModelsResult = exports.DeleteSeasonModelMasterResult = exports.UpdateSeasonModelMasterResult = exports.GetSeasonModelMasterResult = exports.CreateSeasonModelMasterResult = exports.DescribeSeasonModelMastersResult = exports.DeleteMatchSessionResult = exports.GetMatchSessionResult = exports.CreateMatchSessionResult = exports.DescribeMatchSessionsResult = exports.CheckImportUserDataByUserIdResult = exports.ImportUserDataByUserIdResult = exports.PrepareImportUserDataByUserIdResult = exports.CheckCleanUserDataByUserIdResult = exports.CleanUserDataByUserIdResult = exports.CheckDumpUserDataByUserIdResult = exports.DumpUserDataByUserIdResult = exports.GetServiceVersionResult = exports.DeleteNamespaceResult = exports.UpdateNamespaceResult = exports.GetNamespaceResult = exports.GetNamespaceStatusResult = exports.CreateNamespaceResult = exports.DescribeNamespacesResult = void 0;
+exports.MarkSeasonRewardReceivedByStampTaskResult = exports.MarkSeasonRewardReceivedByUserIdResult = exports.ReceiveSeasonRewardByUserIdResult = exports.ReceiveSeasonRewardResult = exports.GetReceivedSeasonRewardByUserIdResult = exports.GetReceivedSeasonRewardResult = exports.DescribeReceivedSeasonRewardsByUserIdResult = exports.DescribeReceivedSeasonRewardsResult = exports.GetParticipationByUserIdResult = exports.GetParticipationResult = exports.DescribeParticipationsByUserIdResult = exports.DescribeParticipationsResult = exports.CommitVoteResult = exports.VoteMultipleResult = exports.VoteResult = exports.GetBallotByUserIdResult = exports.GetBallotResult = exports.UpdateCurrentSeasonModelMasterFromGitHubResult = exports.UpdateCurrentSeasonModelMasterResult = exports.PreUpdateCurrentSeasonModelMasterResult = exports.GetCurrentSeasonModelMasterResult = exports.ExportMasterResult = exports.GetSeasonModelResult = exports.DescribeSeasonModelsResult = exports.DeleteSeasonModelMasterResult = exports.UpdateSeasonModelMasterResult = exports.GetSeasonModelMasterResult = exports.CreateSeasonModelMasterResult = exports.DescribeSeasonModelMastersResult = exports.DeleteMatchSessionResult = exports.GetMatchSessionResult = exports.CreateMatchSessionResult = exports.DescribeMatchSessionsResult = exports.CheckImportUserDataByUserIdResult = exports.ImportUserDataByUserIdResult = exports.PrepareImportUserDataByUserIdResult = exports.CheckCleanUserDataByUserIdResult = exports.CleanUserDataByUserIdResult = exports.CheckDumpUserDataByUserIdResult = exports.DumpUserDataByUserIdResult = exports.GetServiceVersionResult = exports.DeleteNamespaceResult = exports.UpdateNamespaceResult = exports.GetNamespaceResult = exports.GetNamespaceStatusResult = exports.CreateNamespaceResult = exports.DescribeNamespacesResult = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -87,4 +87,28 @@ var VoteMultipleResult_1 = tslib_1.__importDefault(require("./VoteMultipleResult
 exports.VoteMultipleResult = VoteMultipleResult_1.default;
 var CommitVoteResult_1 = tslib_1.__importDefault(require("./CommitVoteResult"));
 exports.CommitVoteResult = CommitVoteResult_1.default;
+var DescribeParticipationsResult_1 = tslib_1.__importDefault(require("./DescribeParticipationsResult"));
+exports.DescribeParticipationsResult = DescribeParticipationsResult_1.default;
+var DescribeParticipationsByUserIdResult_1 = tslib_1.__importDefault(require("./DescribeParticipationsByUserIdResult"));
+exports.DescribeParticipationsByUserIdResult = DescribeParticipationsByUserIdResult_1.default;
+var GetParticipationResult_1 = tslib_1.__importDefault(require("./GetParticipationResult"));
+exports.GetParticipationResult = GetParticipationResult_1.default;
+var GetParticipationByUserIdResult_1 = tslib_1.__importDefault(require("./GetParticipationByUserIdResult"));
+exports.GetParticipationByUserIdResult = GetParticipationByUserIdResult_1.default;
+var DescribeReceivedSeasonRewardsResult_1 = tslib_1.__importDefault(require("./DescribeReceivedSeasonRewardsResult"));
+exports.DescribeReceivedSeasonRewardsResult = DescribeReceivedSeasonRewardsResult_1.default;
+var DescribeReceivedSeasonRewardsByUserIdResult_1 = tslib_1.__importDefault(require("./DescribeReceivedSeasonRewardsByUserIdResult"));
+exports.DescribeReceivedSeasonRewardsByUserIdResult = DescribeReceivedSeasonRewardsByUserIdResult_1.default;
+var GetReceivedSeasonRewardResult_1 = tslib_1.__importDefault(require("./GetReceivedSeasonRewardResult"));
+exports.GetReceivedSeasonRewardResult = GetReceivedSeasonRewardResult_1.default;
+var GetReceivedSeasonRewardByUserIdResult_1 = tslib_1.__importDefault(require("./GetReceivedSeasonRewardByUserIdResult"));
+exports.GetReceivedSeasonRewardByUserIdResult = GetReceivedSeasonRewardByUserIdResult_1.default;
+var ReceiveSeasonRewardResult_1 = tslib_1.__importDefault(require("./ReceiveSeasonRewardResult"));
+exports.ReceiveSeasonRewardResult = ReceiveSeasonRewardResult_1.default;
+var ReceiveSeasonRewardByUserIdResult_1 = tslib_1.__importDefault(require("./ReceiveSeasonRewardByUserIdResult"));
+exports.ReceiveSeasonRewardByUserIdResult = ReceiveSeasonRewardByUserIdResult_1.default;
+var MarkSeasonRewardReceivedByUserIdResult_1 = tslib_1.__importDefault(require("./MarkSeasonRewardReceivedByUserIdResult"));
+exports.MarkSeasonRewardReceivedByUserIdResult = MarkSeasonRewardReceivedByUserIdResult_1.default;
+var MarkSeasonRewardReceivedByStampTaskResult_1 = tslib_1.__importDefault(require("./MarkSeasonRewardReceivedByStampTaskResult"));
+exports.MarkSeasonRewardReceivedByStampTaskResult = MarkSeasonRewardReceivedByStampTaskResult_1.default;
 //# sourceMappingURL=index.js.map

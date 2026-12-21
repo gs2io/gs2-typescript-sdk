@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.CommitVoteRequest = exports.VoteMultipleRequest = exports.VoteRequest = exports.GetBallotByUserIdRequest = exports.GetBallotRequest = exports.UpdateCurrentSeasonModelMasterFromGitHubRequest = exports.UpdateCurrentSeasonModelMasterRequest = exports.PreUpdateCurrentSeasonModelMasterRequest = exports.GetCurrentSeasonModelMasterRequest = exports.ExportMasterRequest = exports.GetSeasonModelRequest = exports.DescribeSeasonModelsRequest = exports.DeleteSeasonModelMasterRequest = exports.UpdateSeasonModelMasterRequest = exports.GetSeasonModelMasterRequest = exports.CreateSeasonModelMasterRequest = exports.DescribeSeasonModelMastersRequest = exports.DeleteMatchSessionRequest = exports.GetMatchSessionRequest = exports.CreateMatchSessionRequest = exports.DescribeMatchSessionsRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
+exports.MarkSeasonRewardReceivedByStampTaskRequest = exports.MarkSeasonRewardReceivedByUserIdRequest = exports.ReceiveSeasonRewardByUserIdRequest = exports.ReceiveSeasonRewardRequest = exports.GetReceivedSeasonRewardByUserIdRequest = exports.GetReceivedSeasonRewardRequest = exports.DescribeReceivedSeasonRewardsByUserIdRequest = exports.DescribeReceivedSeasonRewardsRequest = exports.GetParticipationByUserIdRequest = exports.GetParticipationRequest = exports.DescribeParticipationsByUserIdRequest = exports.DescribeParticipationsRequest = exports.CommitVoteRequest = exports.VoteMultipleRequest = exports.VoteRequest = exports.GetBallotByUserIdRequest = exports.GetBallotRequest = exports.UpdateCurrentSeasonModelMasterFromGitHubRequest = exports.UpdateCurrentSeasonModelMasterRequest = exports.PreUpdateCurrentSeasonModelMasterRequest = exports.GetCurrentSeasonModelMasterRequest = exports.ExportMasterRequest = exports.GetSeasonModelRequest = exports.DescribeSeasonModelsRequest = exports.DeleteSeasonModelMasterRequest = exports.UpdateSeasonModelMasterRequest = exports.GetSeasonModelMasterRequest = exports.CreateSeasonModelMasterRequest = exports.DescribeSeasonModelMastersRequest = exports.DeleteMatchSessionRequest = exports.GetMatchSessionRequest = exports.CreateMatchSessionRequest = exports.DescribeMatchSessionsRequest = exports.CheckImportUserDataByUserIdRequest = exports.ImportUserDataByUserIdRequest = exports.PrepareImportUserDataByUserIdRequest = exports.CheckCleanUserDataByUserIdRequest = exports.CleanUserDataByUserIdRequest = exports.CheckDumpUserDataByUserIdRequest = exports.DumpUserDataByUserIdRequest = exports.GetServiceVersionRequest = exports.DeleteNamespaceRequest = exports.UpdateNamespaceRequest = exports.GetNamespaceRequest = exports.GetNamespaceStatusRequest = exports.CreateNamespaceRequest = exports.DescribeNamespacesRequest = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -87,4 +87,28 @@ var VoteMultipleRequest_1 = tslib_1.__importDefault(require("./VoteMultipleReque
 exports.VoteMultipleRequest = VoteMultipleRequest_1.default;
 var CommitVoteRequest_1 = tslib_1.__importDefault(require("./CommitVoteRequest"));
 exports.CommitVoteRequest = CommitVoteRequest_1.default;
+var DescribeParticipationsRequest_1 = tslib_1.__importDefault(require("./DescribeParticipationsRequest"));
+exports.DescribeParticipationsRequest = DescribeParticipationsRequest_1.default;
+var DescribeParticipationsByUserIdRequest_1 = tslib_1.__importDefault(require("./DescribeParticipationsByUserIdRequest"));
+exports.DescribeParticipationsByUserIdRequest = DescribeParticipationsByUserIdRequest_1.default;
+var GetParticipationRequest_1 = tslib_1.__importDefault(require("./GetParticipationRequest"));
+exports.GetParticipationRequest = GetParticipationRequest_1.default;
+var GetParticipationByUserIdRequest_1 = tslib_1.__importDefault(require("./GetParticipationByUserIdRequest"));
+exports.GetParticipationByUserIdRequest = GetParticipationByUserIdRequest_1.default;
+var DescribeReceivedSeasonRewardsRequest_1 = tslib_1.__importDefault(require("./DescribeReceivedSeasonRewardsRequest"));
+exports.DescribeReceivedSeasonRewardsRequest = DescribeReceivedSeasonRewardsRequest_1.default;
+var DescribeReceivedSeasonRewardsByUserIdRequest_1 = tslib_1.__importDefault(require("./DescribeReceivedSeasonRewardsByUserIdRequest"));
+exports.DescribeReceivedSeasonRewardsByUserIdRequest = DescribeReceivedSeasonRewardsByUserIdRequest_1.default;
+var GetReceivedSeasonRewardRequest_1 = tslib_1.__importDefault(require("./GetReceivedSeasonRewardRequest"));
+exports.GetReceivedSeasonRewardRequest = GetReceivedSeasonRewardRequest_1.default;
+var GetReceivedSeasonRewardByUserIdRequest_1 = tslib_1.__importDefault(require("./GetReceivedSeasonRewardByUserIdRequest"));
+exports.GetReceivedSeasonRewardByUserIdRequest = GetReceivedSeasonRewardByUserIdRequest_1.default;
+var ReceiveSeasonRewardRequest_1 = tslib_1.__importDefault(require("./ReceiveSeasonRewardRequest"));
+exports.ReceiveSeasonRewardRequest = ReceiveSeasonRewardRequest_1.default;
+var ReceiveSeasonRewardByUserIdRequest_1 = tslib_1.__importDefault(require("./ReceiveSeasonRewardByUserIdRequest"));
+exports.ReceiveSeasonRewardByUserIdRequest = ReceiveSeasonRewardByUserIdRequest_1.default;
+var MarkSeasonRewardReceivedByUserIdRequest_1 = tslib_1.__importDefault(require("./MarkSeasonRewardReceivedByUserIdRequest"));
+exports.MarkSeasonRewardReceivedByUserIdRequest = MarkSeasonRewardReceivedByUserIdRequest_1.default;
+var MarkSeasonRewardReceivedByStampTaskRequest_1 = tslib_1.__importDefault(require("./MarkSeasonRewardReceivedByStampTaskRequest"));
+exports.MarkSeasonRewardReceivedByStampTaskRequest = MarkSeasonRewardReceivedByStampTaskRequest_1.default;
 //# sourceMappingURL=index.js.map
