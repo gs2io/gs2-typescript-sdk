@@ -25,6 +25,7 @@ var Namespace = /** @class */ (function () {
         this.description = null;
         this.transactionSetting = null;
         this.transactionSettingV2 = null;
+        this.changeRatingNotification = null;
         this.logSetting = null;
         this.createdAt = null;
         this.updatedAt = null;
@@ -136,6 +137,17 @@ var Namespace = /** @class */ (function () {
         this.transactionSettingV2 = transactionSettingV2;
         return this;
     };
+    Namespace.prototype.getChangeRatingNotification = function () {
+        return this.changeRatingNotification;
+    };
+    Namespace.prototype.setChangeRatingNotification = function (changeRatingNotification) {
+        this.changeRatingNotification = changeRatingNotification;
+        return this;
+    };
+    Namespace.prototype.withChangeRatingNotification = function (changeRatingNotification) {
+        this.changeRatingNotification = changeRatingNotification;
+        return this;
+    };
     Namespace.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -190,20 +202,22 @@ var Namespace = /** @class */ (function () {
             .withDescription(data["description"])
             .withTransactionSetting(Gs2SeasonRating.TransactionSetting.fromDict(data["transactionSetting"]))
             .withTransactionSettingV2(Gs2SeasonRating.TransactionSettingV2.fromDict(data["transactionSettingV2"]))
+            .withChangeRatingNotification(Gs2SeasonRating.NotificationSetting.fromDict(data["changeRatingNotification"]))
             .withLogSetting(Gs2SeasonRating.LogSetting.fromDict(data["logSetting"]))
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
     };
     Namespace.prototype.toDict = function () {
-        var _a, _b, _c;
+        var _a, _b, _c, _d;
         return {
             "namespaceId": this.getNamespaceId(),
             "name": this.getName(),
             "description": this.getDescription(),
             "transactionSetting": (_a = this.getTransactionSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "transactionSettingV2": (_b = this.getTransactionSettingV2()) === null || _b === void 0 ? void 0 : _b.toDict(),
-            "logSetting": (_c = this.getLogSetting()) === null || _c === void 0 ? void 0 : _c.toDict(),
+            "changeRatingNotification": (_c = this.getChangeRatingNotification()) === null || _c === void 0 ? void 0 : _c.toDict(),
+            "logSetting": (_d = this.getLogSetting()) === null || _d === void 0 ? void 0 : _d.toDict(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),
             "revision": this.getRevision(),

@@ -7,6 +7,7 @@ export default class CreateNamespaceRequest implements IRequest {
     private description;
     private transactionSetting;
     private transactionSettingV2;
+    private changeRatingNotification;
     private logSetting;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -29,6 +30,9 @@ export default class CreateNamespaceRequest implements IRequest {
     getTransactionSettingV2(): Gs2SeasonRating.TransactionSettingV2 | null;
     setTransactionSettingV2(transactionSettingV2: Gs2SeasonRating.TransactionSettingV2 | null): this;
     withTransactionSettingV2(transactionSettingV2: Gs2SeasonRating.TransactionSettingV2 | null): this;
+    getChangeRatingNotification(): Gs2SeasonRating.NotificationSetting | null;
+    setChangeRatingNotification(changeRatingNotification: Gs2SeasonRating.NotificationSetting | null): this;
+    withChangeRatingNotification(changeRatingNotification: Gs2SeasonRating.NotificationSetting | null): this;
     getLogSetting(): Gs2SeasonRating.LogSetting | null;
     setLogSetting(logSetting: Gs2SeasonRating.LogSetting | null): this;
     withLogSetting(logSetting: Gs2SeasonRating.LogSetting | null): this;
