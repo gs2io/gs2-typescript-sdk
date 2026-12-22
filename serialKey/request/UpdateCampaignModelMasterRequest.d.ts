@@ -1,4 +1,5 @@
 import IRequest from '../../core/interface/IRequest';
+import * as Gs2SerialKey from '../model';
 export default class UpdateCampaignModelMasterRequest implements IRequest {
     private requestId;
     private contextStack;
@@ -7,6 +8,7 @@ export default class UpdateCampaignModelMasterRequest implements IRequest {
     private description;
     private metadata;
     private enableCampaignCode;
+    private acquireActions;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
     withRequestId(requestId: string | null): this;
@@ -28,6 +30,9 @@ export default class UpdateCampaignModelMasterRequest implements IRequest {
     getEnableCampaignCode(): boolean | null;
     setEnableCampaignCode(enableCampaignCode: boolean | null): this;
     withEnableCampaignCode(enableCampaignCode: boolean | null): this;
+    getAcquireActions(): Gs2SerialKey.AcquireAction[] | null;
+    setAcquireActions(acquireActions: Gs2SerialKey.AcquireAction[] | null): this;
+    withAcquireActions(acquireActions: Gs2SerialKey.AcquireAction[] | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): UpdateCampaignModelMasterRequest;

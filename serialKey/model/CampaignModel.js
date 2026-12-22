@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2SerialKey = tslib_1.__importStar(require("../../serialKey/model"));
 var grnFormat = "grn:gs2:{region}:{ownerId}:serialKey:{namespaceName}:model:campaign:{campaignModelName}";
 var CampaignModel = /** @class */ (function () {
     function CampaignModel() {
@@ -22,6 +24,7 @@ var CampaignModel = /** @class */ (function () {
         this.name = null;
         this.metadata = null;
         this.enableCampaignCode = null;
+        this.acquireActions = null;
     }
     CampaignModel.getRegion = function (grn) {
         var match = grn.match(grnFormat
@@ -133,6 +136,17 @@ var CampaignModel = /** @class */ (function () {
         this.enableCampaignCode = enableCampaignCode;
         return this;
     };
+    CampaignModel.prototype.getAcquireActions = function () {
+        return this.acquireActions;
+    };
+    CampaignModel.prototype.setAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
+    CampaignModel.prototype.withAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
     CampaignModel.fromDict = function (data) {
         if (data == undefined || data == null) {
             return null;
@@ -141,7 +155,11 @@ var CampaignModel = /** @class */ (function () {
             .withCampaignId(data["campaignId"])
             .withName(data["name"])
             .withMetadata(data["metadata"])
-            .withEnableCampaignCode(data["enableCampaignCode"]);
+            .withEnableCampaignCode(data["enableCampaignCode"])
+            .withAcquireActions(data.acquireActions ?
+            data.acquireActions.map(function (item) {
+                return Gs2SerialKey.AcquireAction.fromDict(item);
+            }) : null);
     };
     CampaignModel.prototype.toDict = function () {
         return {
@@ -149,6 +167,10 @@ var CampaignModel = /** @class */ (function () {
             "name": this.getName(),
             "metadata": this.getMetadata(),
             "enableCampaignCode": this.getEnableCampaignCode(),
+            "acquireActions": this.getAcquireActions() ?
+                this.getAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return CampaignModel;

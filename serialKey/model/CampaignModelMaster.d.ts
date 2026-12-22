@@ -1,10 +1,12 @@
 import IModel from '../../core/interface/IModel';
+import * as Gs2SerialKey from '../../serialKey/model';
 export default class CampaignModelMaster implements IModel {
     private campaignId;
     private name;
     private description;
     private metadata;
     private enableCampaignCode;
+    private acquireActions;
     private createdAt;
     private updatedAt;
     private revision;
@@ -29,6 +31,9 @@ export default class CampaignModelMaster implements IModel {
     getEnableCampaignCode(): boolean | null;
     setEnableCampaignCode(enableCampaignCode: boolean | null): this;
     withEnableCampaignCode(enableCampaignCode: boolean | null): this;
+    getAcquireActions(): Gs2SerialKey.AcquireAction[] | null;
+    setAcquireActions(acquireActions: Gs2SerialKey.AcquireAction[] | null): this;
+    withAcquireActions(acquireActions: Gs2SerialKey.AcquireAction[] | null): this;
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;

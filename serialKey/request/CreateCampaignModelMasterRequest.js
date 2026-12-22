@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2SerialKey = tslib_1.__importStar(require("../model"));
 var CreateCampaignModelMasterRequest = /** @class */ (function () {
     function CreateCampaignModelMasterRequest() {
         this.requestId = null;
@@ -24,6 +26,7 @@ var CreateCampaignModelMasterRequest = /** @class */ (function () {
         this.description = null;
         this.metadata = null;
         this.enableCampaignCode = null;
+        this.acquireActions = null;
     }
     CreateCampaignModelMasterRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -102,13 +105,28 @@ var CreateCampaignModelMasterRequest = /** @class */ (function () {
         this.enableCampaignCode = enableCampaignCode;
         return this;
     };
+    CreateCampaignModelMasterRequest.prototype.getAcquireActions = function () {
+        return this.acquireActions;
+    };
+    CreateCampaignModelMasterRequest.prototype.setAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
+    CreateCampaignModelMasterRequest.prototype.withAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
     CreateCampaignModelMasterRequest.fromDict = function (data) {
         return new CreateCampaignModelMasterRequest()
             .withNamespaceName(data["namespaceName"])
             .withName(data["name"])
             .withDescription(data["description"])
             .withMetadata(data["metadata"])
-            .withEnableCampaignCode(data["enableCampaignCode"]);
+            .withEnableCampaignCode(data["enableCampaignCode"])
+            .withAcquireActions(data.acquireActions ?
+            data.acquireActions.map(function (item) {
+                return Gs2SerialKey.AcquireAction.fromDict(item);
+            }) : null);
     };
     CreateCampaignModelMasterRequest.prototype.toDict = function () {
         return {
@@ -117,6 +135,10 @@ var CreateCampaignModelMasterRequest = /** @class */ (function () {
             "description": this.getDescription(),
             "metadata": this.getMetadata(),
             "enableCampaignCode": this.getEnableCampaignCode(),
+            "acquireActions": this.getAcquireActions() ?
+                this.getAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return CreateCampaignModelMasterRequest;

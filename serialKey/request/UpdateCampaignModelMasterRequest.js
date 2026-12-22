@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2SerialKey = tslib_1.__importStar(require("../model"));
 var UpdateCampaignModelMasterRequest = /** @class */ (function () {
     function UpdateCampaignModelMasterRequest() {
         this.requestId = null;
@@ -24,6 +26,7 @@ var UpdateCampaignModelMasterRequest = /** @class */ (function () {
         this.description = null;
         this.metadata = null;
         this.enableCampaignCode = null;
+        this.acquireActions = null;
     }
     UpdateCampaignModelMasterRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -102,13 +105,28 @@ var UpdateCampaignModelMasterRequest = /** @class */ (function () {
         this.enableCampaignCode = enableCampaignCode;
         return this;
     };
+    UpdateCampaignModelMasterRequest.prototype.getAcquireActions = function () {
+        return this.acquireActions;
+    };
+    UpdateCampaignModelMasterRequest.prototype.setAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
+    UpdateCampaignModelMasterRequest.prototype.withAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
     UpdateCampaignModelMasterRequest.fromDict = function (data) {
         return new UpdateCampaignModelMasterRequest()
             .withNamespaceName(data["namespaceName"])
             .withCampaignModelName(data["campaignModelName"])
             .withDescription(data["description"])
             .withMetadata(data["metadata"])
-            .withEnableCampaignCode(data["enableCampaignCode"]);
+            .withEnableCampaignCode(data["enableCampaignCode"])
+            .withAcquireActions(data.acquireActions ?
+            data.acquireActions.map(function (item) {
+                return Gs2SerialKey.AcquireAction.fromDict(item);
+            }) : null);
     };
     UpdateCampaignModelMasterRequest.prototype.toDict = function () {
         return {
@@ -117,6 +135,10 @@ var UpdateCampaignModelMasterRequest = /** @class */ (function () {
             "description": this.getDescription(),
             "metadata": this.getMetadata(),
             "enableCampaignCode": this.getEnableCampaignCode(),
+            "acquireActions": this.getAcquireActions() ?
+                this.getAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return UpdateCampaignModelMasterRequest;

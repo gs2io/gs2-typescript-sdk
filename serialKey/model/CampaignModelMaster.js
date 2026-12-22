@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2SerialKey = tslib_1.__importStar(require("../../serialKey/model"));
 var grnFormat = "grn:gs2:{region}:{ownerId}:serialKey:{namespaceName}:master:campaign:{campaignModelName}";
 var CampaignModelMaster = /** @class */ (function () {
     function CampaignModelMaster() {
@@ -23,6 +25,7 @@ var CampaignModelMaster = /** @class */ (function () {
         this.description = null;
         this.metadata = null;
         this.enableCampaignCode = null;
+        this.acquireActions = null;
         this.createdAt = null;
         this.updatedAt = null;
         this.revision = null;
@@ -148,6 +151,17 @@ var CampaignModelMaster = /** @class */ (function () {
         this.enableCampaignCode = enableCampaignCode;
         return this;
     };
+    CampaignModelMaster.prototype.getAcquireActions = function () {
+        return this.acquireActions;
+    };
+    CampaignModelMaster.prototype.setAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
+    CampaignModelMaster.prototype.withAcquireActions = function (acquireActions) {
+        this.acquireActions = acquireActions;
+        return this;
+    };
     CampaignModelMaster.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -191,6 +205,10 @@ var CampaignModelMaster = /** @class */ (function () {
             .withDescription(data["description"])
             .withMetadata(data["metadata"])
             .withEnableCampaignCode(data["enableCampaignCode"])
+            .withAcquireActions(data.acquireActions ?
+            data.acquireActions.map(function (item) {
+                return Gs2SerialKey.AcquireAction.fromDict(item);
+            }) : null)
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
@@ -202,6 +220,10 @@ var CampaignModelMaster = /** @class */ (function () {
             "description": this.getDescription(),
             "metadata": this.getMetadata(),
             "enableCampaignCode": this.getEnableCampaignCode(),
+            "acquireActions": this.getAcquireActions() ?
+                this.getAcquireActions().map(function (item) {
+                    return item.toDict();
+                }) : null,
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),
             "revision": this.getRevision(),

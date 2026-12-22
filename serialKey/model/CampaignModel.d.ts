@@ -1,9 +1,11 @@
 import IModel from '../../core/interface/IModel';
+import * as Gs2SerialKey from '../../serialKey/model';
 export default class CampaignModel implements IModel {
     private campaignId;
     private name;
     private metadata;
     private enableCampaignCode;
+    private acquireActions;
     static getRegion(grn: string): string | null;
     static getOwnerId(grn: string): string | null;
     static getNamespaceName(grn: string): string | null;
@@ -22,6 +24,9 @@ export default class CampaignModel implements IModel {
     getEnableCampaignCode(): boolean | null;
     setEnableCampaignCode(enableCampaignCode: boolean | null): this;
     withEnableCampaignCode(enableCampaignCode: boolean | null): this;
+    getAcquireActions(): Gs2SerialKey.AcquireAction[] | null;
+    setAcquireActions(acquireActions: Gs2SerialKey.AcquireAction[] | null): this;
+    withAcquireActions(acquireActions: Gs2SerialKey.AcquireAction[] | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): CampaignModel | null;

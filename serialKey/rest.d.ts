@@ -32,12 +32,14 @@ export default class Gs2SerialKeyRestClient extends AbstractGs2RestClient {
     use(request: Request.UseRequest): Promise<Result.UseResult>;
     useByUserId(request: Request.UseByUserIdRequest): Promise<Result.UseByUserIdResult>;
     revertUseByUserId(request: Request.RevertUseByUserIdRequest): Promise<Result.RevertUseByUserIdResult>;
+    acquireCampaignRewardByUserId(request: Request.AcquireCampaignRewardByUserIdRequest): Promise<Result.AcquireCampaignRewardByUserIdResult>;
     invalidateSerialKey(request: Request.InvalidateSerialKeyRequest): Promise<Result.InvalidateSerialKeyResult>;
     activateSerialKey(request: Request.ActivateSerialKeyRequest): Promise<Result.ActivateSerialKeyResult>;
     useByStampTask(request: Request.UseByStampTaskRequest): Promise<Result.UseByStampTaskResult>;
     revertUseByStampSheet(request: Request.RevertUseByStampSheetRequest): Promise<Result.RevertUseByStampSheetResult>;
     verifyByStampTask(request: Request.VerifyByStampTaskRequest): Promise<Result.VerifyByStampTaskResult>;
     issueOnceByStampSheet(request: Request.IssueOnceByStampSheetRequest): Promise<Result.IssueOnceByStampSheetResult>;
+    acquireCampaignRewardByStampSheet(request: Request.AcquireCampaignRewardByStampSheetRequest): Promise<Result.AcquireCampaignRewardByStampSheetResult>;
     describeCampaignModels(request: Request.DescribeCampaignModelsRequest): Promise<Result.DescribeCampaignModelsResult>;
     getCampaignModel(request: Request.GetCampaignModelRequest): Promise<Result.GetCampaignModelResult>;
     describeCampaignModelMasters(request: Request.DescribeCampaignModelMastersRequest): Promise<Result.DescribeCampaignModelMastersResult>;

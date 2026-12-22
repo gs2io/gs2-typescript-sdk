@@ -578,6 +578,31 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
             return Result.RevertUseByUserIdResult.fromDict(data);
         });
     };
+    Gs2SerialKeyRestClient.prototype.acquireCampaignRewardByUserId = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+        var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/serialKey/campaign/reward/acquire')
+            .replace('{service}', 'serial-key')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_f = request.getDuplicationAvoider()) !== null && _f !== void 0 ? _f : null;
+        }
+        if (request.getTimeOffsetToken()) {
+            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_g = request.getTimeOffsetToken()) !== null && _g !== void 0 ? _g : null;
+        }
+        var body = {
+            'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
+            'code': (_j = request.getCode()) !== null && _j !== void 0 ? _j : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.AcquireCampaignRewardByUserIdResult.fromDict(data);
+        });
+    };
     Gs2SerialKeyRestClient.prototype.invalidateSerialKey = function (request) {
         var _a, _b, _c, _d, _e, _f;
         var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/serialKey/{code}/invalidate')
@@ -686,6 +711,24 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
             return Result.IssueOnceByStampSheetResult.fromDict(data);
         });
     };
+    Gs2SerialKeyRestClient.prototype.acquireCampaignRewardByStampSheet = function (request) {
+        var _a, _b, _c, _d;
+        var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stamp/serialKey/campaign/reward/acquire')
+            .replace('{service}', 'serial-key')
+            .replace('{region}', this.session.region);
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_b = request.getContextStack()) !== null && _b !== void 0 ? _b : null,
+            'stampSheet': (_c = request.getStampSheet()) !== null && _c !== void 0 ? _c : null,
+            'keyId': (_d = request.getKeyId()) !== null && _d !== void 0 ? _d : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.AcquireCampaignRewardByStampSheetResult.fromDict(data);
+        });
+    };
     Gs2SerialKeyRestClient.prototype.describeCampaignModels = function (request) {
         var _a, _b, _c, _d;
         var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/campaign')
@@ -742,7 +785,7 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2SerialKeyRestClient.prototype.createCampaignModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
         var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/campaign')
             .replace('{service}', 'serial-key')
             .replace('{region}', this.session.region)
@@ -757,6 +800,7 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
             'description': (_f = request.getDescription()) !== null && _f !== void 0 ? _f : null,
             'metadata': (_g = request.getMetadata()) !== null && _g !== void 0 ? _g : null,
             'enableCampaignCode': (_h = request.getEnableCampaignCode()) !== null && _h !== void 0 ? _h : null,
+            'acquireActions': (_k = (_j = request.getAcquireActions()) === null || _j === void 0 ? void 0 : _j.map(function (item) { return item.toDict(); })) !== null && _k !== void 0 ? _k : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateCampaignModelMasterResult.fromDict(data);
@@ -781,7 +825,7 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2SerialKeyRestClient.prototype.updateCampaignModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
         var url = (((_a = Gs2SerialKeyRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/campaign/{campaignModelName}')
             .replace('{service}', 'serial-key')
             .replace('{region}', this.session.region)
@@ -796,6 +840,7 @@ var Gs2SerialKeyRestClient = /** @class */ (function (_super) {
             'description': (_g = request.getDescription()) !== null && _g !== void 0 ? _g : null,
             'metadata': (_h = request.getMetadata()) !== null && _h !== void 0 ? _h : null,
             'enableCampaignCode': (_j = request.getEnableCampaignCode()) !== null && _j !== void 0 ? _j : null,
+            'acquireActions': (_l = (_k = request.getAcquireActions()) === null || _k === void 0 ? void 0 : _k.map(function (item) { return item.toDict(); })) !== null && _l !== void 0 ? _l : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateCampaignModelMasterResult.fromDict(data);
