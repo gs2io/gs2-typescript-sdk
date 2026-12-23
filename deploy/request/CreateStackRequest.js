@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2Deploy = tslib_1.__importStar(require("../model"));
 var CreateStackRequest = /** @class */ (function () {
     function CreateStackRequest() {
         this.requestId = null;
@@ -24,6 +26,7 @@ var CreateStackRequest = /** @class */ (function () {
         this.mode = null;
         this.template = null;
         this.uploadToken = null;
+        this.parameters = null;
     }
     CreateStackRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -102,13 +105,28 @@ var CreateStackRequest = /** @class */ (function () {
         this.uploadToken = uploadToken;
         return this;
     };
+    CreateStackRequest.prototype.getParameters = function () {
+        return this.parameters;
+    };
+    CreateStackRequest.prototype.setParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
+    CreateStackRequest.prototype.withParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
     CreateStackRequest.fromDict = function (data) {
         return new CreateStackRequest()
             .withName(data["name"])
             .withDescription(data["description"])
             .withMode(data["mode"])
             .withTemplate(data["template"])
-            .withUploadToken(data["uploadToken"]);
+            .withUploadToken(data["uploadToken"])
+            .withParameters(data.parameters ?
+            data.parameters.map(function (item) {
+                return Gs2Deploy.StackParameter.fromDict(item);
+            }) : null);
     };
     CreateStackRequest.prototype.toDict = function () {
         return {
@@ -117,6 +135,10 @@ var CreateStackRequest = /** @class */ (function () {
             "mode": this.getMode(),
             "template": this.getTemplate(),
             "uploadToken": this.getUploadToken(),
+            "parameters": this.getParameters() ?
+                this.getParameters().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return CreateStackRequest;

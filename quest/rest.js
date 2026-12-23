@@ -857,7 +857,7 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2QuestRestClient.prototype.deleteProgressByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
         var url = (((_a = Gs2QuestRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/progress')
             .replace('{service}', 'quest')
             .replace('{region}', this.session.region)
@@ -875,6 +875,7 @@ var Gs2QuestRestClient = /** @class */ (function (_super) {
         }
         var params = {
             'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
+            'transactionId': String((_j = request.getTransactionId()) !== null && _j !== void 0 ? _j : null),
         };
         return this.request('DELETE', url, headers, params, undefined).then(function (data) {
             return Result.DeleteProgressByUserIdResult.fromDict(data);

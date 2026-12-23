@@ -6,6 +6,7 @@ export default class UpdateStackFromGitHubRequest implements IRequest {
     private stackName;
     private description;
     private checkoutSetting;
+    private parameters;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
     withRequestId(requestId: string | null): this;
@@ -21,6 +22,9 @@ export default class UpdateStackFromGitHubRequest implements IRequest {
     getCheckoutSetting(): Gs2Deploy.GitHubCheckoutSetting | null;
     setCheckoutSetting(checkoutSetting: Gs2Deploy.GitHubCheckoutSetting | null): this;
     withCheckoutSetting(checkoutSetting: Gs2Deploy.GitHubCheckoutSetting | null): this;
+    getParameters(): Gs2Deploy.StackParameter[] | null;
+    setParameters(parameters: Gs2Deploy.StackParameter[] | null): this;
+    withParameters(parameters: Gs2Deploy.StackParameter[] | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): UpdateStackFromGitHubRequest;

@@ -60,7 +60,7 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2DeployRestClient.prototype.createStack = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
         var url = (((_a = Gs2DeployRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stack')
             .replace('{service}', 'deploy')
             .replace('{region}', this.session.region);
@@ -75,13 +75,14 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
             'mode': (_e = request.getMode()) !== null && _e !== void 0 ? _e : null,
             'template': (_f = request.getTemplate()) !== null && _f !== void 0 ? _f : null,
             'uploadToken': (_g = request.getUploadToken()) !== null && _g !== void 0 ? _g : null,
+            'parameters': (_j = (_h = request.getParameters()) === null || _h === void 0 ? void 0 : _h.map(function (item) { return item.toDict(); })) !== null && _j !== void 0 ? _j : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateStackResult.fromDict(data);
         });
     };
     Gs2DeployRestClient.prototype.createStackFromGitHub = function (request) {
-        var _a, _b, _c, _d, _e, _f;
+        var _a, _b, _c, _d, _e, _f, _g, _h;
         var url = (((_a = Gs2DeployRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stack/from_git_hub')
             .replace('{service}', 'deploy')
             .replace('{region}', this.session.region);
@@ -94,6 +95,7 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
             'name': (_c = request.getName()) !== null && _c !== void 0 ? _c : null,
             'description': (_d = request.getDescription()) !== null && _d !== void 0 ? _d : null,
             'checkoutSetting': (_f = (_e = request.getCheckoutSetting()) === null || _e === void 0 ? void 0 : _e.toDict()) !== null && _f !== void 0 ? _f : null,
+            'parameters': (_h = (_g = request.getParameters()) === null || _g === void 0 ? void 0 : _g.map(function (item) { return item.toDict(); })) !== null && _h !== void 0 ? _h : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateStackFromGitHubResult.fromDict(data);
@@ -186,7 +188,7 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2DeployRestClient.prototype.updateStack = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
         var url = (((_a = Gs2DeployRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stack/{stackName}')
             .replace('{service}', 'deploy')
             .replace('{region}', this.session.region)
@@ -201,6 +203,7 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
             'mode': (_f = request.getMode()) !== null && _f !== void 0 ? _f : null,
             'template': (_g = request.getTemplate()) !== null && _g !== void 0 ? _g : null,
             'uploadToken': (_h = request.getUploadToken()) !== null && _h !== void 0 ? _h : null,
+            'parameters': (_k = (_j = request.getParameters()) === null || _j === void 0 ? void 0 : _j.map(function (item) { return item.toDict(); })) !== null && _k !== void 0 ? _k : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateStackResult.fromDict(data);
@@ -224,7 +227,7 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2DeployRestClient.prototype.changeSet = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
         var url = (((_a = Gs2DeployRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stack/{stackName}')
             .replace('{service}', 'deploy')
             .replace('{region}', this.session.region)
@@ -238,13 +241,14 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
             'mode': (_e = request.getMode()) !== null && _e !== void 0 ? _e : null,
             'template': (_f = request.getTemplate()) !== null && _f !== void 0 ? _f : null,
             'uploadToken': (_g = request.getUploadToken()) !== null && _g !== void 0 ? _g : null,
+            'parameters': (_j = (_h = request.getParameters()) === null || _h === void 0 ? void 0 : _h.map(function (item) { return item.toDict(); })) !== null && _j !== void 0 ? _j : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.ChangeSetResult.fromDict(data);
         });
     };
     Gs2DeployRestClient.prototype.updateStackFromGitHub = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
         var url = (((_a = Gs2DeployRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/stack/{stackName}/from_git_hub')
             .replace('{service}', 'deploy')
             .replace('{region}', this.session.region)
@@ -257,6 +261,7 @@ var Gs2DeployRestClient = /** @class */ (function (_super) {
             'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
             'description': (_e = request.getDescription()) !== null && _e !== void 0 ? _e : null,
             'checkoutSetting': (_g = (_f = request.getCheckoutSetting()) === null || _f === void 0 ? void 0 : _f.toDict()) !== null && _g !== void 0 ? _g : null,
+            'parameters': (_j = (_h = request.getParameters()) === null || _h === void 0 ? void 0 : _h.map(function (item) { return item.toDict(); })) !== null && _j !== void 0 ? _j : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateStackFromGitHubResult.fromDict(data);

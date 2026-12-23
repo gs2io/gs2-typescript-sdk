@@ -5,4 +5,5 @@ import Output from "./Output";
 import OutputField from "./OutputField";
 import ChangeSet from "./ChangeSet";
 import GitHubCheckoutSetting from "./GitHubCheckoutSetting";
-export { Stack, Resource, Event, Output, OutputField, ChangeSet, GitHubCheckoutSetting, };
+import StackParameter from "./StackParameter";
+export { Stack, Resource, Event, Output, OutputField, ChangeSet, GitHubCheckoutSetting, StackParameter, };

@@ -24,6 +24,7 @@ var UpdateStackFromGitHubRequest = /** @class */ (function () {
         this.stackName = null;
         this.description = null;
         this.checkoutSetting = null;
+        this.parameters = null;
     }
     UpdateStackFromGitHubRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -80,11 +81,26 @@ var UpdateStackFromGitHubRequest = /** @class */ (function () {
         this.checkoutSetting = checkoutSetting;
         return this;
     };
+    UpdateStackFromGitHubRequest.prototype.getParameters = function () {
+        return this.parameters;
+    };
+    UpdateStackFromGitHubRequest.prototype.setParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
+    UpdateStackFromGitHubRequest.prototype.withParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
     UpdateStackFromGitHubRequest.fromDict = function (data) {
         return new UpdateStackFromGitHubRequest()
             .withStackName(data["stackName"])
             .withDescription(data["description"])
-            .withCheckoutSetting(Gs2Deploy.GitHubCheckoutSetting.fromDict(data["checkoutSetting"]));
+            .withCheckoutSetting(Gs2Deploy.GitHubCheckoutSetting.fromDict(data["checkoutSetting"]))
+            .withParameters(data.parameters ?
+            data.parameters.map(function (item) {
+                return Gs2Deploy.StackParameter.fromDict(item);
+            }) : null);
     };
     UpdateStackFromGitHubRequest.prototype.toDict = function () {
         var _a;
@@ -92,6 +108,10 @@ var UpdateStackFromGitHubRequest = /** @class */ (function () {
             "stackName": this.getStackName(),
             "description": this.getDescription(),
             "checkoutSetting": (_a = this.getCheckoutSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "parameters": this.getParameters() ?
+                this.getParameters().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return UpdateStackFromGitHubRequest;

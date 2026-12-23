@@ -21,6 +21,7 @@ var DeleteProgressByUserIdRequest = /** @class */ (function () {
         this.contextStack = null;
         this.namespaceName = null;
         this.userId = null;
+        this.transactionId = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -68,6 +69,17 @@ var DeleteProgressByUserIdRequest = /** @class */ (function () {
         this.userId = userId;
         return this;
     };
+    DeleteProgressByUserIdRequest.prototype.getTransactionId = function () {
+        return this.transactionId;
+    };
+    DeleteProgressByUserIdRequest.prototype.setTransactionId = function (transactionId) {
+        this.transactionId = transactionId;
+        return this;
+    };
+    DeleteProgressByUserIdRequest.prototype.withTransactionId = function (transactionId) {
+        this.transactionId = transactionId;
+        return this;
+    };
     DeleteProgressByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -94,12 +106,14 @@ var DeleteProgressByUserIdRequest = /** @class */ (function () {
         return new DeleteProgressByUserIdRequest()
             .withNamespaceName(data["namespaceName"])
             .withUserId(data["userId"])
+            .withTransactionId(data["transactionId"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     DeleteProgressByUserIdRequest.prototype.toDict = function () {
         return {
             "namespaceName": this.getNamespaceName(),
             "userId": this.getUserId(),
+            "transactionId": this.getTransactionId(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

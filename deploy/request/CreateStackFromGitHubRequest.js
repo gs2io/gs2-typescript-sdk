@@ -24,6 +24,7 @@ var CreateStackFromGitHubRequest = /** @class */ (function () {
         this.name = null;
         this.description = null;
         this.checkoutSetting = null;
+        this.parameters = null;
     }
     CreateStackFromGitHubRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -80,11 +81,26 @@ var CreateStackFromGitHubRequest = /** @class */ (function () {
         this.checkoutSetting = checkoutSetting;
         return this;
     };
+    CreateStackFromGitHubRequest.prototype.getParameters = function () {
+        return this.parameters;
+    };
+    CreateStackFromGitHubRequest.prototype.setParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
+    CreateStackFromGitHubRequest.prototype.withParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
     CreateStackFromGitHubRequest.fromDict = function (data) {
         return new CreateStackFromGitHubRequest()
             .withName(data["name"])
             .withDescription(data["description"])
-            .withCheckoutSetting(Gs2Deploy.GitHubCheckoutSetting.fromDict(data["checkoutSetting"]));
+            .withCheckoutSetting(Gs2Deploy.GitHubCheckoutSetting.fromDict(data["checkoutSetting"]))
+            .withParameters(data.parameters ?
+            data.parameters.map(function (item) {
+                return Gs2Deploy.StackParameter.fromDict(item);
+            }) : null);
     };
     CreateStackFromGitHubRequest.prototype.toDict = function () {
         var _a;
@@ -92,6 +108,10 @@ var CreateStackFromGitHubRequest = /** @class */ (function () {
             "name": this.getName(),
             "description": this.getDescription(),
             "checkoutSetting": (_a = this.getCheckoutSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
+            "parameters": this.getParameters() ?
+                this.getParameters().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return CreateStackFromGitHubRequest;

@@ -15,6 +15,8 @@ express or implied. See the License for the specific language governing
 permissions and limitations under the License.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
+var tslib_1 = require("tslib");
+var Gs2Deploy = tslib_1.__importStar(require("../model"));
 var UpdateStackRequest = /** @class */ (function () {
     function UpdateStackRequest() {
         this.requestId = null;
@@ -24,6 +26,7 @@ var UpdateStackRequest = /** @class */ (function () {
         this.mode = null;
         this.template = null;
         this.uploadToken = null;
+        this.parameters = null;
     }
     UpdateStackRequest.prototype.getRequestId = function () {
         return this.requestId;
@@ -102,13 +105,28 @@ var UpdateStackRequest = /** @class */ (function () {
         this.uploadToken = uploadToken;
         return this;
     };
+    UpdateStackRequest.prototype.getParameters = function () {
+        return this.parameters;
+    };
+    UpdateStackRequest.prototype.setParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
+    UpdateStackRequest.prototype.withParameters = function (parameters) {
+        this.parameters = parameters;
+        return this;
+    };
     UpdateStackRequest.fromDict = function (data) {
         return new UpdateStackRequest()
             .withStackName(data["stackName"])
             .withDescription(data["description"])
             .withMode(data["mode"])
             .withTemplate(data["template"])
-            .withUploadToken(data["uploadToken"]);
+            .withUploadToken(data["uploadToken"])
+            .withParameters(data.parameters ?
+            data.parameters.map(function (item) {
+                return Gs2Deploy.StackParameter.fromDict(item);
+            }) : null);
     };
     UpdateStackRequest.prototype.toDict = function () {
         return {
@@ -117,6 +135,10 @@ var UpdateStackRequest = /** @class */ (function () {
             "mode": this.getMode(),
             "template": this.getTemplate(),
             "uploadToken": this.getUploadToken(),
+            "parameters": this.getParameters() ?
+                this.getParameters().map(function (item) {
+                    return item.toDict();
+                }) : null,
         };
     };
     return UpdateStackRequest;
