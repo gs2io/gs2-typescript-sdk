@@ -1,6 +1,6 @@
 {
   "name": "gs2",
-  "version": "1.4.177",
+  "version": "1.4.178",
   "scripts": {
     "build": "tsc",
     "prepublishOnly": "npm run build"

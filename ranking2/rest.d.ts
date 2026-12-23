@@ -19,6 +19,10 @@ export default class Gs2Ranking2RestClient extends AbstractGs2RestClient {
     prepareImportUserDataByUserId(request: Request.PrepareImportUserDataByUserIdRequest): Promise<Result.PrepareImportUserDataByUserIdResult>;
     importUserDataByUserId(request: Request.ImportUserDataByUserIdRequest): Promise<Result.ImportUserDataByUserIdResult>;
     checkImportUserDataByUserId(request: Request.CheckImportUserDataByUserIdRequest): Promise<Result.CheckImportUserDataByUserIdResult>;
+    describeIgnoreUsers(request: Request.DescribeIgnoreUsersRequest): Promise<Result.DescribeIgnoreUsersResult>;
+    getIgnoreUser(request: Request.GetIgnoreUserRequest): Promise<Result.GetIgnoreUserResult>;
+    addIgnoreUser(request: Request.AddIgnoreUserRequest): Promise<Result.AddIgnoreUserResult>;
+    deleteIgnoreUser(request: Request.DeleteIgnoreUserRequest): Promise<Result.DeleteIgnoreUserResult>;
     describeGlobalRankingModels(request: Request.DescribeGlobalRankingModelsRequest): Promise<Result.DescribeGlobalRankingModelsResult>;
     getGlobalRankingModel(request: Request.GetGlobalRankingModelRequest): Promise<Result.GetGlobalRankingModelResult>;
     describeGlobalRankingModelMasters(request: Request.DescribeGlobalRankingModelMastersRequest): Promise<Result.DescribeGlobalRankingModelMastersResult>;

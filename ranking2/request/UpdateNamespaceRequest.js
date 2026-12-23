@@ -25,6 +25,9 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.description = null;
         this.transactionSetting = null;
         this.transactionSettingV2 = null;
+        this.putGlobalRankingScoreScript = null;
+        this.putClusterRankingScoreScript = null;
+        this.putSubscribeRankingScoreScript = null;
         this.logSetting = null;
     }
     UpdateNamespaceRequest.prototype.getRequestId = function () {
@@ -96,6 +99,39 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.transactionSettingV2 = transactionSettingV2;
         return this;
     };
+    UpdateNamespaceRequest.prototype.getPutGlobalRankingScoreScript = function () {
+        return this.putGlobalRankingScoreScript;
+    };
+    UpdateNamespaceRequest.prototype.setPutGlobalRankingScoreScript = function (putGlobalRankingScoreScript) {
+        this.putGlobalRankingScoreScript = putGlobalRankingScoreScript;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withPutGlobalRankingScoreScript = function (putGlobalRankingScoreScript) {
+        this.putGlobalRankingScoreScript = putGlobalRankingScoreScript;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.getPutClusterRankingScoreScript = function () {
+        return this.putClusterRankingScoreScript;
+    };
+    UpdateNamespaceRequest.prototype.setPutClusterRankingScoreScript = function (putClusterRankingScoreScript) {
+        this.putClusterRankingScoreScript = putClusterRankingScoreScript;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withPutClusterRankingScoreScript = function (putClusterRankingScoreScript) {
+        this.putClusterRankingScoreScript = putClusterRankingScoreScript;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.getPutSubscribeRankingScoreScript = function () {
+        return this.putSubscribeRankingScoreScript;
+    };
+    UpdateNamespaceRequest.prototype.setPutSubscribeRankingScoreScript = function (putSubscribeRankingScoreScript) {
+        this.putSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withPutSubscribeRankingScoreScript = function (putSubscribeRankingScoreScript) {
+        this.putSubscribeRankingScoreScript = putSubscribeRankingScoreScript;
+        return this;
+    };
     UpdateNamespaceRequest.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -113,16 +149,22 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             .withDescription(data["description"])
             .withTransactionSetting(Gs2Ranking2.TransactionSetting.fromDict(data["transactionSetting"]))
             .withTransactionSettingV2(Gs2Ranking2.TransactionSettingV2.fromDict(data["transactionSettingV2"]))
+            .withPutGlobalRankingScoreScript(Gs2Ranking2.ScriptSetting.fromDict(data["putGlobalRankingScoreScript"]))
+            .withPutClusterRankingScoreScript(Gs2Ranking2.ScriptSetting.fromDict(data["putClusterRankingScoreScript"]))
+            .withPutSubscribeRankingScoreScript(Gs2Ranking2.ScriptSetting.fromDict(data["putSubscribeRankingScoreScript"]))
             .withLogSetting(Gs2Ranking2.LogSetting.fromDict(data["logSetting"]));
     };
     UpdateNamespaceRequest.prototype.toDict = function () {
-        var _a, _b, _c;
+        var _a, _b, _c, _d, _e, _f;
         return {
             "namespaceName": this.getNamespaceName(),
             "description": this.getDescription(),
             "transactionSetting": (_a = this.getTransactionSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "transactionSettingV2": (_b = this.getTransactionSettingV2()) === null || _b === void 0 ? void 0 : _b.toDict(),
-            "logSetting": (_c = this.getLogSetting()) === null || _c === void 0 ? void 0 : _c.toDict(),
+            "putGlobalRankingScoreScript": (_c = this.getPutGlobalRankingScoreScript()) === null || _c === void 0 ? void 0 : _c.toDict(),
+            "putClusterRankingScoreScript": (_d = this.getPutClusterRankingScoreScript()) === null || _d === void 0 ? void 0 : _d.toDict(),
+            "putSubscribeRankingScoreScript": (_e = this.getPutSubscribeRankingScoreScript()) === null || _e === void 0 ? void 0 : _e.toDict(),
+            "logSetting": (_f = this.getLogSetting()) === null || _f === void 0 ? void 0 : _f.toDict(),
         };
     };
     return UpdateNamespaceRequest;
