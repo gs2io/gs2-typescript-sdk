@@ -44,7 +44,7 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2AccountRestClient.prototype.createNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9;
         var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/')
             .replace('{service}', 'account')
             .replace('{region}', this.session.region);
@@ -70,7 +70,8 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
             'requestDeletionScript': (_1 = (_0 = request.getRequestDeletionScript()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
             'cancelDeletionScript': (_3 = (_2 = request.getCancelDeletionScript()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
             'executeDeletionScript': (_5 = (_4 = request.getExecuteDeletionScript()) === null || _4 === void 0 ? void 0 : _4.toDict()) !== null && _5 !== void 0 ? _5 : null,
-            'logSetting': (_7 = (_6 = request.getLogSetting()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
+            'revocationSetting': (_7 = (_6 = request.getRevocationSetting()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
+            'logSetting': (_9 = (_8 = request.getLogSetting()) === null || _8 === void 0 ? void 0 : _8.toDict()) !== null && _9 !== void 0 ? _9 : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateNamespaceResult.fromDict(data);
@@ -111,7 +112,7 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2AccountRestClient.prototype.updateNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3, _4, _5, _6, _7, _8, _9;
         var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}')
             .replace('{service}', 'account')
             .replace('{region}', this.session.region)
@@ -136,7 +137,8 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
             'requestDeletionScript': (_1 = (_0 = request.getRequestDeletionScript()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
             'cancelDeletionScript': (_3 = (_2 = request.getCancelDeletionScript()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
             'executeDeletionScript': (_5 = (_4 = request.getExecuteDeletionScript()) === null || _4 === void 0 ? void 0 : _4.toDict()) !== null && _5 !== void 0 ? _5 : null,
-            'logSetting': (_7 = (_6 = request.getLogSetting()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
+            'revocationSetting': (_7 = (_6 = request.getRevocationSetting()) === null || _6 === void 0 ? void 0 : _6.toDict()) !== null && _7 !== void 0 ? _7 : null,
+            'logSetting': (_9 = (_8 = request.getLogSetting()) === null || _8 === void 0 ? void 0 : _8.toDict()) !== null && _9 !== void 0 ? _9 : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateNamespaceResult.fromDict(data);
@@ -660,6 +662,29 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
             return Result.CancelDeletionByUserIdResult.fromDict(data);
         });
     };
+    Gs2AccountRestClient.prototype.executeDeletion = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/account/me/deletion/execute')
+            .replace('{service}', 'account')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getAccessToken()) {
+            headers['X-GS2-ACCESS-TOKEN'] = (_d = request.getAccessToken()) !== null && _d !== void 0 ? _d : null;
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_e = request.getDuplicationAvoider()) !== null && _e !== void 0 ? _e : null;
+        }
+        var body = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.ExecuteDeletionResult.fromDict(data);
+        });
+    };
     Gs2AccountRestClient.prototype.executeDeletionByUserId = function (request) {
         var _a, _b, _c, _d, _e, _f, _g, _h;
         var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/account/{userId}/deletion/execute')
@@ -826,7 +851,7 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2AccountRestClient.prototype.createTakeOverOpenIdConnect = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
         var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/account/me/takeover/openIdConnect')
             .replace('{service}', 'account')
             .replace('{region}', this.session.region)
@@ -845,13 +870,14 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
             'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
             'type': (_g = request.getType()) !== null && _g !== void 0 ? _g : null,
             'idToken': (_h = request.getIdToken()) !== null && _h !== void 0 ? _h : null,
+            'authorizationCode': (_j = request.getAuthorizationCode()) !== null && _j !== void 0 ? _j : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateTakeOverOpenIdConnectResult.fromDict(data);
         });
     };
     Gs2AccountRestClient.prototype.createTakeOverOpenIdConnectAndByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
         var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/account/{userId}/takeover/openIdConnect')
             .replace('{service}', 'account')
             .replace('{region}', this.session.region)
@@ -871,6 +897,7 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
             'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
             'type': (_j = request.getType()) !== null && _j !== void 0 ? _j : null,
             'idToken': (_k = request.getIdToken()) !== null && _k !== void 0 ? _k : null,
+            'authorizationCode': (_l = request.getAuthorizationCode()) !== null && _l !== void 0 ? _l : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateTakeOverOpenIdConnectAndByUserIdResult.fromDict(data);
@@ -970,6 +997,59 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateTakeOverByUserIdResult.fromDict(data);
+        });
+    };
+    Gs2AccountRestClient.prototype.updateTakeOverOpenIdConnect = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/account/me/takeover/type/{type}/openIdConnect')
+            .replace('{service}', 'account')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{type}', String((_d = request.getType()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getType()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getAccessToken()) {
+            headers['X-GS2-ACCESS-TOKEN'] = (_f = request.getAccessToken()) !== null && _f !== void 0 ? _f : null;
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_g = request.getDuplicationAvoider()) !== null && _g !== void 0 ? _g : null;
+        }
+        var body = {
+            'contextStack': (_h = request.getContextStack()) !== null && _h !== void 0 ? _h : null,
+            'idToken': (_j = request.getIdToken()) !== null && _j !== void 0 ? _j : null,
+            'authorizationCode': (_k = request.getAuthorizationCode()) !== null && _k !== void 0 ? _k : null,
+        };
+        return this.request('PUT', url, headers, undefined, body).then(function (data) {
+            return Result.UpdateTakeOverOpenIdConnectResult.fromDict(data);
+        });
+    };
+    Gs2AccountRestClient.prototype.updateTakeOverOpenIdConnectByUserId = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m;
+        var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/account/{userId}/takeover/type/{type}/openIdConnect')
+            .replace('{service}', 'account')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'))
+            .replace('{type}', String((_f = request.getType()) !== null && _f !== void 0 ? _f : 'null') === "" ? "null" : String((_g = request.getType()) !== null && _g !== void 0 ? _g : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getDuplicationAvoider()) {
+            headers['X-GS2-DUPLICATION-AVOIDER'] = (_h = request.getDuplicationAvoider()) !== null && _h !== void 0 ? _h : null;
+        }
+        if (request.getTimeOffsetToken()) {
+            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_j = request.getTimeOffsetToken()) !== null && _j !== void 0 ? _j : null;
+        }
+        var body = {
+            'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
+            'idToken': (_l = request.getIdToken()) !== null && _l !== void 0 ? _l : null,
+            'authorizationCode': (_m = request.getAuthorizationCode()) !== null && _m !== void 0 ? _m : null,
+        };
+        return this.request('PUT', url, headers, undefined, body).then(function (data) {
+            return Result.UpdateTakeOverOpenIdConnectByUserIdResult.fromDict(data);
         });
     };
     Gs2AccountRestClient.prototype.deleteTakeOver = function (request) {
@@ -1425,6 +1505,66 @@ var Gs2AccountRestClient = /** @class */ (function (_super) {
         };
         return this.request('DELETE', url, headers, params, undefined).then(function (data) {
             return Result.DeleteDataOwnerByUserIdResult.fromDict(data);
+        });
+    };
+    Gs2AccountRestClient.prototype.describeRevocationResults = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/revocation/result')
+            .replace('{service}', 'account')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+            'pageToken': String((_e = request.getPageToken()) !== null && _e !== void 0 ? _e : null),
+            'limit': String((_f = request.getLimit()) !== null && _f !== void 0 ? _f : null),
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.DescribeRevocationResultsResult.fromDict(data);
+        });
+    };
+    Gs2AccountRestClient.prototype.describeRevocationResultsByUserId = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j;
+        var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/account/{userId}/revocation/result')
+            .replace('{service}', 'account')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{userId}', String((_d = request.getUserId()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getUserId()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        if (request.getTimeOffsetToken()) {
+            headers['X-GS2-TIME-OFFSET-TOKEN'] = (_f = request.getTimeOffsetToken()) !== null && _f !== void 0 ? _f : null;
+        }
+        var params = {
+            'contextStack': (_g = request.getContextStack()) !== null && _g !== void 0 ? _g : null,
+            'pageToken': String((_h = request.getPageToken()) !== null && _h !== void 0 ? _h : null),
+            'limit': String((_j = request.getLimit()) !== null && _j !== void 0 ? _j : null),
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.DescribeRevocationResultsByUserIdResult.fromDict(data);
+        });
+    };
+    Gs2AccountRestClient.prototype.getRevocationResult = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2AccountRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/revocation/result/{scheduleKey}')
+            .replace('{service}', 'account')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'))
+            .replace('{scheduleKey}', String((_d = request.getScheduleKey()) !== null && _d !== void 0 ? _d : 'null') === "" ? "null" : String((_e = request.getScheduleKey()) !== null && _e !== void 0 ? _e : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_f = request.getContextStack()) !== null && _f !== void 0 ? _f : null,
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.GetRevocationResultResult.fromDict(data);
         });
     };
     Gs2AccountRestClient.prototype.describeTakeOverTypeModels = function (request) {

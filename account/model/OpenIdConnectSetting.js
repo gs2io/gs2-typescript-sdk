@@ -21,6 +21,7 @@ var OpenIdConnectSetting = /** @class */ (function () {
     function OpenIdConnectSetting() {
         this.configurationPath = null;
         this.clientId = null;
+        this.allowedClientIds = null;
         this.clientSecret = null;
         this.appleTeamId = null;
         this.appleKeyId = null;
@@ -49,6 +50,17 @@ var OpenIdConnectSetting = /** @class */ (function () {
     };
     OpenIdConnectSetting.prototype.withClientId = function (clientId) {
         this.clientId = clientId;
+        return this;
+    };
+    OpenIdConnectSetting.prototype.getAllowedClientIds = function () {
+        return this.allowedClientIds;
+    };
+    OpenIdConnectSetting.prototype.setAllowedClientIds = function (allowedClientIds) {
+        this.allowedClientIds = allowedClientIds;
+        return this;
+    };
+    OpenIdConnectSetting.prototype.withAllowedClientIds = function (allowedClientIds) {
+        this.allowedClientIds = allowedClientIds;
         return this;
     };
     OpenIdConnectSetting.prototype.getClientSecret = function () {
@@ -135,6 +147,10 @@ var OpenIdConnectSetting = /** @class */ (function () {
         return new OpenIdConnectSetting()
             .withConfigurationPath(data["configurationPath"])
             .withClientId(data["clientId"])
+            .withAllowedClientIds(data.allowedClientIds ?
+            data.allowedClientIds.map(function (item) {
+                return item;
+            }) : null)
             .withClientSecret(data["clientSecret"])
             .withAppleTeamId(data["appleTeamId"])
             .withAppleKeyId(data["appleKeyId"])
@@ -153,6 +169,10 @@ var OpenIdConnectSetting = /** @class */ (function () {
         return {
             "configurationPath": this.getConfigurationPath(),
             "clientId": this.getClientId(),
+            "allowedClientIds": this.getAllowedClientIds() ?
+                this.getAllowedClientIds().map(function (item) {
+                    return item;
+                }) : null,
             "clientSecret": this.getClientSecret(),
             "appleTeamId": this.getAppleTeamId(),
             "appleKeyId": this.getAppleKeyId(),

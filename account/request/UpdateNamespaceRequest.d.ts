@@ -18,6 +18,7 @@ export default class UpdateNamespaceRequest implements IRequest {
     private requestDeletionScript;
     private cancelDeletionScript;
     private executeDeletionScript;
+    private revocationSetting;
     private logSetting;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -73,6 +74,9 @@ export default class UpdateNamespaceRequest implements IRequest {
     getExecuteDeletionScript(): Gs2Account.ScriptSetting | null;
     setExecuteDeletionScript(executeDeletionScript: Gs2Account.ScriptSetting | null): this;
     withExecuteDeletionScript(executeDeletionScript: Gs2Account.ScriptSetting | null): this;
+    getRevocationSetting(): Gs2Account.RevocationSetting | null;
+    setRevocationSetting(revocationSetting: Gs2Account.RevocationSetting | null): this;
+    withRevocationSetting(revocationSetting: Gs2Account.RevocationSetting | null): this;
     getLogSetting(): Gs2Account.LogSetting | null;
     setLogSetting(logSetting: Gs2Account.LogSetting | null): this;
     withLogSetting(logSetting: Gs2Account.LogSetting | null): this;

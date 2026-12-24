@@ -6,6 +6,7 @@ export default class CreateTakeOverOpenIdConnectRequest implements IRequest {
     private accessToken;
     private type;
     private idToken;
+    private authorizationCode;
     private duplicationAvoider;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -25,6 +26,9 @@ export default class CreateTakeOverOpenIdConnectRequest implements IRequest {
     getIdToken(): string | null;
     setIdToken(idToken: string | null): this;
     withIdToken(idToken: string | null): this;
+    getAuthorizationCode(): string | null;
+    setAuthorizationCode(authorizationCode: string | null): this;
+    withAuthorizationCode(authorizationCode: string | null): this;
     getDuplicationAvoider(): string | null;
     setDuplicationAvoider(duplicationAvoider: string | null): this;
     withDuplicationAvoider(duplicationAvoider: string | null): this;

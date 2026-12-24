@@ -34,6 +34,7 @@ export default class Gs2AccountRestClient extends AbstractGs2RestClient {
     requestDeletionByUserId(request: Request.RequestDeletionByUserIdRequest): Promise<Result.RequestDeletionByUserIdResult>;
     cancelDeletion(request: Request.CancelDeletionRequest): Promise<Result.CancelDeletionResult>;
     cancelDeletionByUserId(request: Request.CancelDeletionByUserIdRequest): Promise<Result.CancelDeletionByUserIdResult>;
+    executeDeletion(request: Request.ExecuteDeletionRequest): Promise<Result.ExecuteDeletionResult>;
     executeDeletionByUserId(request: Request.ExecuteDeletionByUserIdRequest): Promise<Result.ExecuteDeletionByUserIdResult>;
     describeTakeOvers(request: Request.DescribeTakeOversRequest): Promise<Result.DescribeTakeOversResult>;
     describeTakeOversByUserId(request: Request.DescribeTakeOversByUserIdRequest): Promise<Result.DescribeTakeOversByUserIdResult>;
@@ -47,6 +48,8 @@ export default class Gs2AccountRestClient extends AbstractGs2RestClient {
     getTakeOverByUserId(request: Request.GetTakeOverByUserIdRequest): Promise<Result.GetTakeOverByUserIdResult>;
     updateTakeOver(request: Request.UpdateTakeOverRequest): Promise<Result.UpdateTakeOverResult>;
     updateTakeOverByUserId(request: Request.UpdateTakeOverByUserIdRequest): Promise<Result.UpdateTakeOverByUserIdResult>;
+    updateTakeOverOpenIdConnect(request: Request.UpdateTakeOverOpenIdConnectRequest): Promise<Result.UpdateTakeOverOpenIdConnectResult>;
+    updateTakeOverOpenIdConnectByUserId(request: Request.UpdateTakeOverOpenIdConnectByUserIdRequest): Promise<Result.UpdateTakeOverOpenIdConnectByUserIdResult>;
     deleteTakeOver(request: Request.DeleteTakeOverRequest): Promise<Result.DeleteTakeOverResult>;
     deleteTakeOverByUserIdentifier(request: Request.DeleteTakeOverByUserIdentifierRequest): Promise<Result.DeleteTakeOverByUserIdentifierResult>;
     deleteTakeOverByUserId(request: Request.DeleteTakeOverByUserIdRequest): Promise<Result.DeleteTakeOverByUserIdResult>;
@@ -67,6 +70,9 @@ export default class Gs2AccountRestClient extends AbstractGs2RestClient {
     getDataOwnerByUserId(request: Request.GetDataOwnerByUserIdRequest): Promise<Result.GetDataOwnerByUserIdResult>;
     updateDataOwnerByUserId(request: Request.UpdateDataOwnerByUserIdRequest): Promise<Result.UpdateDataOwnerByUserIdResult>;
     deleteDataOwnerByUserId(request: Request.DeleteDataOwnerByUserIdRequest): Promise<Result.DeleteDataOwnerByUserIdResult>;
+    describeRevocationResults(request: Request.DescribeRevocationResultsRequest): Promise<Result.DescribeRevocationResultsResult>;
+    describeRevocationResultsByUserId(request: Request.DescribeRevocationResultsByUserIdRequest): Promise<Result.DescribeRevocationResultsByUserIdResult>;
+    getRevocationResult(request: Request.GetRevocationResultRequest): Promise<Result.GetRevocationResultResult>;
     describeTakeOverTypeModels(request: Request.DescribeTakeOverTypeModelsRequest): Promise<Result.DescribeTakeOverTypeModelsResult>;
     getTakeOverTypeModel(request: Request.GetTakeOverTypeModelRequest): Promise<Result.GetTakeOverTypeModelResult>;
     describeTakeOverTypeModelMasters(request: Request.DescribeTakeOverTypeModelMastersRequest): Promise<Result.DescribeTakeOverTypeModelMastersResult>;

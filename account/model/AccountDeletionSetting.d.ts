@@ -3,6 +3,7 @@ export default class AccountDeletionSetting implements IModel {
     private gracePeriodMinutes;
     private loginDuringGracePeriod;
     private cleanUserDataScope;
+    private allowImmediateDeletion;
     getGracePeriodMinutes(): number | null;
     setGracePeriodMinutes(gracePeriodMinutes: number | null): this;
     withGracePeriodMinutes(gracePeriodMinutes: number | null): this;
@@ -12,6 +13,9 @@ export default class AccountDeletionSetting implements IModel {
     getCleanUserDataScope(): string | null;
     setCleanUserDataScope(cleanUserDataScope: string | null): this;
     withCleanUserDataScope(cleanUserDataScope: string | null): this;
+    getAllowImmediateDeletion(): boolean | null;
+    setAllowImmediateDeletion(allowImmediateDeletion: boolean | null): this;
+    withAllowImmediateDeletion(allowImmediateDeletion: boolean | null): this;
     static fromDict(data: {
         [key: string]: any;
     }): AccountDeletionSetting | null;

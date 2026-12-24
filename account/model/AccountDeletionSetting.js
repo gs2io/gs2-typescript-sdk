@@ -20,6 +20,7 @@ var AccountDeletionSetting = /** @class */ (function () {
         this.gracePeriodMinutes = null;
         this.loginDuringGracePeriod = null;
         this.cleanUserDataScope = null;
+        this.allowImmediateDeletion = null;
     }
     AccountDeletionSetting.prototype.getGracePeriodMinutes = function () {
         return this.gracePeriodMinutes;
@@ -54,6 +55,17 @@ var AccountDeletionSetting = /** @class */ (function () {
         this.cleanUserDataScope = cleanUserDataScope;
         return this;
     };
+    AccountDeletionSetting.prototype.getAllowImmediateDeletion = function () {
+        return this.allowImmediateDeletion;
+    };
+    AccountDeletionSetting.prototype.setAllowImmediateDeletion = function (allowImmediateDeletion) {
+        this.allowImmediateDeletion = allowImmediateDeletion;
+        return this;
+    };
+    AccountDeletionSetting.prototype.withAllowImmediateDeletion = function (allowImmediateDeletion) {
+        this.allowImmediateDeletion = allowImmediateDeletion;
+        return this;
+    };
     AccountDeletionSetting.fromDict = function (data) {
         if (data == undefined || data == null) {
             return null;
@@ -61,13 +73,15 @@ var AccountDeletionSetting = /** @class */ (function () {
         return new AccountDeletionSetting()
             .withGracePeriodMinutes(data["gracePeriodMinutes"])
             .withLoginDuringGracePeriod(data["loginDuringGracePeriod"])
-            .withCleanUserDataScope(data["cleanUserDataScope"]);
+            .withCleanUserDataScope(data["cleanUserDataScope"])
+            .withAllowImmediateDeletion(data["allowImmediateDeletion"]);
     };
     AccountDeletionSetting.prototype.toDict = function () {
         return {
             "gracePeriodMinutes": this.getGracePeriodMinutes(),
             "loginDuringGracePeriod": this.getLoginDuringGracePeriod(),
             "cleanUserDataScope": this.getCleanUserDataScope(),
+            "allowImmediateDeletion": this.getAllowImmediateDeletion(),
         };
     };
     return AccountDeletionSetting;

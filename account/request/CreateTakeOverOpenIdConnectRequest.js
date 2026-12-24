@@ -23,6 +23,7 @@ var CreateTakeOverOpenIdConnectRequest = /** @class */ (function () {
         this.accessToken = null;
         this.type = null;
         this.idToken = null;
+        this.authorizationCode = null;
         this.duplicationAvoider = null;
     }
     CreateTakeOverOpenIdConnectRequest.prototype.getRequestId = function () {
@@ -91,6 +92,17 @@ var CreateTakeOverOpenIdConnectRequest = /** @class */ (function () {
         this.idToken = idToken;
         return this;
     };
+    CreateTakeOverOpenIdConnectRequest.prototype.getAuthorizationCode = function () {
+        return this.authorizationCode;
+    };
+    CreateTakeOverOpenIdConnectRequest.prototype.setAuthorizationCode = function (authorizationCode) {
+        this.authorizationCode = authorizationCode;
+        return this;
+    };
+    CreateTakeOverOpenIdConnectRequest.prototype.withAuthorizationCode = function (authorizationCode) {
+        this.authorizationCode = authorizationCode;
+        return this;
+    };
     CreateTakeOverOpenIdConnectRequest.prototype.getDuplicationAvoider = function () {
         return this.duplicationAvoider;
     };
@@ -107,7 +119,8 @@ var CreateTakeOverOpenIdConnectRequest = /** @class */ (function () {
             .withNamespaceName(data["namespaceName"])
             .withAccessToken(data["accessToken"])
             .withType(data["type"])
-            .withIdToken(data["idToken"]);
+            .withIdToken(data["idToken"])
+            .withAuthorizationCode(data["authorizationCode"]);
     };
     CreateTakeOverOpenIdConnectRequest.prototype.toDict = function () {
         return {
@@ -115,6 +128,7 @@ var CreateTakeOverOpenIdConnectRequest = /** @class */ (function () {
             "accessToken": this.getAccessToken(),
             "type": this.getType(),
             "idToken": this.getIdToken(),
+            "authorizationCode": this.getAuthorizationCode(),
         };
     };
     return CreateTakeOverOpenIdConnectRequest;

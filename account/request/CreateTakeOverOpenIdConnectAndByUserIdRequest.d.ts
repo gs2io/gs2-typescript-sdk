@@ -6,6 +6,7 @@ export default class CreateTakeOverOpenIdConnectAndByUserIdRequest implements IR
     private userId;
     private type;
     private idToken;
+    private authorizationCode;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -26,6 +27,9 @@ export default class CreateTakeOverOpenIdConnectAndByUserIdRequest implements IR
     getIdToken(): string | null;
     setIdToken(idToken: string | null): this;
     withIdToken(idToken: string | null): this;
+    getAuthorizationCode(): string | null;
+    setAuthorizationCode(authorizationCode: string | null): this;
+    withAuthorizationCode(authorizationCode: string | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

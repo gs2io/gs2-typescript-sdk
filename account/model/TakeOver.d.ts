@@ -5,6 +5,7 @@ export default class TakeOver implements IModel {
     private type;
     private userIdentifier;
     private password;
+    private revocable;
     private createdAt;
     private expiresAt;
     private failedAttempts;
@@ -31,6 +32,9 @@ export default class TakeOver implements IModel {
     getPassword(): string | null;
     setPassword(password: string | null): this;
     withPassword(password: string | null): this;
+    getRevocable(): boolean | null;
+    setRevocable(revocable: boolean | null): this;
+    withRevocable(revocable: boolean | null): this;
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;

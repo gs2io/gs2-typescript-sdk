@@ -23,6 +23,7 @@ var CreateTakeOverOpenIdConnectAndByUserIdRequest = /** @class */ (function () {
         this.userId = null;
         this.type = null;
         this.idToken = null;
+        this.authorizationCode = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -92,6 +93,17 @@ var CreateTakeOverOpenIdConnectAndByUserIdRequest = /** @class */ (function () {
         this.idToken = idToken;
         return this;
     };
+    CreateTakeOverOpenIdConnectAndByUserIdRequest.prototype.getAuthorizationCode = function () {
+        return this.authorizationCode;
+    };
+    CreateTakeOverOpenIdConnectAndByUserIdRequest.prototype.setAuthorizationCode = function (authorizationCode) {
+        this.authorizationCode = authorizationCode;
+        return this;
+    };
+    CreateTakeOverOpenIdConnectAndByUserIdRequest.prototype.withAuthorizationCode = function (authorizationCode) {
+        this.authorizationCode = authorizationCode;
+        return this;
+    };
     CreateTakeOverOpenIdConnectAndByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -120,6 +132,7 @@ var CreateTakeOverOpenIdConnectAndByUserIdRequest = /** @class */ (function () {
             .withUserId(data["userId"])
             .withType(data["type"])
             .withIdToken(data["idToken"])
+            .withAuthorizationCode(data["authorizationCode"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     CreateTakeOverOpenIdConnectAndByUserIdRequest.prototype.toDict = function () {
@@ -128,6 +141,7 @@ var CreateTakeOverOpenIdConnectAndByUserIdRequest = /** @class */ (function () {
             "userId": this.getUserId(),
             "type": this.getType(),
             "idToken": this.getIdToken(),
+            "authorizationCode": this.getAuthorizationCode(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };

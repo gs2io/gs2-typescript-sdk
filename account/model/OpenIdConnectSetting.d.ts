@@ -3,6 +3,7 @@ import * as Gs2Account from '../../account/model';
 export default class OpenIdConnectSetting implements IModel {
     private configurationPath;
     private clientId;
+    private allowedClientIds;
     private clientSecret;
     private appleTeamId;
     private appleKeyId;
@@ -16,6 +17,9 @@ export default class OpenIdConnectSetting implements IModel {
     getClientId(): string | null;
     setClientId(clientId: string | null): this;
     withClientId(clientId: string | null): this;
+    getAllowedClientIds(): string[] | null;
+    setAllowedClientIds(allowedClientIds: string[] | null): this;
+    withAllowedClientIds(allowedClientIds: string[] | null): this;
     getClientSecret(): string | null;
     setClientSecret(clientSecret: string | null): this;
     withClientSecret(clientSecret: string | null): this;

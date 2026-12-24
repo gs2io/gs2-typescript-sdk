@@ -5,6 +5,7 @@ export default class MarkResetByUserIdRequest implements IRequest {
     private namespaceName;
     private userId;
     private propertyId;
+    private expectedRevision;
     private timeOffsetToken;
     private duplicationAvoider;
     getRequestId(): string | null;
@@ -22,6 +23,9 @@ export default class MarkResetByUserIdRequest implements IRequest {
     getPropertyId(): string | null;
     setPropertyId(propertyId: string | null): this;
     withPropertyId(propertyId: string | null): this;
+    getExpectedRevision(): number | null;
+    setExpectedRevision(expectedRevision: number | null): this;
+    withExpectedRevision(expectedRevision: number | null): this;
     getTimeOffsetToken(): string | null;
     setTimeOffsetToken(timeOffsetToken: string | null): this;
     withTimeOffsetToken(timeOffsetToken: string | null): this;

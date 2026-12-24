@@ -23,6 +23,7 @@ var TakeOver = /** @class */ (function () {
         this.type = null;
         this.userIdentifier = null;
         this.password = null;
+        this.revocable = null;
         this.createdAt = null;
         this.expiresAt = null;
         this.failedAttempts = null;
@@ -169,6 +170,17 @@ var TakeOver = /** @class */ (function () {
         this.password = password;
         return this;
     };
+    TakeOver.prototype.getRevocable = function () {
+        return this.revocable;
+    };
+    TakeOver.prototype.setRevocable = function (revocable) {
+        this.revocable = revocable;
+        return this;
+    };
+    TakeOver.prototype.withRevocable = function (revocable) {
+        this.revocable = revocable;
+        return this;
+    };
     TakeOver.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -223,6 +235,7 @@ var TakeOver = /** @class */ (function () {
             .withType(data["type"])
             .withUserIdentifier(data["userIdentifier"])
             .withPassword(data["password"])
+            .withRevocable(data["revocable"])
             .withCreatedAt(data["createdAt"])
             .withExpiresAt(data["expiresAt"])
             .withFailedAttempts(data["failedAttempts"])
@@ -235,6 +248,7 @@ var TakeOver = /** @class */ (function () {
             "type": this.getType(),
             "userIdentifier": this.getUserIdentifier(),
             "password": this.getPassword(),
+            "revocable": this.getRevocable(),
             "createdAt": this.getCreatedAt(),
             "expiresAt": this.getExpiresAt(),
             "failedAttempts": this.getFailedAttempts(),

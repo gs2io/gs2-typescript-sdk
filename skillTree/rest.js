@@ -707,7 +707,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2SkillTreeRestClient.prototype.markResetByUserId = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l;
         var url = (((_a = Gs2SkillTreeRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/user/{userId}/status/{propertyId}/reset/mark')
             .replace('{service}', 'skill-tree')
             .replace('{region}', this.session.region)
@@ -726,6 +726,7 @@ var Gs2SkillTreeRestClient = /** @class */ (function (_super) {
         }
         var body = {
             'contextStack': (_k = request.getContextStack()) !== null && _k !== void 0 ? _k : null,
+            'expectedRevision': (_l = request.getExpectedRevision()) !== null && _l !== void 0 ? _l : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.MarkResetByUserIdResult.fromDict(data);

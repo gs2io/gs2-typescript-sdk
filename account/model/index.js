@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.TransactionSettingV2 = exports.TransactionSetting = exports.AccountDeletionSetting = exports.LogSetting = exports.ScriptSetting = exports.GitHubCheckoutSetting = exports.BanStatus = exports.PlatformUser = exports.ScopeValue = exports.IssuedCodeSetting = exports.OpenIdConnectSetting = exports.CurrentModelMaster = exports.TakeOverTypeModelMaster = exports.TakeOverTypeModel = exports.DataOwner = exports.PlatformId = exports.TakeOver = exports.Account = exports.Namespace = void 0;
+exports.TransactionSettingV2 = exports.TransactionSetting = exports.RevocationSetting = exports.AccountDeletionSetting = exports.LogSetting = exports.ScriptSetting = exports.GitHubCheckoutSetting = exports.BanStatus = exports.PlatformUser = exports.ScopeValue = exports.IssuedCodeSetting = exports.OpenIdConnectSetting = exports.CurrentModelMaster = exports.TakeOverTypeModelMaster = exports.TakeOverTypeModel = exports.RevocationResult = exports.DataOwner = exports.PlatformId = exports.TakeOver = exports.Account = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -27,6 +27,8 @@ var PlatformId_1 = tslib_1.__importDefault(require("./PlatformId"));
 exports.PlatformId = PlatformId_1.default;
 var DataOwner_1 = tslib_1.__importDefault(require("./DataOwner"));
 exports.DataOwner = DataOwner_1.default;
+var RevocationResult_1 = tslib_1.__importDefault(require("./RevocationResult"));
+exports.RevocationResult = RevocationResult_1.default;
 var TakeOverTypeModel_1 = tslib_1.__importDefault(require("./TakeOverTypeModel"));
 exports.TakeOverTypeModel = TakeOverTypeModel_1.default;
 var TakeOverTypeModelMaster_1 = tslib_1.__importDefault(require("./TakeOverTypeModelMaster"));
@@ -51,6 +53,8 @@ var LogSetting_1 = tslib_1.__importDefault(require("./LogSetting"));
 exports.LogSetting = LogSetting_1.default;
 var AccountDeletionSetting_1 = tslib_1.__importDefault(require("./AccountDeletionSetting"));
 exports.AccountDeletionSetting = AccountDeletionSetting_1.default;
+var RevocationSetting_1 = tslib_1.__importDefault(require("./RevocationSetting"));
+exports.RevocationSetting = RevocationSetting_1.default;
 var TransactionSetting_1 = tslib_1.__importDefault(require("./TransactionSetting"));
 exports.TransactionSetting = TransactionSetting_1.default;
 var TransactionSettingV2_1 = tslib_1.__importDefault(require("./TransactionSettingV2"));

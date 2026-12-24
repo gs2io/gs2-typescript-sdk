@@ -36,6 +36,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.requestDeletionScript = null;
         this.cancelDeletionScript = null;
         this.executeDeletionScript = null;
+        this.revocationSetting = null;
         this.logSetting = null;
     }
     UpdateNamespaceRequest.prototype.getRequestId = function () {
@@ -228,6 +229,17 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.executeDeletionScript = executeDeletionScript;
         return this;
     };
+    UpdateNamespaceRequest.prototype.getRevocationSetting = function () {
+        return this.revocationSetting;
+    };
+    UpdateNamespaceRequest.prototype.setRevocationSetting = function (revocationSetting) {
+        this.revocationSetting = revocationSetting;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withRevocationSetting = function (revocationSetting) {
+        this.revocationSetting = revocationSetting;
+        return this;
+    };
     UpdateNamespaceRequest.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -256,10 +268,11 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             .withRequestDeletionScript(Gs2Account.ScriptSetting.fromDict(data["requestDeletionScript"]))
             .withCancelDeletionScript(Gs2Account.ScriptSetting.fromDict(data["cancelDeletionScript"]))
             .withExecuteDeletionScript(Gs2Account.ScriptSetting.fromDict(data["executeDeletionScript"]))
+            .withRevocationSetting(Gs2Account.RevocationSetting.fromDict(data["revocationSetting"]))
             .withLogSetting(Gs2Account.LogSetting.fromDict(data["logSetting"]));
     };
     UpdateNamespaceRequest.prototype.toDict = function () {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p;
         return {
             "namespaceName": this.getNamespaceName(),
             "description": this.getDescription(),
@@ -276,7 +289,8 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             "requestDeletionScript": (_k = this.getRequestDeletionScript()) === null || _k === void 0 ? void 0 : _k.toDict(),
             "cancelDeletionScript": (_l = this.getCancelDeletionScript()) === null || _l === void 0 ? void 0 : _l.toDict(),
             "executeDeletionScript": (_m = this.getExecuteDeletionScript()) === null || _m === void 0 ? void 0 : _m.toDict(),
-            "logSetting": (_o = this.getLogSetting()) === null || _o === void 0 ? void 0 : _o.toDict(),
+            "revocationSetting": (_o = this.getRevocationSetting()) === null || _o === void 0 ? void 0 : _o.toDict(),
+            "logSetting": (_p = this.getLogSetting()) === null || _p === void 0 ? void 0 : _p.toDict(),
         };
     };
     return UpdateNamespaceRequest;

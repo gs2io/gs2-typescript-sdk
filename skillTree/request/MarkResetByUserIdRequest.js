@@ -22,6 +22,7 @@ var MarkResetByUserIdRequest = /** @class */ (function () {
         this.namespaceName = null;
         this.userId = null;
         this.propertyId = null;
+        this.expectedRevision = null;
         this.timeOffsetToken = null;
         this.duplicationAvoider = null;
     }
@@ -80,6 +81,17 @@ var MarkResetByUserIdRequest = /** @class */ (function () {
         this.propertyId = propertyId;
         return this;
     };
+    MarkResetByUserIdRequest.prototype.getExpectedRevision = function () {
+        return this.expectedRevision;
+    };
+    MarkResetByUserIdRequest.prototype.setExpectedRevision = function (expectedRevision) {
+        this.expectedRevision = expectedRevision;
+        return this;
+    };
+    MarkResetByUserIdRequest.prototype.withExpectedRevision = function (expectedRevision) {
+        this.expectedRevision = expectedRevision;
+        return this;
+    };
     MarkResetByUserIdRequest.prototype.getTimeOffsetToken = function () {
         return this.timeOffsetToken;
     };
@@ -107,6 +119,7 @@ var MarkResetByUserIdRequest = /** @class */ (function () {
             .withNamespaceName(data["namespaceName"])
             .withUserId(data["userId"])
             .withPropertyId(data["propertyId"])
+            .withExpectedRevision(data["expectedRevision"])
             .withTimeOffsetToken(data["timeOffsetToken"]);
     };
     MarkResetByUserIdRequest.prototype.toDict = function () {
@@ -114,6 +127,7 @@ var MarkResetByUserIdRequest = /** @class */ (function () {
             "namespaceName": this.getNamespaceName(),
             "userId": this.getUserId(),
             "propertyId": this.getPropertyId(),
+            "expectedRevision": this.getExpectedRevision(),
             "timeOffsetToken": this.getTimeOffsetToken(),
         };
     };
