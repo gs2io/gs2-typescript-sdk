@@ -34,6 +34,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.renewScript = null;
         this.unsubscribeScript = null;
         this.takeOverScript = null;
+        this.refundScript = null;
         this.changeSubscriptionStatusNotification = null;
         this.logSetting = null;
     }
@@ -205,6 +206,17 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.takeOverScript = takeOverScript;
         return this;
     };
+    UpdateNamespaceRequest.prototype.getRefundScript = function () {
+        return this.refundScript;
+    };
+    UpdateNamespaceRequest.prototype.setRefundScript = function (refundScript) {
+        this.refundScript = refundScript;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withRefundScript = function (refundScript) {
+        this.refundScript = refundScript;
+        return this;
+    };
     UpdateNamespaceRequest.prototype.getChangeSubscriptionStatusNotification = function () {
         return this.changeSubscriptionStatusNotification;
     };
@@ -242,6 +254,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             .withRenewScript(data["renewScript"])
             .withUnsubscribeScript(data["unsubscribeScript"])
             .withTakeOverScript(Gs2Money2.ScriptSetting.fromDict(data["takeOverScript"]))
+            .withRefundScript(data["refundScript"])
             .withChangeSubscriptionStatusNotification(Gs2Money2.NotificationSetting.fromDict(data["changeSubscriptionStatusNotification"]))
             .withLogSetting(Gs2Money2.LogSetting.fromDict(data["logSetting"]));
     };
@@ -261,6 +274,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
             "renewScript": this.getRenewScript(),
             "unsubscribeScript": this.getUnsubscribeScript(),
             "takeOverScript": (_g = this.getTakeOverScript()) === null || _g === void 0 ? void 0 : _g.toDict(),
+            "refundScript": this.getRefundScript(),
             "changeSubscriptionStatusNotification": (_h = this.getChangeSubscriptionStatusNotification()) === null || _h === void 0 ? void 0 : _h.toDict(),
             "logSetting": (_j = this.getLogSetting()) === null || _j === void 0 ? void 0 : _j.toDict(),
         };

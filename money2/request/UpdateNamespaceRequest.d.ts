@@ -16,6 +16,7 @@ export default class UpdateNamespaceRequest implements IRequest {
     private renewScript;
     private unsubscribeScript;
     private takeOverScript;
+    private refundScript;
     private changeSubscriptionStatusNotification;
     private logSetting;
     getRequestId(): string | null;
@@ -66,6 +67,9 @@ export default class UpdateNamespaceRequest implements IRequest {
     getTakeOverScript(): Gs2Money2.ScriptSetting | null;
     setTakeOverScript(takeOverScript: Gs2Money2.ScriptSetting | null): this;
     withTakeOverScript(takeOverScript: Gs2Money2.ScriptSetting | null): this;
+    getRefundScript(): string | null;
+    setRefundScript(refundScript: string | null): this;
+    withRefundScript(refundScript: string | null): this;
     getChangeSubscriptionStatusNotification(): Gs2Money2.NotificationSetting | null;
     setChangeSubscriptionStatusNotification(changeSubscriptionStatusNotification: Gs2Money2.NotificationSetting | null): this;
     withChangeSubscriptionStatusNotification(changeSubscriptionStatusNotification: Gs2Money2.NotificationSetting | null): this;

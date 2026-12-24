@@ -35,6 +35,7 @@ var Namespace = /** @class */ (function () {
         this.renewScript = null;
         this.unsubscribeScript = null;
         this.takeOverScript = null;
+        this.refundScript = null;
         this.changeSubscriptionStatusNotification = null;
         this.logSetting = null;
         this.createdAt = null;
@@ -257,6 +258,17 @@ var Namespace = /** @class */ (function () {
         this.takeOverScript = takeOverScript;
         return this;
     };
+    Namespace.prototype.getRefundScript = function () {
+        return this.refundScript;
+    };
+    Namespace.prototype.setRefundScript = function (refundScript) {
+        this.refundScript = refundScript;
+        return this;
+    };
+    Namespace.prototype.withRefundScript = function (refundScript) {
+        this.refundScript = refundScript;
+        return this;
+    };
     Namespace.prototype.getChangeSubscriptionStatusNotification = function () {
         return this.changeSubscriptionStatusNotification;
     };
@@ -332,6 +344,7 @@ var Namespace = /** @class */ (function () {
             .withRenewScript(data["renewScript"])
             .withUnsubscribeScript(data["unsubscribeScript"])
             .withTakeOverScript(Gs2Money2.ScriptSetting.fromDict(data["takeOverScript"]))
+            .withRefundScript(data["refundScript"])
             .withChangeSubscriptionStatusNotification(Gs2Money2.NotificationSetting.fromDict(data["changeSubscriptionStatusNotification"]))
             .withLogSetting(Gs2Money2.LogSetting.fromDict(data["logSetting"]))
             .withCreatedAt(data["createdAt"])
@@ -356,6 +369,7 @@ var Namespace = /** @class */ (function () {
             "renewScript": this.getRenewScript(),
             "unsubscribeScript": this.getUnsubscribeScript(),
             "takeOverScript": (_g = this.getTakeOverScript()) === null || _g === void 0 ? void 0 : _g.toDict(),
+            "refundScript": this.getRefundScript(),
             "changeSubscriptionStatusNotification": (_h = this.getChangeSubscriptionStatusNotification()) === null || _h === void 0 ? void 0 : _h.toDict(),
             "logSetting": (_j = this.getLogSetting()) === null || _j === void 0 ? void 0 : _j.toDict(),
             "createdAt": this.getCreatedAt(),

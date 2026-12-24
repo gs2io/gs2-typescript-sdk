@@ -44,7 +44,7 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
         });
     };
     Gs2Money2RestClient.prototype.createNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3;
         var url = (((_a = Gs2Money2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/')
             .replace('{service}', 'money2')
             .replace('{region}', this.session.region);
@@ -68,8 +68,9 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
             'renewScript': (_v = request.getRenewScript()) !== null && _v !== void 0 ? _v : null,
             'unsubscribeScript': (_w = request.getUnsubscribeScript()) !== null && _w !== void 0 ? _w : null,
             'takeOverScript': (_y = (_x = request.getTakeOverScript()) === null || _x === void 0 ? void 0 : _x.toDict()) !== null && _y !== void 0 ? _y : null,
-            'changeSubscriptionStatusNotification': (_0 = (_z = request.getChangeSubscriptionStatusNotification()) === null || _z === void 0 ? void 0 : _z.toDict()) !== null && _0 !== void 0 ? _0 : null,
-            'logSetting': (_2 = (_1 = request.getLogSetting()) === null || _1 === void 0 ? void 0 : _1.toDict()) !== null && _2 !== void 0 ? _2 : null,
+            'refundScript': (_z = request.getRefundScript()) !== null && _z !== void 0 ? _z : null,
+            'changeSubscriptionStatusNotification': (_1 = (_0 = request.getChangeSubscriptionStatusNotification()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
+            'logSetting': (_3 = (_2 = request.getLogSetting()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateNamespaceResult.fromDict(data);
@@ -110,7 +111,7 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
         });
     };
     Gs2Money2RestClient.prototype.updateNamespace = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v, _w, _x, _y, _z, _0, _1, _2, _3;
         var url = (((_a = Gs2Money2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}')
             .replace('{service}', 'money2')
             .replace('{region}', this.session.region)
@@ -133,8 +134,9 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
             'renewScript': (_v = request.getRenewScript()) !== null && _v !== void 0 ? _v : null,
             'unsubscribeScript': (_w = request.getUnsubscribeScript()) !== null && _w !== void 0 ? _w : null,
             'takeOverScript': (_y = (_x = request.getTakeOverScript()) === null || _x === void 0 ? void 0 : _x.toDict()) !== null && _y !== void 0 ? _y : null,
-            'changeSubscriptionStatusNotification': (_0 = (_z = request.getChangeSubscriptionStatusNotification()) === null || _z === void 0 ? void 0 : _z.toDict()) !== null && _0 !== void 0 ? _0 : null,
-            'logSetting': (_2 = (_1 = request.getLogSetting()) === null || _1 === void 0 ? void 0 : _1.toDict()) !== null && _2 !== void 0 ? _2 : null,
+            'refundScript': (_z = request.getRefundScript()) !== null && _z !== void 0 ? _z : null,
+            'changeSubscriptionStatusNotification': (_1 = (_0 = request.getChangeSubscriptionStatusNotification()) === null || _0 === void 0 ? void 0 : _0.toDict()) !== null && _1 !== void 0 ? _1 : null,
+            'logSetting': (_3 = (_2 = request.getLogSetting()) === null || _2 === void 0 ? void 0 : _2.toDict()) !== null && _3 !== void 0 ? _3 : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateNamespaceResult.fromDict(data);
