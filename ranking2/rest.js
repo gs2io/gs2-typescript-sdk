@@ -382,6 +382,45 @@ var Gs2Ranking2RestClient = /** @class */ (function (_super) {
             return Result.DeleteIgnoreUserResult.fromDict(data);
         });
     };
+    Gs2Ranking2RestClient.prototype.describeRankingResets = function (request) {
+        var _a, _b, _c, _d, _e, _f;
+        var url = (((_a = Gs2Ranking2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/reset')
+            .replace('{service}', 'ranking2')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var params = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+            'pageToken': String((_e = request.getPageToken()) !== null && _e !== void 0 ? _e : null),
+            'limit': String((_f = request.getLimit()) !== null && _f !== void 0 ? _f : null),
+        };
+        return this.request('GET', url, headers, params, undefined).then(function (data) {
+            return Result.DescribeRankingResetsResult.fromDict(data);
+        });
+    };
+    Gs2Ranking2RestClient.prototype.resetRanking = function (request) {
+        var _a, _b, _c, _d, _e, _f, _g;
+        var url = (((_a = Gs2Ranking2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/reset')
+            .replace('{service}', 'ranking2')
+            .replace('{region}', this.session.region)
+            .replace('{namespaceName}', String((_b = request.getNamespaceName()) !== null && _b !== void 0 ? _b : 'null') === "" ? "null" : String((_c = request.getNamespaceName()) !== null && _c !== void 0 ? _c : 'null'));
+        var headers = this.createAuthorizedHeaders();
+        if (request.getRequestId()) {
+            headers['X-GS2-REQUEST-ID'] = request.getRequestId();
+        }
+        var body = {
+            'contextStack': (_d = request.getContextStack()) !== null && _d !== void 0 ? _d : null,
+            'rankingType': (_e = request.getRankingType()) !== null && _e !== void 0 ? _e : null,
+            'rankingName': (_f = request.getRankingName()) !== null && _f !== void 0 ? _f : null,
+            'season': (_g = request.getSeason()) !== null && _g !== void 0 ? _g : null,
+        };
+        return this.request('POST', url, headers, undefined, body).then(function (data) {
+            return Result.ResetRankingResult.fromDict(data);
+        });
+    };
     Gs2Ranking2RestClient.prototype.describeGlobalRankingModels = function (request) {
         var _a, _b, _c, _d;
         var url = (((_a = Gs2Ranking2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/model/global')

@@ -1,5 +1,6 @@
 import Namespace from "./Namespace";
 import IgnoreUser from "./IgnoreUser";
+import RankingReset from "./RankingReset";
 import GlobalRankingModel from "./GlobalRankingModel";
 import GlobalRankingModelMaster from "./GlobalRankingModelMaster";
 import GlobalRankingScore from "./GlobalRankingScore";
@@ -25,4 +26,4 @@ import LogSetting from "./LogSetting";
 import GitHubCheckoutSetting from "./GitHubCheckoutSetting";
 import AcquireAction from "./AcquireAction";
 import Config from "./Config";
-export { Namespace, IgnoreUser, GlobalRankingModel, GlobalRankingModelMaster, GlobalRankingScore, GlobalRankingReceivedReward, GlobalRankingData, ClusterRankingModel, ClusterRankingModelMaster, ClusterRankingScore, ClusterRankingReceivedReward, ClusterRankingData, SubscribeRankingModel, SubscribeRankingModelMaster, Subscribe, SubscribeRankingScore, SubscribeRankingData, CurrentRankingMaster, SubscribeUser, RankingReward, TransactionSetting, TransactionSettingV2, ScriptSetting, LogSetting, GitHubCheckoutSetting, AcquireAction, Config, };
+export { Namespace, IgnoreUser, RankingReset, GlobalRankingModel, GlobalRankingModelMaster, GlobalRankingScore, GlobalRankingReceivedReward, GlobalRankingData, ClusterRankingModel, ClusterRankingModelMaster, ClusterRankingScore, ClusterRankingReceivedReward, ClusterRankingData, SubscribeRankingModel, SubscribeRankingModelMaster, Subscribe, SubscribeRankingScore, SubscribeRankingData, CurrentRankingMaster, SubscribeUser, RankingReward, TransactionSetting, TransactionSettingV2, ScriptSetting, LogSetting, GitHubCheckoutSetting, AcquireAction, Config, };

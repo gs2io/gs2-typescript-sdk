@@ -8,6 +8,7 @@ export default class StoreSubscriptionContentModel implements IModel {
     private triggerName;
     private triggerExtendMode;
     private rollupHour;
+    private triggerStartMode;
     private reallocateSpanDays;
     private appleAppStore;
     private googlePlay;
@@ -38,6 +39,9 @@ export default class StoreSubscriptionContentModel implements IModel {
     getRollupHour(): number | null;
     setRollupHour(rollupHour: number | null): this;
     withRollupHour(rollupHour: number | null): this;
+    getTriggerStartMode(): string | null;
+    setTriggerStartMode(triggerStartMode: string | null): this;
+    withTriggerStartMode(triggerStartMode: string | null): this;
     getReallocateSpanDays(): number | null;
     setReallocateSpanDays(reallocateSpanDays: number | null): this;
     withReallocateSpanDays(reallocateSpanDays: number | null): this;

@@ -7,6 +7,7 @@ export default class StoreSubscriptionContentModelMaster implements IModel {
     private metadata;
     private scheduleNamespaceId;
     private triggerName;
+    private triggerStartMode;
     private reallocateSpanDays;
     private triggerExtendMode;
     private rollupHour;
@@ -39,6 +40,9 @@ export default class StoreSubscriptionContentModelMaster implements IModel {
     getTriggerName(): string | null;
     setTriggerName(triggerName: string | null): this;
     withTriggerName(triggerName: string | null): this;
+    getTriggerStartMode(): string | null;
+    setTriggerStartMode(triggerStartMode: string | null): this;
+    withTriggerStartMode(triggerStartMode: string | null): this;
     getReallocateSpanDays(): number | null;
     setReallocateSpanDays(reallocateSpanDays: number | null): this;
     withReallocateSpanDays(reallocateSpanDays: number | null): this;

@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.Config = exports.AcquireAction = exports.GitHubCheckoutSetting = exports.LogSetting = exports.ScriptSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.RankingReward = exports.SubscribeUser = exports.CurrentRankingMaster = exports.SubscribeRankingData = exports.SubscribeRankingScore = exports.Subscribe = exports.SubscribeRankingModelMaster = exports.SubscribeRankingModel = exports.ClusterRankingData = exports.ClusterRankingReceivedReward = exports.ClusterRankingScore = exports.ClusterRankingModelMaster = exports.ClusterRankingModel = exports.GlobalRankingData = exports.GlobalRankingReceivedReward = exports.GlobalRankingScore = exports.GlobalRankingModelMaster = exports.GlobalRankingModel = exports.IgnoreUser = exports.Namespace = void 0;
+exports.Config = exports.AcquireAction = exports.GitHubCheckoutSetting = exports.LogSetting = exports.ScriptSetting = exports.TransactionSettingV2 = exports.TransactionSetting = exports.RankingReward = exports.SubscribeUser = exports.CurrentRankingMaster = exports.SubscribeRankingData = exports.SubscribeRankingScore = exports.Subscribe = exports.SubscribeRankingModelMaster = exports.SubscribeRankingModel = exports.ClusterRankingData = exports.ClusterRankingReceivedReward = exports.ClusterRankingScore = exports.ClusterRankingModelMaster = exports.ClusterRankingModel = exports.GlobalRankingData = exports.GlobalRankingReceivedReward = exports.GlobalRankingScore = exports.GlobalRankingModelMaster = exports.GlobalRankingModel = exports.RankingReset = exports.IgnoreUser = exports.Namespace = void 0;
 var tslib_1 = require("tslib");
 /*
 Copyright 2016 Game Server Services, Inc. or its affiliates. All Rights
@@ -21,6 +21,8 @@ var Namespace_1 = tslib_1.__importDefault(require("./Namespace"));
 exports.Namespace = Namespace_1.default;
 var IgnoreUser_1 = tslib_1.__importDefault(require("./IgnoreUser"));
 exports.IgnoreUser = IgnoreUser_1.default;
+var RankingReset_1 = tslib_1.__importDefault(require("./RankingReset"));
+exports.RankingReset = RankingReset_1.default;
 var GlobalRankingModel_1 = tslib_1.__importDefault(require("./GlobalRankingModel"));
 exports.GlobalRankingModel = GlobalRankingModel_1.default;
 var GlobalRankingModelMaster_1 = tslib_1.__importDefault(require("./GlobalRankingModelMaster"));

@@ -29,6 +29,7 @@ var UpdateStoreSubscriptionContentModelMasterRequest = /** @class */ (function (
         this.triggerName = null;
         this.triggerExtendMode = null;
         this.rollupHour = null;
+        this.triggerStartMode = null;
         this.reallocateSpanDays = null;
         this.appleAppStore = null;
         this.googlePlay = null;
@@ -143,6 +144,17 @@ var UpdateStoreSubscriptionContentModelMasterRequest = /** @class */ (function (
         this.rollupHour = rollupHour;
         return this;
     };
+    UpdateStoreSubscriptionContentModelMasterRequest.prototype.getTriggerStartMode = function () {
+        return this.triggerStartMode;
+    };
+    UpdateStoreSubscriptionContentModelMasterRequest.prototype.setTriggerStartMode = function (triggerStartMode) {
+        this.triggerStartMode = triggerStartMode;
+        return this;
+    };
+    UpdateStoreSubscriptionContentModelMasterRequest.prototype.withTriggerStartMode = function (triggerStartMode) {
+        this.triggerStartMode = triggerStartMode;
+        return this;
+    };
     UpdateStoreSubscriptionContentModelMasterRequest.prototype.getReallocateSpanDays = function () {
         return this.reallocateSpanDays;
     };
@@ -186,6 +198,7 @@ var UpdateStoreSubscriptionContentModelMasterRequest = /** @class */ (function (
             .withTriggerName(data["triggerName"])
             .withTriggerExtendMode(data["triggerExtendMode"])
             .withRollupHour(data["rollupHour"])
+            .withTriggerStartMode(data["triggerStartMode"])
             .withReallocateSpanDays(data["reallocateSpanDays"])
             .withAppleAppStore(Gs2Money2.AppleAppStoreSubscriptionContent.fromDict(data["appleAppStore"]))
             .withGooglePlay(Gs2Money2.GooglePlaySubscriptionContent.fromDict(data["googlePlay"]));
@@ -201,6 +214,7 @@ var UpdateStoreSubscriptionContentModelMasterRequest = /** @class */ (function (
             "triggerName": this.getTriggerName(),
             "triggerExtendMode": this.getTriggerExtendMode(),
             "rollupHour": this.getRollupHour(),
+            "triggerStartMode": this.getTriggerStartMode(),
             "reallocateSpanDays": this.getReallocateSpanDays(),
             "appleAppStore": (_a = this.getAppleAppStore()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "googlePlay": (_b = this.getGooglePlay()) === null || _b === void 0 ? void 0 : _b.toDict(),

@@ -26,6 +26,7 @@ var StoreSubscriptionContentModelMaster = /** @class */ (function () {
         this.metadata = null;
         this.scheduleNamespaceId = null;
         this.triggerName = null;
+        this.triggerStartMode = null;
         this.reallocateSpanDays = null;
         this.triggerExtendMode = null;
         this.rollupHour = null;
@@ -167,6 +168,17 @@ var StoreSubscriptionContentModelMaster = /** @class */ (function () {
         this.triggerName = triggerName;
         return this;
     };
+    StoreSubscriptionContentModelMaster.prototype.getTriggerStartMode = function () {
+        return this.triggerStartMode;
+    };
+    StoreSubscriptionContentModelMaster.prototype.setTriggerStartMode = function (triggerStartMode) {
+        this.triggerStartMode = triggerStartMode;
+        return this;
+    };
+    StoreSubscriptionContentModelMaster.prototype.withTriggerStartMode = function (triggerStartMode) {
+        this.triggerStartMode = triggerStartMode;
+        return this;
+    };
     StoreSubscriptionContentModelMaster.prototype.getReallocateSpanDays = function () {
         return this.reallocateSpanDays;
     };
@@ -266,6 +278,7 @@ var StoreSubscriptionContentModelMaster = /** @class */ (function () {
             .withMetadata(data["metadata"])
             .withScheduleNamespaceId(data["scheduleNamespaceId"])
             .withTriggerName(data["triggerName"])
+            .withTriggerStartMode(data["triggerStartMode"])
             .withReallocateSpanDays(data["reallocateSpanDays"])
             .withTriggerExtendMode(data["triggerExtendMode"])
             .withRollupHour(data["rollupHour"])
@@ -284,6 +297,7 @@ var StoreSubscriptionContentModelMaster = /** @class */ (function () {
             "metadata": this.getMetadata(),
             "scheduleNamespaceId": this.getScheduleNamespaceId(),
             "triggerName": this.getTriggerName(),
+            "triggerStartMode": this.getTriggerStartMode(),
             "reallocateSpanDays": this.getReallocateSpanDays(),
             "triggerExtendMode": this.getTriggerExtendMode(),
             "rollupHour": this.getRollupHour(),

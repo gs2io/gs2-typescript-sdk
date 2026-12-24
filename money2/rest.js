@@ -1068,7 +1068,7 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
         });
     };
     Gs2Money2RestClient.prototype.createStoreSubscriptionContentModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s;
         var url = (((_a = Gs2Money2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/subscription')
             .replace('{service}', 'money2')
             .replace('{region}', this.session.region)
@@ -1086,9 +1086,10 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
             'triggerName': (_j = request.getTriggerName()) !== null && _j !== void 0 ? _j : null,
             'triggerExtendMode': (_k = request.getTriggerExtendMode()) !== null && _k !== void 0 ? _k : null,
             'rollupHour': (_l = request.getRollupHour()) !== null && _l !== void 0 ? _l : null,
-            'reallocateSpanDays': (_m = request.getReallocateSpanDays()) !== null && _m !== void 0 ? _m : null,
-            'appleAppStore': (_p = (_o = request.getAppleAppStore()) === null || _o === void 0 ? void 0 : _o.toDict()) !== null && _p !== void 0 ? _p : null,
-            'googlePlay': (_r = (_q = request.getGooglePlay()) === null || _q === void 0 ? void 0 : _q.toDict()) !== null && _r !== void 0 ? _r : null,
+            'triggerStartMode': (_m = request.getTriggerStartMode()) !== null && _m !== void 0 ? _m : null,
+            'reallocateSpanDays': (_o = request.getReallocateSpanDays()) !== null && _o !== void 0 ? _o : null,
+            'appleAppStore': (_q = (_p = request.getAppleAppStore()) === null || _p === void 0 ? void 0 : _p.toDict()) !== null && _q !== void 0 ? _q : null,
+            'googlePlay': (_s = (_r = request.getGooglePlay()) === null || _r === void 0 ? void 0 : _r.toDict()) !== null && _s !== void 0 ? _s : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateStoreSubscriptionContentModelMasterResult.fromDict(data);
@@ -1113,7 +1114,7 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
         });
     };
     Gs2Money2RestClient.prototype.updateStoreSubscriptionContentModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t;
         var url = (((_a = Gs2Money2RestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/model/subscription/{contentName}')
             .replace('{service}', 'money2')
             .replace('{region}', this.session.region)
@@ -1131,9 +1132,10 @@ var Gs2Money2RestClient = /** @class */ (function (_super) {
             'triggerName': (_k = request.getTriggerName()) !== null && _k !== void 0 ? _k : null,
             'triggerExtendMode': (_l = request.getTriggerExtendMode()) !== null && _l !== void 0 ? _l : null,
             'rollupHour': (_m = request.getRollupHour()) !== null && _m !== void 0 ? _m : null,
-            'reallocateSpanDays': (_o = request.getReallocateSpanDays()) !== null && _o !== void 0 ? _o : null,
-            'appleAppStore': (_q = (_p = request.getAppleAppStore()) === null || _p === void 0 ? void 0 : _p.toDict()) !== null && _q !== void 0 ? _q : null,
-            'googlePlay': (_s = (_r = request.getGooglePlay()) === null || _r === void 0 ? void 0 : _r.toDict()) !== null && _s !== void 0 ? _s : null,
+            'triggerStartMode': (_o = request.getTriggerStartMode()) !== null && _o !== void 0 ? _o : null,
+            'reallocateSpanDays': (_p = request.getReallocateSpanDays()) !== null && _p !== void 0 ? _p : null,
+            'appleAppStore': (_r = (_q = request.getAppleAppStore()) === null || _q === void 0 ? void 0 : _q.toDict()) !== null && _r !== void 0 ? _r : null,
+            'googlePlay': (_t = (_s = request.getGooglePlay()) === null || _s === void 0 ? void 0 : _s.toDict()) !== null && _t !== void 0 ? _t : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateStoreSubscriptionContentModelMasterResult.fromDict(data);
