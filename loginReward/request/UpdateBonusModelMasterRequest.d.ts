@@ -11,6 +11,7 @@ export default class UpdateBonusModelMasterRequest implements IRequest {
     private periodEventId;
     private resetHour;
     private repeat;
+    private resetOnMissedDay;
     private rewards;
     private missedReceiveRelief;
     private missedReceiveReliefVerifyActions;
@@ -45,6 +46,9 @@ export default class UpdateBonusModelMasterRequest implements IRequest {
     getRepeat(): string | null;
     setRepeat(repeat: string | null): this;
     withRepeat(repeat: string | null): this;
+    getResetOnMissedDay(): string | null;
+    setResetOnMissedDay(resetOnMissedDay: string | null): this;
+    withResetOnMissedDay(resetOnMissedDay: string | null): this;
     getRewards(): Gs2LoginReward.Reward[] | null;
     setRewards(rewards: Gs2LoginReward.Reward[] | null): this;
     withRewards(rewards: Gs2LoginReward.Reward[] | null): this;

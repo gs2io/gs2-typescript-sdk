@@ -27,6 +27,7 @@ var BonusModel = /** @class */ (function () {
         this.periodEventId = null;
         this.resetHour = null;
         this.repeat = null;
+        this.resetOnMissedDay = null;
         this.rewards = null;
         this.missedReceiveRelief = null;
         this.missedReceiveReliefVerifyActions = null;
@@ -175,6 +176,17 @@ var BonusModel = /** @class */ (function () {
         this.repeat = repeat;
         return this;
     };
+    BonusModel.prototype.getResetOnMissedDay = function () {
+        return this.resetOnMissedDay;
+    };
+    BonusModel.prototype.setResetOnMissedDay = function (resetOnMissedDay) {
+        this.resetOnMissedDay = resetOnMissedDay;
+        return this;
+    };
+    BonusModel.prototype.withResetOnMissedDay = function (resetOnMissedDay) {
+        this.resetOnMissedDay = resetOnMissedDay;
+        return this;
+    };
     BonusModel.prototype.getRewards = function () {
         return this.rewards;
     };
@@ -231,6 +243,7 @@ var BonusModel = /** @class */ (function () {
             .withPeriodEventId(data["periodEventId"])
             .withResetHour(data["resetHour"])
             .withRepeat(data["repeat"])
+            .withResetOnMissedDay(data["resetOnMissedDay"])
             .withRewards(data.rewards ?
             data.rewards.map(function (item) {
                 return Gs2LoginReward.Reward.fromDict(item);
@@ -254,6 +267,7 @@ var BonusModel = /** @class */ (function () {
             "periodEventId": this.getPeriodEventId(),
             "resetHour": this.getResetHour(),
             "repeat": this.getRepeat(),
+            "resetOnMissedDay": this.getResetOnMissedDay(),
             "rewards": this.getRewards() ?
                 this.getRewards().map(function (item) {
                     return item.toDict();

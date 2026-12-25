@@ -317,7 +317,7 @@ var Gs2LoginRewardRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2LoginRewardRestClient.prototype.createBonusModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u;
         var url = (((_a = Gs2LoginRewardRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/bonusModel')
             .replace('{service}', 'login-reward')
             .replace('{region}', this.session.region)
@@ -335,10 +335,11 @@ var Gs2LoginRewardRestClient = /** @class */ (function (_super) {
             'periodEventId': (_j = request.getPeriodEventId()) !== null && _j !== void 0 ? _j : null,
             'resetHour': (_k = request.getResetHour()) !== null && _k !== void 0 ? _k : null,
             'repeat': (_l = request.getRepeat()) !== null && _l !== void 0 ? _l : null,
-            'rewards': (_o = (_m = request.getRewards()) === null || _m === void 0 ? void 0 : _m.map(function (item) { return item.toDict(); })) !== null && _o !== void 0 ? _o : null,
-            'missedReceiveRelief': (_p = request.getMissedReceiveRelief()) !== null && _p !== void 0 ? _p : null,
-            'missedReceiveReliefVerifyActions': (_r = (_q = request.getMissedReceiveReliefVerifyActions()) === null || _q === void 0 ? void 0 : _q.map(function (item) { return item.toDict(); })) !== null && _r !== void 0 ? _r : null,
-            'missedReceiveReliefConsumeActions': (_t = (_s = request.getMissedReceiveReliefConsumeActions()) === null || _s === void 0 ? void 0 : _s.map(function (item) { return item.toDict(); })) !== null && _t !== void 0 ? _t : null,
+            'resetOnMissedDay': (_m = request.getResetOnMissedDay()) !== null && _m !== void 0 ? _m : null,
+            'rewards': (_p = (_o = request.getRewards()) === null || _o === void 0 ? void 0 : _o.map(function (item) { return item.toDict(); })) !== null && _p !== void 0 ? _p : null,
+            'missedReceiveRelief': (_q = request.getMissedReceiveRelief()) !== null && _q !== void 0 ? _q : null,
+            'missedReceiveReliefVerifyActions': (_s = (_r = request.getMissedReceiveReliefVerifyActions()) === null || _r === void 0 ? void 0 : _r.map(function (item) { return item.toDict(); })) !== null && _s !== void 0 ? _s : null,
+            'missedReceiveReliefConsumeActions': (_u = (_t = request.getMissedReceiveReliefConsumeActions()) === null || _t === void 0 ? void 0 : _t.map(function (item) { return item.toDict(); })) !== null && _u !== void 0 ? _u : null,
         };
         return this.request('POST', url, headers, undefined, body).then(function (data) {
             return Result.CreateBonusModelMasterResult.fromDict(data);
@@ -363,7 +364,7 @@ var Gs2LoginRewardRestClient = /** @class */ (function (_super) {
         });
     };
     Gs2LoginRewardRestClient.prototype.updateBonusModelMaster = function (request) {
-        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u;
+        var _a, _b, _c, _d, _e, _f, _g, _h, _j, _k, _l, _m, _o, _p, _q, _r, _s, _t, _u, _v;
         var url = (((_a = Gs2LoginRewardRestClient.ENDPOINT_HOST) !== null && _a !== void 0 ? _a : model_1.Gs2Constant.ENDPOINT_HOST) + '/{namespaceName}/master/bonusModel/{bonusModelName}')
             .replace('{service}', 'login-reward')
             .replace('{region}', this.session.region)
@@ -381,10 +382,11 @@ var Gs2LoginRewardRestClient = /** @class */ (function (_super) {
             'periodEventId': (_k = request.getPeriodEventId()) !== null && _k !== void 0 ? _k : null,
             'resetHour': (_l = request.getResetHour()) !== null && _l !== void 0 ? _l : null,
             'repeat': (_m = request.getRepeat()) !== null && _m !== void 0 ? _m : null,
-            'rewards': (_p = (_o = request.getRewards()) === null || _o === void 0 ? void 0 : _o.map(function (item) { return item.toDict(); })) !== null && _p !== void 0 ? _p : null,
-            'missedReceiveRelief': (_q = request.getMissedReceiveRelief()) !== null && _q !== void 0 ? _q : null,
-            'missedReceiveReliefVerifyActions': (_s = (_r = request.getMissedReceiveReliefVerifyActions()) === null || _r === void 0 ? void 0 : _r.map(function (item) { return item.toDict(); })) !== null && _s !== void 0 ? _s : null,
-            'missedReceiveReliefConsumeActions': (_u = (_t = request.getMissedReceiveReliefConsumeActions()) === null || _t === void 0 ? void 0 : _t.map(function (item) { return item.toDict(); })) !== null && _u !== void 0 ? _u : null,
+            'resetOnMissedDay': (_o = request.getResetOnMissedDay()) !== null && _o !== void 0 ? _o : null,
+            'rewards': (_q = (_p = request.getRewards()) === null || _p === void 0 ? void 0 : _p.map(function (item) { return item.toDict(); })) !== null && _q !== void 0 ? _q : null,
+            'missedReceiveRelief': (_r = request.getMissedReceiveRelief()) !== null && _r !== void 0 ? _r : null,
+            'missedReceiveReliefVerifyActions': (_t = (_s = request.getMissedReceiveReliefVerifyActions()) === null || _s === void 0 ? void 0 : _s.map(function (item) { return item.toDict(); })) !== null && _t !== void 0 ? _t : null,
+            'missedReceiveReliefConsumeActions': (_v = (_u = request.getMissedReceiveReliefConsumeActions()) === null || _u === void 0 ? void 0 : _u.map(function (item) { return item.toDict(); })) !== null && _v !== void 0 ? _v : null,
         };
         return this.request('PUT', url, headers, undefined, body).then(function (data) {
             return Result.UpdateBonusModelMasterResult.fromDict(data);

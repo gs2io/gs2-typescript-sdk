@@ -7,6 +7,7 @@ export default class ReceiveStatus implements IModel {
     private lastReceivedAt;
     private receivable;
     private nextReceivableAt;
+    private streakBroken;
     private createdAt;
     private updatedAt;
     private revision;
@@ -38,6 +39,9 @@ export default class ReceiveStatus implements IModel {
     getNextReceivableAt(): number | null;
     setNextReceivableAt(nextReceivableAt: number | null): this;
     withNextReceivableAt(nextReceivableAt: number | null): this;
+    getStreakBroken(): boolean | null;
+    setStreakBroken(streakBroken: boolean | null): this;
+    withStreakBroken(streakBroken: boolean | null): this;
     getCreatedAt(): number | null;
     setCreatedAt(createdAt: number | null): this;
     withCreatedAt(createdAt: number | null): this;

@@ -25,6 +25,7 @@ var ReceiveStatus = /** @class */ (function () {
         this.lastReceivedAt = null;
         this.receivable = null;
         this.nextReceivableAt = null;
+        this.streakBroken = null;
         this.createdAt = null;
         this.updatedAt = null;
         this.revision = null;
@@ -192,6 +193,17 @@ var ReceiveStatus = /** @class */ (function () {
         this.nextReceivableAt = nextReceivableAt;
         return this;
     };
+    ReceiveStatus.prototype.getStreakBroken = function () {
+        return this.streakBroken;
+    };
+    ReceiveStatus.prototype.setStreakBroken = function (streakBroken) {
+        this.streakBroken = streakBroken;
+        return this;
+    };
+    ReceiveStatus.prototype.withStreakBroken = function (streakBroken) {
+        this.streakBroken = streakBroken;
+        return this;
+    };
     ReceiveStatus.prototype.getCreatedAt = function () {
         return this.createdAt;
     };
@@ -240,6 +252,7 @@ var ReceiveStatus = /** @class */ (function () {
             .withLastReceivedAt(data["lastReceivedAt"])
             .withReceivable(data["receivable"])
             .withNextReceivableAt(data["nextReceivableAt"])
+            .withStreakBroken(data["streakBroken"])
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
             .withRevision(data["revision"]);
@@ -256,6 +269,7 @@ var ReceiveStatus = /** @class */ (function () {
             "lastReceivedAt": this.getLastReceivedAt(),
             "receivable": this.getReceivable(),
             "nextReceivableAt": this.getNextReceivableAt(),
+            "streakBroken": this.getStreakBroken(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),
             "revision": this.getRevision(),
