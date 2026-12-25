@@ -5,6 +5,7 @@ export default class UpdateNamespaceRequest implements IRequest {
     private contextStack;
     private namespaceName;
     private description;
+    private maxPatternCount;
     private logSetting;
     getRequestId(): string | null;
     setRequestId(requestId: string | null): this;
@@ -18,6 +19,9 @@ export default class UpdateNamespaceRequest implements IRequest {
     getDescription(): string | null;
     setDescription(description: string | null): this;
     withDescription(description: string | null): this;
+    getMaxPatternCount(): number | null;
+    setMaxPatternCount(maxPatternCount: number | null): this;
+    withMaxPatternCount(maxPatternCount: number | null): this;
     getLogSetting(): Gs2News.LogSetting | null;
     setLogSetting(logSetting: Gs2News.LogSetting | null): this;
     withLogSetting(logSetting: Gs2News.LogSetting | null): this;

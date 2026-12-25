@@ -5,6 +5,7 @@ export default class Namespace implements IModel {
     private name;
     private description;
     private version;
+    private maxPatternCount;
     private logSetting;
     private createdAt;
     private updatedAt;
@@ -26,6 +27,9 @@ export default class Namespace implements IModel {
     getVersion(): string | null;
     setVersion(version: string | null): this;
     withVersion(version: string | null): this;
+    getMaxPatternCount(): number | null;
+    setMaxPatternCount(maxPatternCount: number | null): this;
+    withMaxPatternCount(maxPatternCount: number | null): this;
     getLogSetting(): Gs2News.LogSetting | null;
     setLogSetting(logSetting: Gs2News.LogSetting | null): this;
     withLogSetting(logSetting: Gs2News.LogSetting | null): this;

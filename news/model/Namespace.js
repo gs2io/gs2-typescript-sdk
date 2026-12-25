@@ -24,6 +24,7 @@ var Namespace = /** @class */ (function () {
         this.name = null;
         this.description = null;
         this.version = null;
+        this.maxPatternCount = null;
         this.logSetting = null;
         this.createdAt = null;
         this.updatedAt = null;
@@ -121,6 +122,17 @@ var Namespace = /** @class */ (function () {
         this.version = version;
         return this;
     };
+    Namespace.prototype.getMaxPatternCount = function () {
+        return this.maxPatternCount;
+    };
+    Namespace.prototype.setMaxPatternCount = function (maxPatternCount) {
+        this.maxPatternCount = maxPatternCount;
+        return this;
+    };
+    Namespace.prototype.withMaxPatternCount = function (maxPatternCount) {
+        this.maxPatternCount = maxPatternCount;
+        return this;
+    };
     Namespace.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -174,6 +186,7 @@ var Namespace = /** @class */ (function () {
             .withName(data["name"])
             .withDescription(data["description"])
             .withVersion(data["version"])
+            .withMaxPatternCount(data["maxPatternCount"])
             .withLogSetting(Gs2News.LogSetting.fromDict(data["logSetting"]))
             .withCreatedAt(data["createdAt"])
             .withUpdatedAt(data["updatedAt"])
@@ -186,6 +199,7 @@ var Namespace = /** @class */ (function () {
             "name": this.getName(),
             "description": this.getDescription(),
             "version": this.getVersion(),
+            "maxPatternCount": this.getMaxPatternCount(),
             "logSetting": (_a = this.getLogSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
             "createdAt": this.getCreatedAt(),
             "updatedAt": this.getUpdatedAt(),

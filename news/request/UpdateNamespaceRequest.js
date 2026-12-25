@@ -23,6 +23,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.contextStack = null;
         this.namespaceName = null;
         this.description = null;
+        this.maxPatternCount = null;
         this.logSetting = null;
     }
     UpdateNamespaceRequest.prototype.getRequestId = function () {
@@ -69,6 +70,17 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         this.description = description;
         return this;
     };
+    UpdateNamespaceRequest.prototype.getMaxPatternCount = function () {
+        return this.maxPatternCount;
+    };
+    UpdateNamespaceRequest.prototype.setMaxPatternCount = function (maxPatternCount) {
+        this.maxPatternCount = maxPatternCount;
+        return this;
+    };
+    UpdateNamespaceRequest.prototype.withMaxPatternCount = function (maxPatternCount) {
+        this.maxPatternCount = maxPatternCount;
+        return this;
+    };
     UpdateNamespaceRequest.prototype.getLogSetting = function () {
         return this.logSetting;
     };
@@ -84,6 +96,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         return new UpdateNamespaceRequest()
             .withNamespaceName(data["namespaceName"])
             .withDescription(data["description"])
+            .withMaxPatternCount(data["maxPatternCount"])
             .withLogSetting(Gs2News.LogSetting.fromDict(data["logSetting"]));
     };
     UpdateNamespaceRequest.prototype.toDict = function () {
@@ -91,6 +104,7 @@ var UpdateNamespaceRequest = /** @class */ (function () {
         return {
             "namespaceName": this.getNamespaceName(),
             "description": this.getDescription(),
+            "maxPatternCount": this.getMaxPatternCount(),
             "logSetting": (_a = this.getLogSetting()) === null || _a === void 0 ? void 0 : _a.toDict(),
         };
     };
